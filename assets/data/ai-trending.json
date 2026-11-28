@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-27T17:42:49.727485+00:00Z",
+  "generated_at": "2026-11-28T16:28:22.576611+00:00Z",
   "lookback_days": 30,
-  "digest": "过去 30 天，共追踪到 22 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
+  "digest": "过去 30 天，共追踪到 23 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
   "categories": [
     {
       "id": "agent-tools",
@@ -13,52 +13,52 @@
           "url": "https://github.com/anthropics/skills",
           "description": "Public repository for Agent Skills",
           "summary_zh": "Anthropic 官方开源的 Agent 技能库，为 AI 智能体提供可复用的模块化能力扩展",
-          "stars": 201377,
-          "forks": 23569,
+          "stars": 201808,
+          "forks": 23616,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 3454
+          "stars_period": 3556
         },
         {
           "name": "lobehub/lobehub",
           "url": "https://github.com/lobehub/lobehub",
           "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
-          "summary_zh": "可把超级智能体直接加入团队现有聊天工具自主接活并每周自我进化",
-          "stars": 86210,
-          "forks": 16366,
+          "summary_zh": "为团队聊天注入能自主干活且每周自我进化的超级智能体，让 AI 真正成为团队成员",
+          "stars": 86225,
+          "forks": 16367,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 397
+          "stars_period": 344
         },
         {
           "name": "ComposioHQ/awesome-claude-skills",
           "url": "https://github.com/ComposioHQ/awesome-claude-skills",
           "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
-          "summary_zh": "精选 Claude 技能与工具资源库，帮你快速定制和扩展 Claude 的 AI 工作流",
-          "stars": 80452,
-          "forks": 9925,
+          "summary_zh": "精选 Claude Skills 资源与工具清单，帮你快速定制和扩展 Claude AI 工作流",
+          "stars": 80503,
+          "forks": 9945,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 541
+          "stars_period": 558
         },
         {
           "name": "mvanhorn/last30days-skill",
           "url": "https://github.com/mvanhorn/last30days-skill",
           "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
-          "summary_zh": "跨 Reddit、X、YouTube、HN、Polymarket 等平台自动调研任意话题并合成有据可依摘要的 AI Agent 技能",
-          "stars": 76244,
-          "forks": 6769,
+          "summary_zh": "跨 Reddit、X、YouTube、HN、Polymarket 和网页聚合研究任意话题并生成有据可依摘要的 AI Agent 技能",
+          "stars": 76698,
+          "forks": 6834,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 5090
+          "stars_period": 5072
         }
       ]
     },
@@ -71,53 +71,53 @@
           "name": "soxoj/maigret",
           "url": "https://github.com/soxoj/maigret",
           "description": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
-          "summary_zh": "仅凭用户名即可跨6000多个网站搜集个人数字档案，开源情报调查与反欺诈追踪的利器",
-          "stars": 41338,
-          "forks": 3358,
+          "summary_zh": "仅凭用户名即可在6000多个网站跨平台追踪同一人的数字足迹并汇总成情报档案",
+          "stars": 41386,
+          "forks": 3368,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 323
+          "stars_period": 274
         },
         {
           "name": "rustfs/rustfs",
           "url": "https://github.com/rustfs/rustfs",
           "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms",
-          "summary_zh": "兼容 S3 的高性能 Rust 对象存储系统，支持与 MinIO、Ceph 平滑迁移共存",
-          "stars": 36585,
-          "forks": 1694,
+          "summary_zh": "兼容 S3 的高性能 Rust 对象存储系统，支持与 MinIO、Ceph 等平台平滑迁移共存",
+          "stars": 36607,
+          "forks": 1697,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 265
+          "stars_period": 275
         },
         {
           "name": "ModernRelay/omnigraph",
           "url": "https://github.com/ModernRelay/omnigraph",
           "description": "Object-storage native graph database with branching and typed ontology",
-          "summary_zh": "基于对象存储的原生图数据库，支持分支与类型化本体，用 Rust 打造兼顾灵活演进与强约束建模",
-          "stars": 3316,
-          "forks": 345,
+          "summary_zh": "基于对象存储的原生图数据库，支持分支版本管理和类型化本体建模，用 Rust 打造",
+          "stars": 3335,
+          "forks": 346,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 216
+          "stars_period": 191
         },
         {
           "name": "ardia-browser/ardia",
           "url": "https://github.com/ardia-browser/ardia",
           "description": "A free Chromium browser for the Mac: Arc's sidebar, Dia's polish. Chat on Discord: discord.gg/TdhuXrbcA6",
-          "summary_zh": "为 Mac 打造的免费 Chromium 浏览器，融合 Arc 侧边栏与 Dia 的精致体验",
-          "stars": 3229,
-          "forks": 421,
+          "summary_zh": "免费开源的 Mac 版 Chromium 浏览器，融合 Arc 侧边栏与 Dia 精致设计，兼顾效率与颜值",
+          "stars": 3290,
+          "forks": 432,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 476
+          "stars_period": 528
         }
       ]
     },
@@ -131,8 +131,8 @@
           "url": "https://github.com/shanselman/gputaskman",
           "description": "A GPU task manager for Windows, Linux, and WSL: per-process VRAM, GPU activity, and LLM model/KV-cache insights for NVIDIA, AMD, and Intel GPUs (plus ",
           "summary_zh": "跨平台GPU任务管理器，实时监控每进程显存与GPU活动，并洞察LLM模型及KV缓存占用，兼容NVIDIA、AMD、Intel及昇腾",
-          "stars": 3884,
-          "forks": 196,
+          "stars": 3898,
+          "forks": 197,
           "language": "Python",
           "topics": [],
           "created_at": "2026-11-03T00:49:34Z",
@@ -140,32 +140,12 @@
           "stars_period": 0
         },
         {
-          "name": "opensetlabs/openset-llm",
-          "url": "https://github.com/opensetlabs/openset-llm",
-          "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
-          "summary_zh": "纯 CPU 上跑本地大模型推理，8GB 内存无需 GPU，还兼容 OpenAI 接口，边缘设备部署利器",
-          "stars": 2125,
-          "forks": 205,
-          "language": "Python",
-          "topics": [
-            "ai",
-            "avx512",
-            "cpu-inference",
-            "edge-ai",
-            "gguf",
-            "inference-engine"
-          ],
-          "created_at": "2026-11-13T12:45:59Z",
-          "source": "search",
-          "stars_period": 0
-        },
-        {
           "name": "alesha-pro/llm.asm",
           "url": "https://github.com/alesha-pro/llm.asm",
           "description": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM",
-          "summary_zh": "纯汇编实现Qwen3推理、裸机启动OS和Mini-GPT训练器，零C零依赖，把大模型塞进12KB",
-          "stars": 1983,
-          "forks": 311,
+          "summary_zh": "纯汇编实现的极简大模型推理与训练工具，无需C和依赖即可在裸机上跑Qwen3和Mini-GPT",
+          "stars": 2652,
+          "forks": 402,
           "language": "Assembly",
           "topics": [
             "assembly",
@@ -180,11 +160,31 @@
           "stars_period": 0
         },
         {
+          "name": "opensetlabs/openset-llm",
+          "url": "https://github.com/opensetlabs/openset-llm",
+          "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
+          "summary_zh": "纯 CPU 上跑本地大模型推理，仅需 8GB 内存无需 GPU，并提供 OpenAI 兼容接口",
+          "stars": 2292,
+          "forks": 221,
+          "language": "Python",
+          "topics": [
+            "ai",
+            "avx512",
+            "cpu-inference",
+            "edge-ai",
+            "gguf",
+            "inference-engine"
+          ],
+          "created_at": "2026-11-13T12:45:59Z",
+          "source": "search",
+          "stars_period": 0
+        },
+        {
           "name": "RunanywhereAI/trnrt",
           "url": "https://github.com/RunanywhereAI/trnrt",
           "description": "The open LLM inference engine for AWS Trainium: NKI megakernels, 1M-token context, OpenAI-compatible API. By RunAnywhere.",
-          "summary_zh": "专为 AWS Trainium 打造的开源 LLM 推理引擎，用 NKI 大内核实现百万级上下文并兼容 OpenAI API",
-          "stars": 1663,
+          "summary_zh": "专为 AWS Trainium 打造的开源 LLM 推理引擎，用 NKI 大内核实现百万级上下文并兼容 OpenAI 接口",
+          "stars": 1662,
           "forks": 29,
           "language": "Python",
           "topics": [
@@ -210,20 +210,40 @@
           "name": "jingyaogong/minimind",
           "url": "https://github.com/jingyaogong/minimind",
           "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
-          "summary_zh": "两小时从零训练64M大模型的开源教程，让个人开发者低成本亲手跑通LLM全流程",
-          "stars": 72146,
-          "forks": 9406,
+          "summary_zh": "两小时从零训练64M大模型的开源项目，让个人开发者也能低成本体验完整LLM训练流程",
+          "stars": 72486,
+          "forks": 9498,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 4900
+          "stars_period": 4688
+        },
+        {
+          "name": "Ndarrr07/pro-llm-api-hub",
+          "url": "https://github.com/Ndarrr07/pro-llm-api-hub",
+          "description": "Pro LLM API Hub: Structured Dataset of Large Language Model Interfaces",
+          "summary_zh": "聚合主流大模型接口的结构化数据集，一站式查阅免费与付费 API 清单，省去逐个搜索比对的麻烦",
+          "stars": 211,
+          "forks": 0,
+          "language": "HTML",
+          "topics": [
+            "ai-api",
+            "api-list",
+            "awesome-list",
+            "dataset",
+            "free-api",
+            "free-apis"
+          ],
+          "created_at": "2026-11-26T23:24:29Z",
+          "source": "search",
+          "stars_period": 0
         },
         {
           "name": "ninetyhe-90/training-explore",
           "url": "https://github.com/ninetyhe-90/training-explore",
           "description": "Interactive explorer for learning how large language models are trained",
-          "summary_zh": "交互式探索大语言模型训练全流程的可视化教学工具，让抽象训练机制变得直观可操作",
+          "summary_zh": "交互式探索大语言模型训练全流程的可视化学习工具，让抽象的训练原理变得直观可感",
           "stars": 155,
           "forks": 17,
           "language": "TypeScript",
@@ -244,52 +264,52 @@
           "url": "https://github.com/ag-ui-protocol/ag-ui",
           "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
           "summary_zh": "让 AI Agent 无缝接入前端应用的交互协议，统一 Agent 与用户界面的通信标准",
-          "stars": 21927,
-          "forks": 2192,
+          "stars": 22029,
+          "forks": 2195,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1269
+          "stars_period": 1185
         },
         {
           "name": "a2ui-project/a2ui",
           "url": "https://github.com/a2ui-project/a2ui",
           "description": "Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and",
-          "summary_zh": "让 AI Agent 以流式布局数据驱动界面，一套数据在 React、Flutter、SwiftUI 等六大框架原生渲染",
-          "stars": 18887,
-          "forks": 1505,
+          "summary_zh": "让 AI Agent 流式输出布局数据、由应用用原生组件跨 React、Flutter、SwiftUI 等六种框架渲染的生成式 UI 框架",
+          "stars": 18962,
+          "forks": 1510,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1101
+          "stars_period": 1211
         },
         {
           "name": "we-promise/sure",
           "url": "https://github.com/we-promise/sure",
           "description": "The personal finance app for everyone (by everyone)",
-          "summary_zh": "人人可用的个人财务应用，由社区共建，帮你轻松管理收支与预算",
-          "stars": 18190,
-          "forks": 1581,
+          "summary_zh": "人人可用的开源个人财务管理应用，由社区共建，帮你轻松追踪收支与资产",
+          "stars": 18295,
+          "forks": 1598,
           "language": "Ruby",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1430
+          "stars_period": 1375
         },
         {
           "name": "GoogleChrome/modern-web-guidance-src",
           "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
           "description": "Keep your coding agent up to date with the latest web best practices",
-          "summary_zh": "让 AI 编码助手实时掌握最新 Web 最佳实践的官方指南库，避免生成过时代码",
-          "stars": 11413,
-          "forks": 846,
+          "summary_zh": "让 AI 编码助手实时掌握最新 Web 最佳实践的 TypeScript 知识库，避免生成过时代码",
+          "stars": 11575,
+          "forks": 851,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2209
+          "stars_period": 2008
         }
       ]
     },
@@ -303,52 +323,52 @@
           "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
           "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decisi",
           "summary_zh": "LLM 驱动的多市场股票智能分析系统，整合多源行情与实时新闻生成决策看板并自动推送，支持零成本定时运行",
-          "stars": 74992,
-          "forks": 58860,
+          "stars": 75143,
+          "forks": 58941,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1371
+          "stars_period": 1520
         },
         {
           "name": "block/buzz",
           "url": "https://github.com/block/buzz",
           "description": "A hive mind communication platform",
-          "summary_zh": "用 Rust 打造的蜂群思维通信平台，让多个 AI 智能体像蜂群一样共享信息协同决策",
-          "stars": 37800,
-          "forks": 4969,
+          "summary_zh": "用 Rust 打造的去中心化群体智能通信平台，让多个 AI 代理像蜂群一样共享信息协同决策",
+          "stars": 37818,
+          "forks": 4968,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 197
+          "stars_period": 190
         },
         {
           "name": "milind-soni/OpenMausBot",
           "url": "https://github.com/milind-soni/OpenMausBot",
           "description": "Open-source Grok Bot alternative with a virtual machine that bots can use",
-          "summary_zh": "开源版Grok机器人替代方案，为AI机器人提供可操作的虚拟机环境，让Bot能真正执行任务而非仅对话",
-          "stars": 28490,
-          "forks": 4051,
+          "summary_zh": "开源版Grok机器人替代方案，为AI机器人提供可操作的虚拟机环境，让Bot能像人一样在真实系统中执行任务",
+          "stars": 28735,
+          "forks": 4092,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2461
+          "stars_period": 2457
         },
         {
           "name": "andrewyng/openworker",
           "url": "https://github.com/andrewyng/openworker",
           "description": "",
-          "summary_zh": "吴恩达开源的多智能体协作框架，让多个AI Agent分工完成复杂工作任务",
-          "stars": 19633,
-          "forks": 2814,
+          "summary_zh": "吴恩达开源的多智能体协作框架，让多个AI Agent分工完成复杂任务并自动检查纠错",
+          "stars": 19649,
+          "forks": 2817,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 160
+          "stars_period": 162
         }
       ]
     }
@@ -363,7 +383,7 @@
           "url": "http://arxiv.org/abs/2611.34928v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34928v1",
           "abstract": "Post-training large language models (LLMs) for mathematical reasoning often relies on accepted traces whose final answers pass a verifier. For hard math problems, however, such traces can be rare unde",
-          "summary_zh": "提出多样化替代推理轨迹方法，解决难题独立采样接受轨迹稀缺问题，提升大模型数学推理能力",
+          "summary_zh": "提出多样替代推理轨迹方法解决难题采样稀疏问题，显著提升大模型数学推理能力",
           "authors": [
             "Lukas Aichberger",
             "Adam Golinski",
@@ -381,7 +401,7 @@
           "url": "http://arxiv.org/abs/2611.34864v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34864v1",
           "abstract": "Since vision-language-action (VLA) policies can inherit the slow pace of human demonstrations, accelerating these demonstrations before fine-tuning can lead to faster VLA policies without an additiona",
-          "summary_zh": "提出对演示轨迹进行离线加速以微调VLA策略的RePace方法，无需部署时额外速度选择模块即可获得更快的机器人策略",
+          "summary_zh": "提出对演示轨迹进行离线加速以微调VLA策略的方法，无需部署时额外速度选择模块即可获得更快的动作策略",
           "authors": [
             "Insup Lee",
             "Hojin Jeon",
@@ -398,7 +418,7 @@
           "url": "http://arxiv.org/abs/2611.34832v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34832v1",
           "abstract": "Proverbs, as repositories of traditional wisdom, have informed human reasoning for millennia. Yet the collective prescriptions they encode have remained largely unquantified. We introduce a computatio",
-          "summary_zh": "提出基于大语言模型的计算框架分析近5万条英语谚语，首次大规模量化其编码的集体行为规范",
+          "summary_zh": "提出基于大语言模型的计算框架分析近五万条英语谚语，首次系统量化其编码的集体行为规约",
           "authors": [
             "Tomás Lejarraga",
             "Dirk U. Wulff",
@@ -437,7 +457,7 @@
           "url": "http://arxiv.org/abs/2611.34920v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34920v1",
           "abstract": "Voice agents in shared spaces must satisfy interdependent multi-user requests while upholding per-user authority, privacy, and task constraints. Existing evaluations offer limited coverage when partic",
-          "summary_zh": "提出面向共享空间语音智能体的多用户联合任务基准μ-Bench，覆盖参与者全程动态交互并兼顾权限隐私约束",
+          "summary_zh": "提出面向共享空间语音代理的多用户联合任务基准μ-Bench，覆盖参与者全程动态响应场景，弥补现有评估覆盖不足",
           "authors": [
             "Qihao Lin",
             "Guanxu Chen",
@@ -454,7 +474,7 @@
           "url": "http://arxiv.org/abs/2611.34899v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34899v1",
           "abstract": "This work presents a novel application of Earth Observation (EO) embeddings for Maritime Domain Awareness (MDA) from the perspective of the geospatial foundation model TerraMind. By operating directly",
-          "summary_zh": "提出基于TerraMind地理空间基础模型的潜空间表征方法，直接在压缩潜空间处理Sentinel-1影像以增强海域态势感知，无需原始图像即可高效完成检测任务",
+          "summary_zh": "提出基于TerraMind地理空间基础模型的潜空间表征方法，直接处理压缩嵌入而非原始Sentinel-1影像，显著提升海上态势感知效率",
           "authors": [
             "Rikard Vinge",
             "Miguel A. Belenguer-Plomer",
@@ -478,7 +498,7 @@
           "url": "http://arxiv.org/abs/2611.34934v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34934v1",
           "abstract": "AI monitors, classifiers that flag dangerous behaviour by AI agents, are often evaluated against transcripts generated by attack policies acting as proxies for dangerous behaviour in deployment. We ev",
-          "summary_zh": "通过对比不同攻击策略发现监测器假阴性率随攻击策略变化显著，揭示用单一攻击策略评估监测器会误导评估结论",
+          "summary_zh": "通过对比不同攻击策略发现监测器假阴性率随攻击策略选择而显著变化揭示用攻击策略代理评估监测器会误导评估结果",
           "authors": [
             "Charlie Griffin",
             "Oliver Makins",
@@ -495,7 +515,7 @@
           "url": "http://arxiv.org/abs/2611.34875v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34875v1",
           "abstract": "Agent patches are larger than developers', which is widely read as over-editing. But patch size does not say whether the extra edits are needed, what they are, or where they come from. We introduce De",
-          "summary_zh": "提出增量残留归因方法追踪智能体轨迹中每个代码块的来源，揭示仓库级补丁中多余编辑的构成与成因",
+          "summary_zh": "提出增量残留归因方法DRA追踪智能体轨迹中每个代码块的来源，揭示仓库级补丁中多余编辑的构成与成因",
           "authors": [
             "Aakash Goel",
             "Benjamin Steenhoek",
@@ -518,7 +538,7 @@
           "url": "http://arxiv.org/abs/2611.34935v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34935v1",
           "abstract": "Language models think in words; then multimodal models might think in images. We test whether a generated helper improves the answer to a visual question. A model describes the helper it needs and the",
-          "summary_zh": "提出让多模态模型先生成所需辅助图像再结合原图作答的自生成辅助图像推理方法，在13个视觉语言模型上验证其能提升视觉问答表现",
+          "summary_zh": "提出让模型先生成所需辅助图像再结合原图联合推理的方法，在13个视觉语言模型上验证生成图像对视觉推理的提升效果",
           "authors": [
             "Xueyang Yu",
             "Yifan Jing",
@@ -536,7 +556,7 @@
           "url": "http://arxiv.org/abs/2611.34894v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34894v1",
           "abstract": "How an object deforms when it hits the ground reveals what it is made of. From a single real video of a drop, we estimate a deformable object's density-normalized stiffness $E/ρ$, and its yield stress",
-          "summary_zh": "仅用单段真实落地视频即可前馈预测可变形物体的密度归一化刚度和屈服应力，无需真实标注训练",
+          "summary_zh": "仅用单段真实落地视频即可前馈预测可变形物体的密度归一化刚度与屈服应力，实现仿真到真实的材料参数估计",
           "authors": [
             "Ziyue Peng",
             "Yanxi Hu",
@@ -577,7 +597,7 @@
           "url": "http://arxiv.org/abs/2611.34942v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34942v1",
           "abstract": "End-to-end physical-layer learning replaces separate modulation, coding, and detection operations with an autoencoder (AE) that consists of a jointly trained encoder-decoder pair at the transmitter an",
-          "summary_zh": "提出基于迁移学习的AI原生自编码器频谱自适应方法，实现跨频段快速适配并量化其频谱敏感性",
+          "summary_zh": "提出基于迁移学习的AI原生自编码器频谱适配方法，量化频谱偏移敏感性并实现跨频谱快速自适应",
           "authors": [
             "Yalin E. Sagduyu",
             "Tugba Erpek"
@@ -594,7 +614,7 @@
           "url": "http://arxiv.org/abs/2611.34938v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34938v1",
           "abstract": "In this paper, we prove that, unless P=NP, no polynomial-time algorithm can find a tokeniser whose objective is within any constant factor of the optimum, meaning that tokenisation is not in the APX c",
-          "summary_zh": "证明除非P=NP否则多项式时间无法找到常数因子近似的最优分词器，表明分词问题不属于APX复杂度类",
+          "summary_zh": "证明除非P=NP否则不存在多项式时间常数近似算法，首次将直接和自底向上分词归为非APX类",
           "authors": [
             "Violeta Kastreva",
             "Philip Whittington",
@@ -611,7 +631,7 @@
           "url": "http://arxiv.org/abs/2611.34923v1",
           "pdf_url": "https://arxiv.org/pdf/2611.34923v1",
           "abstract": "Looped Transformers boost expressivity by reusing shared layers across loops, yet at the cost of efficiency. Pushing their expressivity-efficiency frontier requires rethinking the core mechanism conne",
-          "summary_zh": "提出混合循环Transformer架构通过动态路由相邻循环间传递的信息突破表达力与效率瓶颈显著提升循环复用效能",
+          "summary_zh": "提出混合循环Transformer架构，通过重新设计相邻循环间的信息传递机制，在保持表达力的同时显著提升循环Transformer的效率",
           "authors": [
             "Lianghui Zhu",
             "Shijie Wang",
