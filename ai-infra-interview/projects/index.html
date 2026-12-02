@@ -1185,7 +1185,7 @@ def publish_directory(stage_root: Path, final_root: Path, *, workers: int = 4) -
 </tbody>
 </table>
 <div id="lg-oss"></div>
-<h2>2. 核心开源社区贡献速查矩阵（7 个在途公开 PR · 源码逻辑与面试对应点）</h2>
+<h2>2. 核心开源社区贡献速查矩阵（已合入 1 个 · 6 个在途公开 PR）</h2>
 <p>以下 7 个公开 PR 均提炼自上述百卡异步 RL 与 32 卡多轮分层 KV Cache 生产实践中的真实边界问题，覆盖 <strong>SGLang（推理与分层缓存）</strong>、<strong>Mooncake（分布式 KV 目录）</strong> 与 <strong>VeRL（异步 Rollout 与 Megatron 训练引擎）</strong> 三大社区：</p>
 <table>
 <thead>
@@ -1211,10 +1211,10 @@ def publish_directory(stage_root: Path, final_root: Path, *, workers: int = 4) -
 <td>新增可选有界等待窗口 <code>--hicache-storage-prefetch-host-capacity-wait-ms</code> 与 <code>pending_storage_hits</code> 队列（大请求等待不阻塞后续小请求，严谨处理取消与 ID 复用）；H20 实测瞬时压力下 35B 16K 长请求 TTFT 降低 <strong>78.9%</strong>（<code>1445.6ms → 304.9ms</code>）。</td>
 </tr>
 <tr>
-<td><strong><a href="https://github.com/kvcache-ai/Mooncake/pull/5693" target="_blank">Mooncake #5693</a></strong><br/><code>prefix_indexer.cpp</code></td>
+<td><strong><a href="https://github.com/kvcache-ai/Mooncake/pull/5693" target="_blank">Mooncake #5693</a></strong> <span class="badge" style="background:#0f766e;color:#fff;padding:1px 6px;border-radius:4px;font-size:11px;">Merged</span><br/><code>prefix_indexer.cpp</code></td>
 <td>章 02 &amp; 03 · Conductor 缓存目录路由</td>
 <td><code>PrefixCacheTable::Query()</code> 原生按每个候选 <code>(instance_id, dp_rank)</code> 独立遍历每块的 Owner 集合，公共长前缀在多实例下呈近似二次方重复扫描（64 候选 8K/16K 耗时达 <code>126.9ms / 262.3ms</code>）。</td>
-<td>改为按块单次投影候选状态，用 4 位掩码跟踪 <code>device / cpu_local / cpu_share / disk</code> 累积前缀并在首次失配时 <code>swap-and-pop</code> 淘汰候选，首块全局未命中 <code>16µs</code> 短路返回；64 候选 8K/16K 查询降至 <strong>9.35ms / 19.71ms（提速 13.5x）</strong>，78 项 C++/ASan 测试通过。</td>
+<td>改为按块单次投影候选状态，用 4 位掩码跟踪 <code>device / cpu_local / cpu_share / disk</code> 累积前缀并在首次失配时 <code>swap-and-pop</code> 淘汰候选，首块全局未命中 <code>16µs</code> 短路返回；64 候选 8K/16K 查询降至 <strong>9.35ms / 19.71ms（提速 13.5x；<code>block_size=128</code> 64×2 提速 18.25x）</strong>，结合小集合/短查询直查回退消除边界回退，已正式合入 Mooncake 主干。</td>
 </tr>
 <tr>
 <td><strong><a href="https://github.com/verl-project/verl/pull/8387" target="_blank">VeRL #8387</a></strong><br/><code>async_sglang_server.py</code></td>
