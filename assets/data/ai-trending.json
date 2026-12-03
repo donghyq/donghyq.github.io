@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T05:06:07.910640+00:00Z",
+  "generated_at": "2026-12-03T09:32:27.894829+00:00Z",
   "lookback_days": 30,
-  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）。GitHub 最热方向是「Agent 技能与工具」。",
+  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
   "categories": [
     {
       "id": "agent-tools",
@@ -13,52 +13,52 @@
           "url": "https://github.com/anthropics/skills",
           "description": "Public repository for Agent Skills",
           "summary_zh": "Anthropic 官方开源的 Agent 技能库，为 AI 智能体提供可复用的模块化能力扩展",
-          "stars": 203335,
-          "forks": 23801,
+          "stars": 203829,
+          "forks": 23859,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 3492
+          "stars_period": 3361
         },
         {
           "name": "lobehub/lobehub",
           "url": "https://github.com/lobehub/lobehub",
           "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week.",
-          "summary_zh": "把超级智能体直接塞进团队现有聊天工具里自主干活并每周自我进化",
-          "stars": 86343,
-          "forks": 16384,
+          "summary_zh": "把超级智能体直接加入团队现有聊天工具，自主承接工作并每周自我进化",
+          "stars": 86395,
+          "forks": 16390,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 289
+          "stars_period": 283
         },
         {
           "name": "ComposioHQ/awesome-claude-skills",
           "url": "https://github.com/ComposioHQ/awesome-claude-skills",
           "description": "A curated list of awesome Claude Skills, resources, and tools for customizing Claude AI workflows",
           "summary_zh": "精选 Claude 技能与工具资源库，帮你快速定制和扩展 Claude AI 工作流",
-          "stars": 80815,
-          "forks": 10006,
+          "stars": 80900,
+          "forks": 10021,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 603
+          "stars_period": 628
         },
         {
           "name": "mvanhorn/last30days-skill",
           "url": "https://github.com/mvanhorn/last30days-skill",
-          "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
-          "summary_zh": "跨 Reddit、X、YouTube、HN、Polymarket 与全网调研任意话题并合成有据可依摘要的 AI Agent 技能",
-          "stars": 79068,
-          "forks": 7152,
+          "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+          "summary_zh": "一句话让 AI Agent 跨 Reddit、X、YouTube 等 15+ 平台做社交调研的智能搜索技能",
+          "stars": 79862,
+          "forks": 7328,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 4939
+          "stars_period": 4684
         }
       ]
     },
@@ -71,48 +71,48 @@
           "name": "soxoj/maigret",
           "url": "https://github.com/soxoj/maigret",
           "description": "🕵️‍♂️ Collect a dossier on a person by username from 6K websites",
-          "summary_zh": "仅凭用户名即可在6000多个网站搜集个人公开档案的开源情报调查工具",
-          "stars": 41502,
-          "forks": 3380,
+          "summary_zh": "仅凭用户名即可跨六千余网站搜集个人数字档案，开源情报调查的强大利器",
+          "stars": 41541,
+          "forks": 3387,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 283
+          "stars_period": 279
         },
         {
           "name": "rustfs/rustfs",
           "url": "https://github.com/rustfs/rustfs",
           "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms",
-          "summary_zh": "兼容 S3 的高性能 Rust 对象存储系统，可无缝迁移并与 MinIO、Ceph 共存",
-          "stars": 36785,
-          "forks": 1718,
+          "summary_zh": "兼容 S3 的高性能对象存储系统，支持与 MinIO、Ceph 等平台平滑迁移共存",
+          "stars": 36863,
+          "forks": 1728,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 302
+          "stars_period": 353
         },
         {
           "name": "ModernRelay/omnigraph",
           "url": "https://github.com/ModernRelay/omnigraph",
           "description": "Object-storage native graph database with branching and typed ontology",
-          "summary_zh": "用 Rust 打造的对象存储原生图数据库，支持分支与类型化本体，让图数据像代码一样可版本化管理",
-          "stars": 3388,
-          "forks": 352,
+          "summary_zh": "基于对象存储的原生图数据库，支持分支和类型化本体，用 Rust 打造",
+          "stars": 3407,
+          "forks": 353,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 136
+          "stars_period": 131
         },
         {
           "name": "yzsind/mydb",
           "url": "https://github.com/yzsind/mydb",
           "description": "A high-performance MySQL-compatible database for HTAP and AI agents  Mixed transactional and analytical workloads, with native AI retrieval.",
           "summary_zh": "用 Rust 打造的高性能 MySQL 兼容数据库，同时支撑事务与分析负载并原生集成 AI 检索",
-          "stars": 259,
-          "forks": 34,
+          "stars": 261,
+          "forks": 35,
           "language": "Rust",
           "topics": [
             "agent",
@@ -138,8 +138,8 @@
           "url": "https://github.com/alesha-pro/llm.asm",
           "description": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM",
           "summary_zh": "纯汇编实现Qwen3推理、裸机启动与Mini-GPT训练，零C零依赖，把大模型塞进几十KB",
-          "stars": 4622,
-          "forks": 720,
+          "stars": 5272,
+          "forks": 812,
           "language": "Assembly",
           "topics": [
             "assembly",
@@ -154,25 +154,12 @@
           "stars_period": 0
         },
         {
-          "name": "shanselman/gputaskman",
-          "url": "https://github.com/shanselman/gputaskman",
-          "description": "A GPU task manager for Windows, Linux, and WSL: per-process VRAM, GPU activity, and LLM model/KV-cache insights for NVIDIA, AMD, and Intel GPUs (plus ",
-          "summary_zh": "跨平台GPU任务管理器，实时监控每进程显存与GPU活动，并洞察LLM模型及KV缓存占用，兼容NVIDIA、AMD、Intel及昇腾",
-          "stars": 3975,
-          "forks": 202,
-          "language": "Python",
-          "topics": [],
-          "created_at": "2026-11-03T00:49:34Z",
-          "source": "search",
-          "stars_period": 0
-        },
-        {
           "name": "opensetlabs/openset-llm",
           "url": "https://github.com/opensetlabs/openset-llm",
           "description": "Fast local LLM inference on plain CPUs. No GPU, 8 GB of RAM. OpenAI-compatible server.",
-          "summary_zh": "纯 CPU 上跑本地大模型推理，8GB 内存无需 GPU，还兼容 OpenAI 接口，边缘设备部署利器",
-          "stars": 3099,
-          "forks": 325,
+          "summary_zh": "纯 CPU 上跑本地大模型推理，8GB 内存无需 GPU，提供 OpenAI 兼容接口，让边缘设备也能低成本部署 AI",
+          "stars": 3259,
+          "forks": 354,
           "language": "Python",
           "topics": [
             "ai",
@@ -189,9 +176,9 @@
         {
           "name": "huawei-csl/MACaQ",
           "url": "https://github.com/huawei-csl/MACaQ",
-          "description": "SOTA model-agnostic quantization for GGUF, local inference and beyond. Quantize and run text, image, video and audio models with llama.cpp, vLLM, Diff",
-          "summary_zh": "统一量化文本图像视频音频模型并支持 llama.cpp、vLLM、Diffusers 与 PyTorch 本地推理的模型无关 GGUF 量化方案",
-          "stars": 403,
+          "description": "SOTA model-agnostic quantization for GGUF, local inference and beyond,  accepted at AAAI'27. Quantize and run text, image, video and audio models with",
+          "summary_zh": "AAAI'27 收录的模型无关 GGUF 量化方案，一套代码量化并运行文本图像视频音频模型，兼容 llama.cpp、vLLM、Diffusers 与 PyTorch",
+          "stars": 411,
           "forks": 25,
           "language": "C++",
           "topics": [
@@ -203,6 +190,19 @@
             "gguf-quantization"
           ],
           "created_at": "2026-11-10T08:52:22Z",
+          "source": "search",
+          "stars_period": 0
+        },
+        {
+          "name": "hustvl/MeT",
+          "url": "https://github.com/hustvl/MeT",
+          "description": "Native Scalable Memory Models with Transformers",
+          "summary_zh": "将Transformer架构与可扩展原生内存模型结合，让模型在长序列任务中高效存取记忆而无需大幅增加计算开销",
+          "stars": 68,
+          "forks": 9,
+          "language": "",
+          "topics": [],
+          "created_at": "2026-11-26T11:30:52Z",
           "source": "search",
           "stars_period": 0
         }
@@ -217,20 +217,20 @@
           "name": "jingyaogong/minimind",
           "url": "https://github.com/jingyaogong/minimind",
           "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
-          "summary_zh": "两小时从零训练64M大模型的开源教程，让个人开发者低成本体验完整LLM训练流程",
-          "stars": 74394,
-          "forks": 9873,
+          "summary_zh": "两小时从零训练64M大模型的开源项目，让个人开发者低成本体验完整LLM训练流程",
+          "stars": 75066,
+          "forks": 9943,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 4273
+          "stars_period": 3992
         },
         {
           "name": "Ndarrr07/pro-llm-api-hub",
           "url": "https://github.com/Ndarrr07/pro-llm-api-hub",
           "description": "Pro LLM API Hub: Structured Dataset of Large Language Model Interfaces",
-          "summary_zh": "聚合各大语言模型接口的结构化数据集，帮开发者快速筛选可用免费 API 并对比接入",
+          "summary_zh": "结构化整理各大语言模型 API 接口的数据集，方便开发者快速检索和对比免费 AI 接口资源",
           "stars": 162,
           "forks": 0,
           "language": "HTML",
@@ -250,7 +250,7 @@
           "name": "ninetyhe-90/training-explore",
           "url": "https://github.com/ninetyhe-90/training-explore",
           "description": "Interactive explorer for learning how large language models are trained",
-          "summary_zh": "用交互式可视化拆解大语言模型训练全流程，让抽象的训练原理变得可动手探索",
+          "summary_zh": "交互式探索大语言模型训练全流程的可视化学习工具，让抽象的训练原理变得直观可感",
           "stars": 156,
           "forks": 17,
           "language": "TypeScript",
@@ -263,8 +263,8 @@
           "name": "KadenZheng/model-carving",
           "url": "https://github.com/KadenZheng/model-carving",
           "description": "Code for Model Carving: Training Transformers That Optimize Their Own Topology",
-          "summary_zh": "让 Transformer 在训练中动态剪枝自身拓扑，实现模型结构自优化的开源实现",
-          "stars": 33,
+          "summary_zh": "让 Transformer 在训练中自主剪枝并优化自身拓扑，无需人工预设结构即可得到更精简高效的模型",
+          "stars": 35,
           "forks": 3,
           "language": "Python",
           "topics": [],
@@ -283,53 +283,53 @@
           "name": "ag-ui-protocol/ag-ui",
           "url": "https://github.com/ag-ui-protocol/ag-ui",
           "description": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
-          "summary_zh": "让 AI Agent 无缝接入前端应用的交互协议，统一 Agent 与用户界面的通信标准",
-          "stars": 22422,
-          "forks": 2116,
+          "summary_zh": "让 AI Agent 无缝接入前端应用的交互协议，统一 Agent 与用户界面通信标准",
+          "stars": 22527,
+          "forks": 2071,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 883
+          "stars_period": 808
         },
         {
           "name": "a2ui-project/a2ui",
           "url": "https://github.com/a2ui-project/a2ui",
           "description": "Open-source generative UI framework: agents stream layout data, and apps render it with native components in React, Angular, Lit, Flutter, SwiftUI and",
           "summary_zh": "让 AI Agent 流式输出布局数据，由 React、Flutter、SwiftUI 等原生组件直接渲染的生成式 UI 框架",
-          "stars": 19168,
-          "forks": 1525,
+          "stars": 19251,
+          "forks": 1535,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 661
+          "stars_period": 592
         },
         {
           "name": "we-promise/sure",
           "url": "https://github.com/we-promise/sure",
           "description": "The personal finance app for everyone (by everyone)",
-          "summary_zh": "人人可用的个人财务记账应用，用 Ruby 打造并支持社区共建，让理财管理更简单透明",
-          "stars": 18746,
-          "forks": 1608,
+          "summary_zh": "人人可用的个人财务应用，用 Ruby 打造并靠社区共建，让记账理财不再有门槛",
+          "stars": 18891,
+          "forks": 1604,
           "language": "Ruby",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1015
+          "stars_period": 945
         },
         {
           "name": "GoogleChrome/modern-web-guidance-src",
           "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
           "description": "Keep your coding agent up to date with the latest web best practices",
-          "summary_zh": "让 AI 编码助手实时掌握最新 Web 最佳实践的 TypeScript 知识库，解决 AI 编码知识滞后问题",
-          "stars": 12283,
-          "forks": 803,
+          "summary_zh": "让 AI 编码助手实时掌握最新 Web 最佳实践的官方指南库，解决 AI 生成代码过时问题",
+          "stars": 12461,
+          "forks": 783,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1487
+          "stars_period": 1420
         }
       ]
     },
@@ -342,56 +342,331 @@
           "name": "ZhuLinsen/daily_stock_analysis",
           "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
           "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decisi",
-          "summary_zh": "LLM 驱动的多市场股票智能分析系统，整合多源行情与实时新闻，提供决策看板与自动推送，支持零成本定时运行",
-          "stars": 75652,
-          "forks": 59298,
+          "summary_zh": "LLM 驱动的多市场股票智能分析系统，整合多源行情与实时新闻生成决策看板并自动推送，支持零成本定时运行",
+          "stars": 75793,
+          "forks": 59372,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1408
+          "stars_period": 1260
         },
         {
           "name": "block/buzz",
           "url": "https://github.com/block/buzz",
           "description": "A hive mind communication platform",
-          "summary_zh": "用 Rust 打造的去中心化蜂群思维通信平台，让多智能体像蜂群一样共享信息协同决策",
-          "stars": 37867,
-          "forks": 4969,
+          "summary_zh": "用 Rust 构建的蜂群思维通信平台，让多个智能体共享上下文协同决策",
+          "stars": 37899,
+          "forks": 4967,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 161
+          "stars_period": 148
         },
         {
           "name": "milind-soni/OpenMausBot",
           "url": "https://github.com/milind-soni/OpenMausBot",
           "description": "Open-source Grok Bot alternative with a virtual machine that bots can use",
-          "summary_zh": "开源版Grok机器人替代方案，为Bot提供可操作的虚拟机环境，让AI能真正执行任务而非仅对话",
-          "stars": 29818,
-          "forks": 4248,
+          "summary_zh": "开源版Grok机器人替代方案，为Bot提供可操作的虚拟机环境，让AI代理能真正执行任务而非仅对话",
+          "stars": 30170,
+          "forks": 4305,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2348
+          "stars_period": 2293
         },
         {
           "name": "andrewyng/openworker",
           "url": "https://github.com/andrewyng/openworker",
           "description": "",
-          "summary_zh": "吴恩达开源的多智能体协作框架，让多个AI Agent分工完成复杂任务并自动审查纠错",
-          "stars": 19761,
-          "forks": 2830,
+          "summary_zh": "吴恩达开源的多智能体协作框架，让多个AI Agent分工完成复杂任务并自动协调工作流",
+          "stars": 19870,
+          "forks": 2845,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 197
+          "stars_period": 196
         }
       ]
     }
   ],
-  "papers": []
+  "papers": [
+    {
+      "id": "llm-reasoning",
+      "name": "🧠 LLM 推理与优化",
+      "papers": [
+        {
+          "title": "FlashRetrieve: Ultrafast and High-Throughput Sparse Retrieval using GPU Acceleration",
+          "url": "http://arxiv.org/abs/2612.04332v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04332v1",
+          "abstract": "We introduce FlashRetrieve, an exact top-k sparse retrieval engine that adapts efficient query processing techniques for use on GPUs. FlashRetrieve combines (1) dynamic block-max pruning, (2) shared-m",
+          "summary_zh": "提出适配GPU的精确top-k稀疏检索引擎FlashRetrieve，融合动态块最大剪枝、共享内存分数累加与全局top-k阈值三项技术，实现超高速高吞吐检索",
+          "authors": [
+            "Sean MacAvaney",
+            "Maik Fröbe",
+            "Ferdinand Schlatt"
+          ],
+          "categories": [
+            "cs.IR"
+          ],
+          "published": "2026-12-02T18:52:55Z"
+        },
+        {
+          "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+          "url": "http://arxiv.org/abs/2612.04321v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04321v1",
+          "abstract": "Deleting a record read at inference time is important for language model assistants when a user has entered wrong or sensitive information. Softmax attention can drop the keys and values of the record",
+          "summary_zh": "提出无需重放的线性注意力记忆记录删除方法Unwrite，实现推理时精准删除敏感或错误信息且保持模型性能",
+          "authors": [
+            "Yihao Qiao",
+            "Sihao Hu"
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL"
+          ],
+          "published": "2026-12-02T18:47:33Z"
+        },
+        {
+          "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+          "url": "http://arxiv.org/abs/2612.04294v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04294v1",
+          "abstract": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a ba",
+          "summary_zh": "提出将推测解码的外部性纳入调度管理的方法Cadence，通过按请求分配推测预算避免单个请求拖慢整批解码，显著提升LLM服务吞吐与延迟表现",
+          "authors": [
+            "Swapnil Gandhi",
+            "Christos Kozyrakis"
+          ],
+          "categories": [
+            "cs.DC",
+            "cs.AI",
+            "cs.CL"
+          ],
+          "published": "2026-12-02T18:31:39Z"
+        }
+      ]
+    },
+    {
+      "id": "rag-retrieval",
+      "name": "🔍 RAG 与检索增强",
+      "papers": [
+        {
+          "title": "EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying",
+          "url": "http://arxiv.org/abs/2612.04361v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04361v1",
+          "abstract": "Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their motions, and maintain stable support. Existing methods typically rely on external tracking",
+          "summary_zh": "提出分层框架EgoCo，仅凭第一视角感知实现双人形机器人协同搬运，无需外部追踪或预设运动引导",
+          "authors": [
+            "Qixin Xiao",
+            "Zhengjie Xu",
+            "Ye Li"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.CV",
+            "cs.LG"
+          ],
+          "published": "2026-12-02T18:59:55Z"
+        },
+        {
+          "title": "Rebalance to Retrieve: Closed-Loop Semantic Supplementation for Image-Text Matching",
+          "url": "http://arxiv.org/abs/2612.04324v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04324v1",
+          "abstract": "Image-text matching compares two representations tacitly assumed to describe the same content at comparable granularity. They usually do not: a caption names a handful of concepts while its image affo",
+          "summary_zh": "提出语义覆盖失衡度量与闭环语义补充机制，通过重平衡检索缓解图文粒度不匹配，显著提升图像文本匹配性能",
+          "authors": [
+            "Guangyuan Dong",
+            "Xuanbo Su",
+            "Yufei Luo"
+          ],
+          "categories": [
+            "cs.MM",
+            "cs.AI",
+            "cs.IR"
+          ],
+          "published": "2026-12-02T18:48:04Z"
+        },
+        {
+          "title": "AeroPartBench: Error Dilution and Cancellation in the Evaluation of Neural Aerodynamics",
+          "url": "http://arxiv.org/abs/2612.04313v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04313v1",
+          "abstract": "Neural aerodynamic predictors are ranked by whole-surface error. Surface averaging gives small components little weight (error dilution), and force integration cancels opposing local errors (error can",
+          "summary_zh": "提出误差稀释与抵消分析框架揭示全局表面误差掩盖局部预测缺陷并评估九个神经气动模型",
+          "authors": [
+            "Peiyu Zang",
+            "Chenheng Xu",
+            "Yixin Zhu"
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "published": "2026-12-02T18:41:56Z"
+        }
+      ]
+    },
+    {
+      "id": "agent-planning",
+      "name": "🤖 Agent 与规划",
+      "papers": [
+        {
+          "title": "Grounded Policy Learning for Computer Use Agents",
+          "url": "http://arxiv.org/abs/2612.04357v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04357v1",
+          "abstract": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently tak",
+          "summary_zh": "提出接地策略学习方法解决计算机使用代理动作脱离屏幕问题，显著提升长程桌面操作可靠性",
+          "authors": [
+            "Hyunseo Yang",
+            "Byungwoo Jeon",
+            "Jinheon Baek"
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.CL",
+            "cs.CV"
+          ],
+          "published": "2026-12-02T18:59:45Z"
+        },
+        {
+          "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+          "url": "http://arxiv.org/abs/2612.04338v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04338v1",
+          "abstract": "Spatial reasoning remains challenging for frontier vision-language models (VLMs). Recent hand-designed harnesses substantially improve spatial reasoning, suggesting that much of the gap is procedural,",
+          "summary_zh": "提出空间推理框架SpatialDarwin，通过进化搜索自动优化推理流程而非依赖人工设计，显著提升前沿视觉语言模型的空间推理表现",
+          "authors": [
+            "Shwetha Ram",
+            "Fabian Caba Heilbron",
+            "Pankaj Nathani"
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG"
+          ],
+          "published": "2026-12-02T18:55:16Z"
+        },
+        {
+          "title": "Inferring cognitive profiles with cognition-conditioned deep inverse planning",
+          "url": "http://arxiv.org/abs/2612.04336v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04336v1",
+          "abstract": "Bounded rationality proposes that humans think and act as best they can given limited cognitive resources. For example, to solve complex problems, people routinely engage in subtasking, in which they ",
+          "summary_zh": "提出认知条件化深度逆向规划方法，从子任务链行为中推断有限理性认知特征并验证其有效性",
+          "authors": [
+            "Sounak Banerjee",
+            "Deepak Edakkattil Gopinath",
+            "Bonnie Yang"
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.HC"
+          ],
+          "published": "2026-12-02T18:54:53Z"
+        }
+      ]
+    },
+    {
+      "id": "multimodal",
+      "name": "🖼️ 多模态",
+      "papers": [
+        {
+          "title": "AfterMath: Predicting 3D World Motion from Human and Robot Actions",
+          "url": "http://arxiv.org/abs/2612.04328v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04328v1",
+          "abstract": "Anticipating how the world will respond to our actions is a central aspect of physical intelligence. We study this problem through action-conditioned 3D point trajectory prediction: given an initial i",
+          "summary_zh": "提出动作条件三维点轨迹预测框架AfterMath，统一建模人与机器人动作对世界运动的影响并实现精准预测",
+          "authors": [
+            "Suyu Ye",
+            "Yash Jangir",
+            "Tianmin Shu"
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.RO"
+          ],
+          "published": "2026-12-02T18:50:23Z"
+        }
+      ]
+    },
+    {
+      "id": "alignment-safety",
+      "name": "🛡️ 对齐与安全",
+      "papers": [
+        {
+          "title": "Actor-Critic Neural Control Barrier Functions for Metric Temporal Logic Tasks",
+          "url": "http://arxiv.org/abs/2612.04327v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04327v1",
+          "abstract": "Recent works have developed control barrier function (CBF) based methods for enforcing safety and temporal constraints in robotic systems. However, synthesizing feedback controllers for nonlinear syst",
+          "summary_zh": "提出演员-评论家神经控制屏障函数方法，实现非线性系统在度量时序逻辑规范下的反馈控制综合，满足严格时序约束",
+          "authors": [
+            "Shubham Sanjeev Kolhe",
+            "Jie Fu"
+          ],
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "published": "2026-12-02T18:49:55Z"
+        }
+      ]
+    },
+    {
+      "id": "other-paper",
+      "name": "📝 其他前沿",
+      "papers": [
+        {
+          "title": "FLIP: Fast and Accurate Global Lipschitz Estimation for Large Feedforward Networks",
+          "url": "http://arxiv.org/abs/2612.04353v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04353v1",
+          "abstract": "The Lipschitz constant of neural networks is widely used in robustness, control, generalization bounds, and training stability. As modern neural networks continue to scale, existing methods for Lipsch",
+          "summary_zh": "提出面向大型前馈网络的快速全局Lipschitz估计方法FLIP，兼顾速度与紧致性，显著优于现有耗时或过松的方法",
+          "authors": [
+            "Hongbo Chen",
+            "Zihao Ren"
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "math.OC"
+          ],
+          "published": "2026-12-02T18:59:21Z"
+        },
+        {
+          "title": "Double Conditioning Architecture: A Hybrid Neural Approach for Refining Multi-Horizon Demand Forecasts",
+          "url": "http://arxiv.org/abs/2612.04348v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04348v1",
+          "abstract": "Multi-horizon demand forecasting presents challenges related to temporal accuracy and cumulative demand volume estimation, even when forecasts are already available. This study proposes Double Conditi",
+          "summary_zh": "提出双条件混合神经架构DCA以精炼现有多期需求预测，兼顾时序精度与累计量估计",
+          "authors": [
+            "Adolfo Gonzalez",
+            "Victor Parada"
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.CE"
+          ],
+          "published": "2026-12-02T18:59:02Z"
+        },
+        {
+          "title": "Toward a Science of RL Dynamics: Introducing Trait Selection Decomposition",
+          "url": "http://arxiv.org/abs/2612.04323v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.04323v1",
+          "abstract": "Why do some model traits become more common during RL training, and which training pressures drive these changes? Identifying the training pressures that make misaligned traits more common is crucial ",
+          "summary_zh": "提出特质选择分解框架，将RL训练中模型特质变化归因于不同训练压力，为从根源干预错位特质提供原理性工具",
+          "authors": [
+            "Teun van der Weij",
+            "Paul M. Schindler",
+            "Joschka Braun"
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "published": "2026-12-02T18:48:01Z"
+        }
+      ]
+    }
+  ]
 }
