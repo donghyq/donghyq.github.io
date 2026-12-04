@@ -10,11 +10,11 @@ toc: true
 
 ## 太长不看（TL;DR）
 
-DeepInfer 开源的是执行内核，不是推理服务：只交付单模型离线引擎，KV 存储、E/P/D 编排、跨副本负载均衡都留在生产系统里。这篇按源码拆三层——显存里存了什么、单步怎么和主机重叠、换到昇腾要重写哪几处。仓库口径给代码位置（文末有对照表），外部口径标来源。
+DeepInfer 开源的是执行内核，不是推理服务：只交付单模型离线引擎，KV 存储、E/P/D 编排、跨副本负载均衡都留在生产系统里。这篇按源码走一遍：显存里存了什么，单步怎么和主机重叠，换到昇腾要重写哪几处。仓库口径给代码位置（文末有对照表），外部口径标来源。
 
 1. **长上下文的收益主要来自「少算一段」**。CED 结构下 encoder 写全局 KV、decoder 只算末尾一小段滑动窗口，decoder 侧 Prefill 可以整段跳过 99,866 行；代价是缓存命中上界被钉在 `L − 134`。
-2. **显存里是两套结构**。按 token 分页的 Block 池随长度线性增长；按序列占槽的 State ring 长度恒定。短请求高并发时先满的是 State。
-3. **异步与共识是两件事**。ZOS 把后处理挪到下一步前向背后，解决 CPU 露头；相位由 DP 组两轮 all-reduce 投票决定，第二轮防的是「全组空手还硬做一步」的活锁。
+2. **显存的紧张点不在 KV，在 State**。分页 Block 池随长度线性增长，但按序列占槽的 State ring 长度恒定；短请求高并发时先满的是 State。
+3. **CPU 露头和步型不一致，是两个独立问题**。ZOS 把后处理挪到下一步前向背后；相位由 DP 组两轮 all-reduce 投票决定，第二轮防的是「全组空手还硬做一步」的活锁。
 4. **投机收益取决于工作点**。DSpark 把每步验证量从固定 5 个压到 3.2–4.4，60 并发时吞吐 +5.4%，16 并发时 −1.5%，所以必须按实测曲线算。
 5. **国产卡适配的关键在三处非算子项**：1GiB HBM 大页池决定 KV 块数取全组最小值，UDMA 决定权重重排的停顿，非对称 P/D 配比决定首字延迟。
 
@@ -64,7 +64,7 @@ DeepInfer 开源的是执行内核，不是推理服务：只交付单模型离�
 
 ### 1.2 通用框架的取舍
 
-通用推理框架要在模型定义、KV 管理与调度器之间留松耦合接口，才能兼容几百种 HF 结构。代价是四件事没法在同一条执行链路上一起做完：跨层 KV 复用、模型专属投机草稿、算子大融合、硬件专属通信优化。DeepInfer 放弃前者的通用性，换这四件事的协同——**围绕单个旗舰模型做从调度器到算子库的端到端设计**。
+通用推理框架要在模型定义、KV 管理与调度器之间留松耦合接口，才能兼容几百种 HF 结构。代价是四件事没法在同一条执行链路上一起做完：跨层 KV 复用、模型专属投机草稿、算子大融合、硬件专属通信优化。DeepInfer 放弃前者的通用性，换这四件事的协同：围绕单个旗舰模型，从调度器一路做到算子库。
 
 <a id="ch2"></a>
 ## 2. 开源边界：引擎开源，存储与负载均衡没开源
@@ -93,7 +93,7 @@ README 只用三行写清缺口：一个 KV cache 系统、VE/Prefill/Decode 分
 
 ### 3.1 三段执行
 
-一步之内做三件事：调度器先定全组做 Prefill 还是 Decode（靠 DP 组两轮投票，第 11 节），再把长 Prompt 按预算切成 chunk；接下来提交前向，把固定 shape 的解码算子与投机验证捕获进 Device Graph，同时让 CPU 去做上一步的后处理（第 10 节）；解码阶段由草稿模块生成候选 token、按置信度分配验证预算（第 9 节），并按窗口统计各专家命中频次，到周期后原地重排权重（第 12 节）。
+一步之内做三件事。调度器先定全组做 Prefill 还是 Decode（靠 DP 组两轮投票，第 11 节），再把长 Prompt 按预算切成 chunk。接着提交前向，把固定 shape 的解码算子与投机验证捕获进 Device Graph，同时让 CPU 去做上一步的后处理（第 10 节）。解码阶段则由草稿模块生成候选 token、按置信度分配验证预算（第 9 节），并按窗口统计各专家命中频次，到周期后原地重排权重（第 12 节）。
 
 ### 3.2 chunk 切分发生在哪一层
 
@@ -101,9 +101,7 @@ README 只用三行写清缺口：一个 KV cache 系统、VE/Prefill/Decode 分
 
 **开源调度器只按 token 预算切。** 约束两条：单步 token 数不超过 `max_num_batched_tokens`，CP 大于 1 时按两倍 CP 规模对齐；单步 KV 总长不超过 `prefill_max_sum_seqlen_k`，默认 2M。`chunked_prefill` 默认关闭，此时 `max_num_batched_tokens` 必须不小于 `max_model_len`，超长请求直接拒收。
 
-**带时间预算的切分在闭源的 Prefill Load Balancer 里。** 每步给一个 `compute_quota_limit`（纳秒），用拟合好的二次代价模型反解「恰好用完预算」的 query token 数，不超过 32,768 的上限，并对 DP 组做一次 MIN 归约把预算压到最紧的 rank。
-
-仓库里的 `FlopsEstimator` 只服务 MFU 统计，不参与切分决策。
+**带时间预算的切分在闭源的 Prefill Load Balancer 里。** 每步给一个 `compute_quota_limit`（纳秒），用拟合好的二次代价模型反解「恰好用完预算」的 query token 数，不超过 32,768 的上限，并对 DP 组做一次 MIN 归约把预算压到最紧的 rank。仓库里的 `FlopsEstimator` 只服务 MFU 统计，不参与切分决策。
 
 <a id="ch4"></a>
 ## 4. 两类缓存：分页 Block 与按序列的 State Ring
@@ -112,19 +110,19 @@ README 只用三行写清缺口：一个 KV cache 系统、VE/Prefill/Decode 分
 
 ### 4.1 分页 Block 池
 
-沿用 PagedAttention 的机制，只是块更大：每块固定 128 个 token，块内按 128 字节对齐（MXFP8 与稀疏 FP4 的 block 布局要求）。这两个常数在仓库里是硬编码的，没做成可调参数。池里有两类张量：
+沿用 PagedAttention 的机制，只是块更大：每块固定 128 个 token，块内按 128 字节对齐（MXFP8 与稀疏 FP4 的 block 布局要求）。这两个常数在仓库里是硬编码的，没做成可调参数。
 
-- **`ca_cache`**：压缩后的主 KV，每个 block 存 `block_size / ratio` 行。V4.1 每 token 存数据加 scale，per-16 FP4 时 288 字节，MXFP8 时 528 字节。
-- **`ica_cache`**：稀疏索引用的 K，每 token 为 `index_head_dim / 2 + index_head_dim / 32`，即 FP4 数据加 per-32 的 UE8M0 scale。它服务 `DeepSelect` 的块级 top-k，注意力主路径的复杂度从「随上下文长度」变成「随 top-k」。
+池里的 `ca_cache` 是压缩后的主 KV，每个 block 存 `block_size / ratio` 行。V4.1 每 token 存数据加 scale，per-16 FP4 时 288 字节，MXFP8 时 528 字节。
+
+`ica_cache` 存稀疏索引用的 K，每 token 为 `index_head_dim / 2 + index_head_dim / 32`，也就是 FP4 数据加 per-32 的 UE8M0 scale。它服务 `DeepSelect` 的块级 top-k，注意力主路径的复杂度因此从随上下文长度变成随 top-k。
 
 ### 4.2 按序列的 State Ring
 
 每条序列占一个固定 slot，slot 数 = `1.2 × max_num_seqs + 1`。每个 slot 是一个 `StateBlock`，从头到尾分两段：
 
-- **stored region**：需要跨请求持久化的 SWA 窗口，V4.1 存前 20 层，每 token 528 字节（512B FP8 数据 + 16B UE8M0 scale）。
-- **dropped region**：consumer 层的 SWA（不落盘，靠 prefill 重算）与压缩窗口的累加器 `ca_state` / `ica_state`。
+stored region 是要跨请求持久化的 SWA 窗口，V4.1 存前 20 层，每 token 528 字节（512B FP8 数据 + 16B UE8M0 scale）。dropped region 则是 consumer 层的 SWA（不落盘，靠 prefill 重算）与压缩窗口的累加器 `ca_state` / `ica_state`。
 
-关键在 ring 长度：`swa_cache` 是 `窗口 + 回溯余量`，`ca_state` / `ica_state` 是 `压缩比 + 回溯余量 − 1`，**都是常数，与上下文长度无关**。真正随长度线性增长的只有分页 Block 池。这也是短请求高并发下 State 池比 KV 池先满的原因。
+关键在 ring 长度：`swa_cache` 是 `窗口 + 回溯余量`，`ca_state` / `ica_state` 是 `压缩比 + 回溯余量 − 1`，**都是常数，与上下文长度无关**。真正随长度线性增长的只有分页 Block 池。短请求高并发下 State 池会比 KV 池先满，原因就在这里。
 
 ![图 2｜两类缓存与 StateBlock 的内部布局](/assets/img/posts/deepinfer-ascend/fig-3-1-cache-layout.svg)
 
@@ -149,13 +147,13 @@ V4.1-Flash 是 40 层的 CED（Causal Encoder-Decoder）结构：前 20 层 enco
 官方给出的 V4.1 配置是 `DEEPINFER_YOCO_PREFILL_TRUNCATION_MODE=compact` 加 `DEEPINFER_YOCO_PREFILL_KEEP_TOKENS=140`（代码里 mode 默认 `off`，KEEP_TOKENS 默认未设）。`compact_yoco_boundary()` 要同步压缩的不只是 hidden：
 
 - 主 hidden 与 residual，按保留位置的索引做 gather；
-- `HCLazyPostData` 里的四个 per-token 张量（`residual` / `post_layer_mix` / `comb_res_mix` / `pre_layer_mix`）——mHC 把残差流扩成了多条并行通路，残差侧不是一份数据；
+- `HCLazyPostData` 里的四个 per-token 张量（`residual` / `post_layer_mix` / `comb_res_mix` / `pre_layer_mix`），因为 mHC 把残差流扩成了多条并行通路，残差侧不是一份数据；
 - 跨层运行时的 `topk_indices` 与 `block_candidate_idxs`；
 - 然后**主动清空** `candidate_mqa_lens` 与 `candidate_mqa_schedule_metadata`：query 行布局变了，这些派生量必须在新布局上重建。这一步最容易漏，漏了出的是静默错误。
 
 CP 大于 1 时不是简单 gather，而是「**先 compact 再 CP**」：先选出保留行，再重做 zigzag 切分，并生成边界重分布索引。整个 batch 只有一个贡献者时走 broadcast，否则走 all-gather。
 
-另一种更保守的模式是 `mask`：保留全部 query，只把 SWA 可见域收窄到「原始滑窗 ∩ 末尾 keep_tokens 矩形」。两者在保留区间内的注意力数值一致——`compact` 省计算，`mask` 保布局。
+另一种更保守的模式是 `mask`：保留全部 query，只把 SWA 可见域收窄到「原始滑窗 ∩ 末尾 keep_tokens 矩形」。两者在保留区间内的注意力数值一致，区别是 `compact` 省计算，`mask` 保布局。
 
 ### 5.3 keep_tokens 的下界
 
@@ -170,13 +168,13 @@ CP 大于 1 时不是简单 gather，而是「**先 compact 再 CP**」：先选
 
 prefill 结束后，在序列末尾预留一个 token 再向下取整到 128 的倍数；一个完整的 128 单位都凑不出来，这一轮就不落。chunked prefill 期间不落盘，只在最后一个 chunk 落。decode 期间在显存里额外分配一块副本区，每次请求跨过 128 边界就把当前窗口复制过去，请求结束时取最近一次完成的拷贝，挂载点同样向下取整。
 
-落盘内容只有 SWA：20 层 × 134 token × 528 字节 = 1,415,040 字节，约 1.35 MiB 一条序列。压缩 KV 不进落盘路径——压缩窗口的边界天然对齐 128 的落盘粒度，没有跨边界依赖，重建代价可控，所以 `StateBlock` 把 `ca_state` / `ica_state` 放在 dropped region。
+落盘内容只有 SWA：20 层 × 134 token × 528 字节 = 1,415,040 字节，约 1.35 MiB 一条序列。压缩 KV 不进落盘路径。压缩窗口的边界天然对齐 128 的落盘粒度，没有跨边界依赖，重建代价可控，所以 `StateBlock` 把 `ca_state` / `ica_state` 放在 dropped region。
 
 ### 6.2 介质与命中
 
-**落盘介质不是 3FS。** 走 3FS 的是分页 Block KV；SWA 只留在产出它的机器的 host 内存里，单副本。Entrypoint 维护一份「逻辑统一、物理按键分区」的内存目录记录谁持有它，跨机命中通过 400G VLAN 回拉。
+**落盘介质同样不是 3FS。** 走 3FS 的只有分页 Block KV；SWA 只留在产出它的机器的 host 内存里，单副本。Entrypoint 维护一份「逻辑统一、物理按键分区」的内存目录记录谁持有它，跨机命中通过 400G VLAN 回拉。
 
-**命中判定受 YOCO 约束。** 对长度 `L` 的输入，最大命中长度不超过 `L − 134`。在上界内先查 Block KV 得到 `L1`（128 的倍数），再查 `L1 − 128` 到 `L1` 这段 SWA：命中取 `L1`，未命中退一个块取 `L1 − 128` 并重算这 128 个 token。SWA Bounded Replay 的作用就是这个——回放代价是常数，与上下文长度、层数都无关。
+命中判定还要受 YOCO 约束：对长度 `L` 的输入，最大命中长度不超过 `L − 134`。在上界内先查 Block KV 得到 `L1`（128 的倍数），再查 `L1 − 128` 到 `L1` 这段 SWA：命中取 `L1`，未命中退一个块取 `L1 − 128` 并重算这 128 个 token。SWA Bounded Replay 在 encoder 侧干的就是这件事：把回放代价压成常数，与上下文长度、层数都无关。
 
 粒度还带来一个取舍：打开 prefill 额外存 state 的开关后，kvstore 视角的 SWA ring 会多存 128 个 token 再加 `KEEP_TOKENS`。prefill 结束不一定落在 128 的倍数上，不多存一段，多轮请求的第 2 轮就命不中。
 
@@ -185,7 +183,7 @@ prefill 结束后，在序列末尾预留一个 token 再向下取整到 128 的
 
 ### 7.1 瓶颈在访存延迟
 
-Engram 层用哈希 token n-gram 查一张大型 FP8 嵌入表。每步前向只读极少数行，瓶颈完全不在 FLOPS，而在**表放在哪、随机访存延迟多少**——要解决的是让那几行的读取不落在关键路径上。
+Engram 层用哈希 token n-gram 查一张大型 FP8 嵌入表。表大到单卡显存放不下，而每步前向只读其中极少数行，所以瓶颈不在 FLOPS，而在表放在哪、随机访存延迟多少。
 
 ### 7.2 ENP 分片与两条路径
 
@@ -201,23 +199,23 @@ Engram 层用哈希 token n-gram 查一张大型 FP8 嵌入表。每步前向只
 
 MoE 解码阶段单卡每步的 token 数远小于 Prefill。如果把路由分发、专家 GEMM、结果聚合、门控、残差都拆成独立 kernel，会付两笔刚性开销：中间激活反复写回 HBM，以及几十个微小 kernel 的连续 launch 延迟。
 
-底层是六套自研组件：`FlashMLA`（稀疏注意力）、`DeepGEMM`（BF16 到 FP4 的矩阵乘）、`DeepEP`（专家并行通信）、`DeepSelect`（稀疏块筛选）、`TileKernels`、以及自定义 TileLang 算子。在这之上，高频路径被合并成三个真正存在的融合入口：
+底层是六套自研组件：`FlashMLA`（稀疏注意力）、`DeepGEMM`（BF16 到 FP4 的矩阵乘）、`DeepEP`（专家并行通信）、`DeepSelect`（稀疏块筛选）、`TileKernels`、以及自定义 TileLang 算子。在这之上，高频路径合并成三个算子：
 
-- **`MegaMoE`**：把 token dispatch、专家 GEMM、combine 收进一个 kernel。
-- **`MegaGate`**：把门控打分（含 correction bias、图像 token 偏置、scoring 函数）、top-k 选择、EPLB 逻辑专家到物理专家的映射、以及缩放系数收进一次调用，直接产出 `topk_idx` 与 `topk_weights`。
-- **`Mega-MHC`**：mHC 把残差流从单路扩成 `hc_mult` 条并行通路，每个子层前后各做一次混合；`Mega-MHC` 把「上一子层的 post 混合 + 本子层的 pre 混合 + RMSNorm + 后续 GEMM 需要的 FP8/FP4 量化布局」一次做完。
+`MegaMoE` 把 token dispatch、专家 GEMM、combine 收进一个 kernel；`MegaGate` 把门控打分（含 correction bias、图像 token 偏置、scoring 函数）、top-k 选择、EPLB 逻辑专家到物理专家的映射、以及缩放系数收进一次调用，直接产出 `topk_idx` 与 `topk_weights`。
+
+`Mega-MHC` 针对的是 mHC 这个结构：它把残差流从单路扩成 `hc_mult` 条并行通路，每个子层前后各做一次混合。`Mega-MHC` 把上一子层的 post 混合、本子层的 pre 混合、RMSNorm，以及后续 GEMM 需要的 FP8/FP4 量化布局一次做完。
 
 ### 8.2 融合的前提
 
-三个算子都不是运行时把 kernel 叠起来，而是要求布局与缓冲在更早的阶段就准备好：
+三个算子在设计上把准备工作提前了：布局与缓冲要在更早的阶段就绪，运行时只是调用。
 
 `MegaMoE` 要求激活是 E4M3、且要有预分配的激活与 scale 缓冲区（激活层的校验代码里直接 assert），权重还要先经 `transform_weights_for_mega_moe()` 重排成 packed 布局。`Mega-MHC` 只在 `hc_mult == 4` 且通道数满足对齐条件时才走快路径。**融合的收益来自权重布局与 buffer 规划阶段的准备，不是运行时的拼接。**
 
 ### 8.3 EP 超过 32 之后
 
-官方文档对 `MegaMoE` 的定性很干脆：在 scale-up 域内它是通用解，无论 EP 多大、batch 多大都明显快过非融合版本。但有一条反直觉的边界——**decode 侧 EP 超过 32 后，`MegaMoE` 的性能不再随 EP 增长**。
+官方文档对 `MegaMoE` 的定性很干脆：在 scale-up 域内它是通用解，无论 EP 多大、batch 多大都明显快过非融合版本。但有个反直觉的边界：**decode 侧 EP 超过 32 后，`MegaMoE` 的性能不再随 EP 增长**。
 
-原因不复杂：EP 变大原本是为了提高算术强度、摆脱带宽瓶颈，一旦不再受带宽限制，多出来的只有通信与同步开销；此外同一超节点里跑多个任务会互相干扰，这也是「整个超节点给一个 EP 组」的部署理由。
+原因不复杂：EP 变大原本是为了提高算术强度、摆脱带宽瓶颈，一旦不再受带宽限制，多出来的只有通信与同步开销；而且同一超节点里跑多个任务会互相干扰，所以部署上会给整个超节点一个 EP 组。
 
 开源版与内部版在算子层面还有一点差距：`FlashMLA` 少了一处手工 SASS 优化，decode kernel 慢 5%–10%，但端到端差距不超过 5%。
 
@@ -237,13 +235,13 @@ DSpark 不是「每个请求各自算一个最优前缀长度」，而是一个�
 
 ### 9.2 累乘与错位一轮
 
-**接受率是累乘的。** 每个请求的 5 个位置做 `accept_rate *= confidence[i][j]`，得到位置级的累计接受率。
+接受率是累乘的：每个请求的 5 个位置做 `accept_rate *= confidence[i][j]`，得到位置级的累计接受率。
 
-**而且刻意错开一轮：** 算 `Q` 用第 N−2 轮的接受率，分配每请求长度用第 N−1 轮的。原因是必须保证 `confidence_{i+1..}` 不会反过来影响 `draft_token_i` 是否被验证——否则「验证哪些 token」会依赖「这些 token 的验证结果」，闭环自指。
+更关键的是错开一轮：算 `Q` 用第 N−2 轮的接受率，分配每请求长度用第 N−1 轮的。原因是必须保证 `confidence_{i+1..}` 不会反过来影响 `draft_token_i` 是否被验证，否则「验证哪些 token」就依赖了「这些 token 的验证结果」，闭环自指。
 
-**ZOS 打开时，第 3 步不能在 CPU 上做。** 调度第 N+1 步时，第 N 步的 confidence 还没回来。所以 CPU 只负责定预算 `Q` 和长度上界，每请求的分配在 GPU 上由 TileLang kernel 完成（累乘、全局排序取 top-k、融合 remap scatter），结果写回 pinned 的 host buffer 供采样使用。
+ZOS 打开时，第 3 步不能在 CPU 上做。调度第 N+1 步时，第 N 步的 confidence 还没回来。所以 CPU 只负责定预算 `Q` 和长度上界，每请求的分配在 GPU 上由 TileLang kernel 完成（累乘、全局排序取 top-k、融合 remap scatter），结果写回 pinned 的 host buffer 供采样使用。
 
-置信度本身可校准：`DEEPINFER_DFLASH_CONFIDENCE_HEAD_TEMPERATURE` 支持给每档草稿位单独设温度，说明这个 head 输出的概率需要温度缩放，不是直接用。
+置信度本身可校准：`DEEPINFER_DFLASH_CONFIDENCE_HEAD_TEMPERATURE` 支持给每档草稿位单独设温度，也就是说这个 head 输出的概率需要做温度缩放。
 
 ### 9.3 收益取决于工作点
 
@@ -283,19 +281,19 @@ sampler_output    = self.model_runner.execute_sample(...)          # 3. sample �
 self.prev_step_state = curr_step_state                             # 4. 挂起，留给下一步消化
 ```
 
-ZOS 同时作用于 Prefill 与 Decode——两步的后处理都被推迟到下一次前向背后，不是只对 decode 生效。开关按引擎角色区分：`NORMAL` 与 `COMPLETION` 默认开，`PROMPT` 默认关。P/D 分离部署里 Prefill 引擎拿不到这条收益，它的收益来自负载均衡器侧的「用当前步剩余时间预取下一批请求」。
+ZOS 同时作用于 Prefill 与 Decode：两步的后处理都被推迟到下一次前向背后。开关按引擎角色区分：`NORMAL` 与 `COMPLETION` 默认开，`PROMPT` 默认关。P/D 分离部署里 Prefill 引擎拿不到这条收益，它的收益来自负载均衡器侧的「用当前步剩余时间预取下一批请求」。
 
 ### 10.2 滞后一步的元数据
 
-后处理推迟，意味着 CPU 侧看到的 `seqlens_q` / `seqlens_k` 比设备慢一步。本步 batch 与上一步有交集时，长度要用上一步的采样结果修正：`prepare_zos_inputs()` 返回一份 remap 与修正后的长度，把修正打进 GPU kernel，CPU 侧再用写回值覆盖本地元数据。同一机制也衔接 prefill 与 decode——在途 chunk 计入 cached 长度与 KV 预留，最后一个 chunk 采样出的 token 与占位草稿直接以 device 输入交给第一步 decode，不绕回 CPU。
+后处理推迟，意味着 CPU 侧看到的 `seqlens_q` / `seqlens_k` 比设备慢一步。本步 batch 与上一步有交集时，长度要用上一步的采样结果修正：`prepare_zos_inputs()` 返回一份 remap 与修正后的长度，把修正打进 GPU kernel，CPU 侧再用写回值覆盖本地元数据。同一机制也衔接 prefill 与 decode：在途 chunk 计入 cached 长度与 KV 预留，最后一个 chunk 采样出的 token 与占位草稿直接以 device 输入交给第一步 decode，不绕回 CPU。
 
 ### 10.3 抢占：终止而非重算
 
-开源版里 `SchedulerConfig._verify_args()` 有一条硬断言，要求 `stop_preempted_request` 恒为真——也就是说**抢占即终止**。代码里的重算分支（重置后重新入队）存在，但被产品化关闭了。注释写明了原因：恢复重算之前，要先解决「多个未完成的 prefill chunk 超过 90% KV 水位后无法续跑」的问题。
+开源版里 `SchedulerConfig._verify_args()` 有一条硬断言，要求 `stop_preempted_request` 恒为真，也就是抢占即终止。代码里的重算分支（重置后重新入队）存在，但被产品化关闭了。注释写明了原因：恢复重算之前，要先解决「多个未完成的 prefill chunk 超过 90% KV 水位后无法续跑」的问题。
 
 `COMPLETION` 引擎在构造期就会被拦：它没有 prefill 通道，无法重算被抢占的请求，必须配 `stop_preempted_request=true` 才能启动。
 
-结构化输出请求再多一层约束：SO 状态无法重算，被抢占时以失败结束。SO 的编译本身是解耦的——编译机把格式编译成文法自动机，运行时每步推进自动机、生成合法 token 掩码，编译结果缓存起来供后续请求复用。
+结构化输出请求再多一层约束：SO 状态无法重算，被抢占时以失败结束。SO 的编译本身与运行解耦：编译机把格式编译成文法自动机，运行时每步推进自动机、生成合法 token 掩码，编译结果缓存起来供后续请求复用。
 
 <a id="ch11"></a>
 ## 11. DP 相位共识：两轮 all-reduce 投票
@@ -323,7 +321,7 @@ C++ 调度器的处理方式是**按尝试点投票**，不是每步都投：
 第二轮  MIN(outputs ? 0 : 1) == 0        // 这一轮真的有人排出了 prefill
 ```
 
-第二轮是必须的：`want` 只看了队列非空，实际调度仍可能因为 slot 满或 KV 块不够而空手。如果全组都空手还硬做一次空 prompt step，`decode_step` 会被清零，下一步接着投票、接着空手——running 队列满加 waiting 非空就死循环了。所以「全组空手必须转 decode」是一条防止活锁的规则，不是优化。组内确实有 rank 在做 prompt 时，其余 rank 返回空 prompt step 保持步型一致。
+第二轮是必须的：`want` 只看了队列非空，实际调度仍可能因为 slot 满或 KV 块不够而空手。如果全组都空手还硬做一次空 prompt step，`decode_step` 会被清零，下一步接着投票、接着空手，running 队列满加 waiting 非空就死循环了。所以「全组空手必须转 decode」是一条防止活锁的规则，不是优化。组内确实有 rank 在做 prompt 时，其余 rank 返回空 prompt step 保持步型一致。
 
 ### 11.3 为什么生产不用 CP
 
@@ -337,7 +335,7 @@ C++ 调度器的处理方式是**按尝试点投票**，不是每步都投：
 Wide-EP 下特定领域流量会把少数热点专家打爆。EPLB 分两阶段：
 
 1. **冗余复制**。除自己负责的专家外，每张卡再持有若干冗余槽位承载热点专家的副本，数量从配置值向上取整，使总专家数是 `ep_size` 的倍数。
-2. **确定性放置与原地重排**。先按「每副本历史总负载 / 副本数」降序排列，再做逐专家的贪心放置，目标函数是逐层的 `Σ_step max_rank(该 rank 上所有专家的负载)`——先取每步最慢 rank、再跨步求和，优化的是尾延迟而不是平均负载。
+2. **确定性放置与原地重排**。先按「每副本历史总负载 / 副本数」降序排列，再做逐专家的贪心放置，目标函数是逐层的 `Σ_step max_rank(该 rank 上所有专家的负载)`，先取每步最慢 rank、再跨步求和。这样优化的是尾延迟，不是平均负载。
 
 「确定性」靠两处实现：排序用 stable sort 保留原槽位顺序；负载上叠加一个「专家编号 × 1e-4」的偏移量，数值相同的历史负载因此有唯一顺序。这是序号偏移，不是通用的 epsilon 容差。
 
@@ -356,7 +354,7 @@ Wide-EP 下特定领域流量会把少数热点专家打爆。EPLB 分两阶段�
 
 ### 12.3 Batch-Invariant 与确定性采样
 
-浮点加法不满足结合律，`(a + b) + c` 与 `a + (b + c)` 会有尾数差异。高峰期与低谷期拼出的 batch 不同，规约顺序随之变化，同一输入的 logits 就会漂移——采样后可能输出完全不同的文本。
+浮点加法不满足结合律，`(a + b) + c` 与 `a + (b + c)` 会有尾数差异。高峰期与低谷期拼出的 batch 不同，规约顺序随之变化，同一输入的 logits 就会漂移，采样后可能输出完全不同的文本。
 
 两级开关：
 
@@ -379,7 +377,7 @@ Wide-EP 下特定领域流量会把少数热点专家打爆。EPLB 分两阶段�
 `DEEPINFER_ACCELERATOR` 主要落在三处，每一处都在构建期决定：
 
 1. 构建脚本按平台选择依赖清单；
-2. vendor 子模块的构建目标随之切换——NVIDIA 侧编四个核心库，Ascend 侧换成对应版本并额外编译 ACLSHMEM（1.7.0+multilink，带 UDMA 支持）；
+2. vendor 子模块的构建目标随之切换：NVIDIA 侧编四个核心库，Ascend 侧换成对应版本并额外编译 ACLSHMEM（1.7.0+multilink，带 UDMA 支持）；
 3. 运行期平台层按平台走不同的内存与设备 API。
 
 ### 13.2 算子层对应
@@ -399,7 +397,7 @@ DeepSeek 的核心策略是**底层用高层编译语言屏蔽指令集差异，
 
 ### 14.2 UDMA 加速专家重排
 
-周期性重排要跨卡搬权重，直接影响在线尾延迟。昇腾路径用 ACLSHMEM 的 UDMA 做拷贝：按 peer 数量配置 QP 数与网络层，要求源与目的张量连续，满足条件走 fast path。分派很直白——GPU 走进程间 IPC，NPU 走 SHMEM UDMA。
+周期性重排要跨卡搬权重，直接影响在线尾延迟。昇腾路径用 ACLSHMEM 的 UDMA 做拷贝：按 peer 数量配置 QP 数与网络层，要求源与目的张量连续，满足条件走 fast path。分派很直白：GPU 走进程间 IPC，NPU 走 SHMEM UDMA。
 
 ### 14.3 KV 按 1GiB 大页池核算
 
@@ -419,7 +417,7 @@ def get_free_1g_bytes(self) -> int:
 
 ### 14.4 非对称超节点配比
 
-官方 benchmark 在单超节点 scale-up 域内跑：SM100 用 **4 卡 Prefill + 64 卡 Decode**，昇腾 950 用 **8 卡 Prefill + 64 卡 Decode**——靠增加 Prefill 卡数配比把首字延迟压住。
+官方 benchmark 在单超节点 scale-up 域内跑：SM100 用 **4 卡 Prefill + 64 卡 Decode**，昇腾 950 用 **8 卡 Prefill + 64 卡 Decode**，靠增加 Prefill 卡数配比把首字延迟压住。
 
 <a id="ch15"></a>
 ## 15. 生产数字与单位经济
@@ -440,26 +438,26 @@ def get_free_1g_bytes(self) -> int:
 
 **底层稀疏算力约为竞品的 1/3，端到端每卡每小时商业产出达到 37.1%。** 稀疏算力比是 425/1350 ≈ 31%、372/1024 ≈ 36%，收入比 117.9/318.1 = 37.05%，与官方文档的美元口径 17.6/47.5 一致。
 
-制程与峰值算力的差距还在，但软件栈与调度带来的效率折损已被压得很小——国产算力第一次在真实线上业务里有了可量化的单位经济基准。
+制程与峰值算力的差距还在，但软件栈与调度带来的效率折损已经被压得很小。按单位 Token 成本算，昇腾集群在真实流量上已经能对标竞品的 37%。
 
 <a id="ch16"></a>
 ## 16. 硬件约束、代际分化与外溢
 
 ### 16.1 构建链的刚性耦合
 
-昇腾构建链的版本耦合很紧。按 [Discussion #308](https://github.com/deepseek-ai/DeepInfer/discussions/308) 在 openEuler 加 950DT 上的实测：编译首个 vendor 扩展时，构建走 bisheng（clang 15.0.5）；即使宿主机按 README 装了 GCC ≥ 13，CANN 头文件仍会拉进系统 GCC 12 的 libstdc++，触发 C++20 语法冲突。此外 12 月代码要求 CANN 9.3，配套 HDK 驱动升级会影响到存量集群上的 `vLLM-Ascend 9.2.1` 基线。
+昇腾构建链的版本耦合很紧。按 [Discussion #308](https://github.com/deepseek-ai/DeepInfer/discussions/308) 在 openEuler 加 950DT 上的实测：编译首个 vendor 扩展时，构建走 bisheng（clang 15.0.5）；即使宿主机按 README 装了 GCC ≥ 13，CANN 头文件仍会拉进系统 GCC 12 的 libstdc++，触发 C++20 语法冲突。另外 12 月代码要求 CANN 9.3，配套 HDK 驱动升级会影响到存量集群上的 `vLLM-Ascend 9.2.1` 基线。
 
 这不是修一个 flag 能解决的，它反映的是编译器、CANN 头文件、系统 libstdc++ 三方版本没有统一约束。
 
 ### 16.2 950 与 910B/C 的代际分化
 
-官方主线聚焦 950（`dav-3510`）与超节点架构。存量规模更大的 **910B (A2) / 910C (A3)** 目前主要靠社区 PR 与 RFC（W8A8 权重转换、A2/A3 架构探测）推进向下兼容。用 910B/C 的团队拿不到 950DT 的二进制优化红利，精度格式与互联带宽都得二次适配——这个分化在接下来一年会持续存在。
+官方主线聚焦 950（`dav-3510`）与超节点架构。存量规模更大的 **910B (A2) / 910C (A3)** 目前主要靠社区 PR 与 RFC（W8A8 权重转换、A2/A3 架构探测）推进向下兼容。用 910B/C 的团队拿不到 950DT 的二进制优化红利，精度格式与互联带宽都得二次适配。
 
 ### 16.3 反哺与分工边界
 
 DeepInfer 开源后，[SGLang](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer/) 与 vLLM 很快把 Mega 系列算子、`DSpark`、`SWA Bounded Replay` 与 `Engram` 的优化合入主干，并在各自测试配置下追平甚至局部反超。
 
-这条分工边界现在很清楚：**模型厂商开源离线执行内核与底层算子栈，把单模型的极致压榨路径固化成公开基准；通用框架吸收这套算子与调度工艺，补齐 API 服务、分层 KV 存储、P/D 分离与全局负载均衡。** 当模型厂商开始从 TileLang、算子融合一路介入到 UDMA 与 1GiB 大页 KV 核算时，单卡参数的差距仍要等制程周期，但集群层面已经具备了按单位 Token 成本参与生产竞争的条件。
+这条分工边界现在很清楚：模型厂商开源离线执行内核与底层算子栈，把单模型压榨到极致；通用框架吸收这套算子与调度工艺，补齐 API 服务、分层 KV 存储、P/D 分离与全局负载均衡。国产卡这边，从 TileLang 到 UDMA、1GiB 大页 KV 的活，已经由模型厂商自己做了一部分。单卡参数的差距还得等制程，但集群层面能不能按单位 Token 成本参与竞争，现在有数了。
 
 ---
 
