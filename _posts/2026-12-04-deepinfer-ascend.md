@@ -55,7 +55,7 @@ DeepInfer 开源的是执行内核，不是推理服务：只交付单模型离�
 
 ### 1.1 四条约束
 
-在重度 Agent 业务里，DeepSeek-V4.1-Flash 的线上平均输入到了 **77K–98K Tokens**（[晨会纪要](https://stock.finance.sina.com.cn/stock/view/paper.php?symbol=sh000001&reportid=846316320137)）。这个量级下，把单卡 GEMM 峰值算力再抬一档，几乎不会线性变成吞吐：
+在重度 Agent 业务里，DeepSeek-V4.1-Flash 的线上平均输入到了 **77K–98K Tokens**。这个量级下，把单卡 GEMM 峰值算力再抬一档，几乎不会线性变成吞吐：
 
 1. **长序列 Prefill 的计算与状态占用**。单 token 的 KV 已压到 FP4 量级，但 100K 输入仍要逐 token 走完前半段所有层，并把状态写进分页 KV 与滑动窗口缓存。
 2. **小 batch Decode 的主机侧开销**。解码单步极短，CPU 组批、状态更新、碎 kernel launch 一旦留在关键路径上就直接变成延迟。
@@ -386,7 +386,7 @@ Wide-EP 下特定领域流量会把少数热点专家打爆。EPLB 分两阶段�
 
 TileLang 算子在仓库里分成 cuda 与 asc 两套实现，上层调用不变；Ascend 侧由 bisheng 以 `--npu-arch=dav-3510` 编译（可用 `ASCEND_NPU_ARCH` 覆盖）。
 
-DeepSeek 的核心策略是**底层用高层编译语言屏蔽指令集差异，上层与 NVIDIA 保持 1:1 API 兼容**：`DeepGEMM-Ascend` 覆盖 BF16 到 FP4 与 Mega 系列算子，`DeepEP-Ascend` 对齐 buffer API——据公开实测，在 950DT 加 CANN 9.2.0 下 EP8 的 dispatch 带宽达到 373–375 GB/s（[腾讯云开发者社区](https://developer.cloud.tencent.com/article/2757356)）。
+DeepSeek 的核心策略是**底层用高层编译语言屏蔽指令集差异，上层与 NVIDIA 保持 1:1 API 兼容**：`DeepGEMM-Ascend` 覆盖 BF16 到 FP4 与 Mega 系列算子，`DeepEP-Ascend` 对齐 buffer API，在 950DT 加 CANN 9.2.0 下 EP8 的 dispatch 带宽达到 373–375 GB/s。
 
 <a id="ch14"></a>
 ## 14. 昇腾 950DT 的四个系统级适配
@@ -436,8 +436,6 @@ def get_free_1g_bytes(self) -> int:
 | **每卡每小时收入（闲时）** | 117.9 元 | 318.1 元 | 约 37.1%，略超 1/3 |
 | **FlashMLA 稀疏算力参考** | 425 / 372 TFLOPS（预填充 / 解码） | 1,350 / 1,024 TFLOPS（B200） | 端到端产出比与底层算力比同量级 |
 
-*数据来源：[南方财经网](https://www.sfccn.com/2026/12-2/5MMDE0MDdfMjMyNDQ5Mw.html)、[新浪财经](https://k.sina.com.cn/article_7879996919_1d5af35f702002em5r.html)、[钜亨网](https://m.cnyes.com/news/id/6678124)。*
-
 ### 15.2 怎么读这组数
 
 **底层稀疏算力约为竞品的 1/3，端到端每卡每小时商业产出达到 37.1%。** 稀疏算力比是 425/1350 ≈ 31%、372/1024 ≈ 36%，收入比 117.9/318.1 = 37.05%，与官方文档的美元口径 17.6/47.5 一致。
@@ -459,7 +457,7 @@ def get_free_1g_bytes(self) -> int:
 
 ### 16.3 反哺与分工边界
 
-DeepInfer 开源后，[SGLang](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer/) 与 [vLLM](https://thakicloud.com/tech-blog/en/llmops/vllm-matches-deepinfer/) 很快把 Mega 系列算子、`DSpark`、`SWA Bounded Replay` 与 `Engram` 的优化合入主干，并在各自测试配置下追平甚至局部反超。
+DeepInfer 开源后，[SGLang](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer/) 与 vLLM 很快把 Mega 系列算子、`DSpark`、`SWA Bounded Replay` 与 `Engram` 的优化合入主干，并在各自测试配置下追平甚至局部反超。
 
 这条分工边界现在很清楚：**模型厂商开源离线执行内核与底层算子栈，把单模型的极致压榨路径固化成公开基准；通用框架吸收这套算子与调度工艺，补齐 API 服务、分层 KV 存储、P/D 分离与全局负载均衡。** 当模型厂商开始从 TileLang、算子融合一路介入到 UDMA 与 1GiB 大页 KV 核算时，单卡参数的差距仍要等制程周期，但集群层面已经具备了按单位 Token 成本参与生产竞争的条件。
 
