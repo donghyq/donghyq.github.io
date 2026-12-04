@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="272" viewBox="0 0 680 272" font-family="PingFang SC, SF Pro Text, -apple-system, sans-serif">
+  <text x="20" y="22" font-size="12" fill="#607d8b">同一个上层引擎，靠一个环境变量切换两套底层栈</text>
+
+  <rect x="20" y="96" width="152" height="76" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="96" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">DeepInfer 上层</text>
+  <text x="96" y="142" text-anchor="middle" font-size="11" fill="#1565c0">调度 / 模型 / 采样</text>
+  <text x="96" y="160" text-anchor="middle" font-size="9" fill="#42a5f5">DEEPINFER_ACCELERATOR</text>
+
+  <path d="M 172 118 L 190 118 Q 200 118 200 108 L 200 78 Q 200 68 210 68 L 216 68" fill="none" stroke="#90a4ae" stroke-width="1.4"/>
+  <path d="M 172 150 L 190 150 Q 200 150 200 160 L 200 190 Q 200 200 210 200 L 216 200" fill="none" stroke="#90a4ae" stroke-width="1.4"/>
+
+  <rect x="216" y="54" width="86" height="28" rx="14" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+  <text x="259" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#37474f">nvidia</text>
+
+  <rect x="216" y="186" width="86" height="28" rx="14" fill="#eceff1" stroke="#90a4ae" stroke-width="1"/>
+  <text x="259" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#37474f">ascend</text>
+
+  <line x1="302" y1="68" x2="316" y2="68" stroke="#90a4ae" stroke-width="1.4"/>
+  <polygon points="316,64 324,68 316,72" fill="#90a4ae"/>
+  <line x1="302" y1="200" x2="316" y2="200" stroke="#90a4ae" stroke-width="1.4"/>
+  <polygon points="316,196 324,200 316,204" fill="#90a4ae"/>
+
+  <rect x="324" y="36" width="336" height="66" rx="8" fill="#fafafa" stroke="#b0bec5" stroke-width="1.1"/>
+  <text x="338" y="58" font-size="11" font-weight="700" fill="#37474f">vendor 子模块（按平台切换构建目标）</text>
+  <text x="338" y="78" font-size="10.5" fill="#546e7a">DeepSelect · FlashMLA · DeepEP · DeepGEMM</text>
+  <text x="338" y="94" font-size="10.5" fill="#546e7a">Ascend 侧换 *-Ascend 版本，另编 ACLSHMEM</text>
+
+  <rect x="324" y="168" width="336" height="66" rx="8" fill="#fafafa" stroke="#b0bec5" stroke-width="1.1"/>
+  <text x="338" y="190" font-size="11" font-weight="700" fill="#37474f">TileLang 算子（tilelang_ops/cuda 与 /asc 分目录）</text>
+  <text x="338" y="210" font-size="10.5" fill="#546e7a">同一套上层调用，落到 CCE / Ascend C 或 CUDA</text>
+  <text x="338" y="226" font-size="10.5" fill="#546e7a">编译期用 bisheng --npu-arch=dav-3510</text>
+
+  <text x="20" y="258" font-size="11" fill="#78909c">注：两套栈在仓库里是并列的目录与子模块，不是运行时分支；Ascend 构建额外要求 aarch64 宿主机与 CANN 9.3。</text>
+</svg>
