@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="232" viewBox="0 0 680 232" font-family="PingFang SC, SF Pro Text, -apple-system, sans-serif">
+  <text x="20" y="22" font-size="12" fill="#607d8b">CED 结构下，decoder 层的 block KV 由最后一层 encoder 的 hidden 投影得到，只有 SWA 需要逐层算</text>
+
+  <rect x="20" y="40" width="145" height="72" rx="10" fill="#eceff1" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="92" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#37474f">100,000</text>
+  <text x="92" y="88" text-anchor="middle" font-size="11" fill="#546e7a">tokens 完整输入</text>
+
+  <line x1="165" y1="76" x2="178" y2="76" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="178,72 186,76 178,80" fill="#90a4ae"/>
+
+  <rect x="186" y="40" width="145" height="72" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.4"/>
+  <text x="258" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">20 层 Encoder</text>
+  <text x="258" y="86" text-anchor="middle" font-size="11" fill="#1565c0">全量前向 · 写 Block KV</text>
+  <text x="258" y="102" text-anchor="middle" font-size="10" fill="#42a5f5">这 10 万行都要算</text>
+
+  <line x1="331" y1="76" x2="344" y2="76" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="344,72 352,76 344,80" fill="#90a4ae"/>
+
+  <rect x="352" y="40" width="145" height="72" rx="10" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.4"/>
+  <text x="424" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">boundary</text>
+  <text x="424" y="86" text-anchor="middle" font-size="11" fill="#ef6c00">compact 只留末尾 134</text>
+  <text x="424" y="102" text-anchor="middle" font-size="10" fill="#ffa726">99,866 行在这里被丢掉</text>
+
+  <line x1="497" y1="76" x2="510" y2="76" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="510,72 518,76 510,80" fill="#90a4ae"/>
+
+  <rect x="518" y="40" width="145" height="72" rx="10" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.4"/>
+  <text x="590" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#33691e">20 层 Decoder</text>
+  <text x="590" y="86" text-anchor="middle" font-size="11" fill="#558b2f">只算这 134 行</text>
+  <text x="590" y="102" text-anchor="middle" font-size="10" fill="#7cb342">结果不进前缀缓存</text>
+
+  <line x1="20" y1="136" x2="660" y2="136" stroke="#e0e0e0" stroke-width="1"/>
+
+  <text x="20" y="160" font-size="12" font-weight="700" fill="#37474f">不截断要付多少</text>
+  <text x="20" y="182" font-size="12" fill="#546e7a">精确重建 decoder 的 SWA，要把最后 128 个 token 过一遍 20 层 decoder，即 2,560 个 layer-token。</text>
+  <text x="20" y="204" font-size="12" fill="#546e7a">按常规做法把 10 万行 hidden 全送进去，前 99,866 行的结果既不进 Block KV，也没窗口会读。</text>
+  <text x="20" y="224" font-size="11" fill="#37474f">保留下界：keep_tokens ≥ SWA 窗口 + 最大回溯长度（README 默认 140；生产口径 128 + 6 = 134）。</text>
+</svg>

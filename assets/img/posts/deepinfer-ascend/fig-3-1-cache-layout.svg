@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="336" viewBox="0 0 680 336" font-family="PingFang SC, SF Pro Text, -apple-system, sans-serif">
+  <text x="20" y="22" font-size="12" fill="#607d8b">GPU 显存里实际是两个独立的池：按 token 分页的 Block Pool，和按序列占槽的 State Pool</text>
+
+  <rect x="20" y="36" width="300" height="120" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="170" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#0d47a1">Paged Block Pool</text>
+  <text x="170" y="84" text-anchor="middle" font-size="11" fill="#1565c0">128 token / block · 跨请求按前缀复用</text>
+  <text x="170" y="110" text-anchor="middle" font-size="11" fill="#1565c0">ca_cache：压缩后主 KV（block_size / ratio 行）</text>
+  <text x="170" y="130" text-anchor="middle" font-size="11" fill="#1565c0">ica_cache：indexer K（FP4 + UE8M0 scale）</text>
+
+  <rect x="360" y="36" width="300" height="120" rx="10" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.5"/>
+  <text x="510" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="#33691e">State Pool</text>
+  <text x="510" y="84" text-anchor="middle" font-size="11" fill="#558b2f">每序列一个固定 slot，数量 = 1.2 × max_num_seqs + 1</text>
+  <text x="510" y="110" text-anchor="middle" font-size="11" fill="#558b2f">ring 长度是常数（窗口 + 回溯余量）</text>
+  <text x="510" y="130" text-anchor="middle" font-size="11" fill="#558b2f">与上下文长度无关，不随 100K 输入膨胀</text>
+
+  <line x1="170" y1="156" x2="170" y2="180" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="166,180 170,188 174,180" fill="#90a4ae"/>
+  <line x1="510" y1="156" x2="510" y2="180" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="506,180 510,188 514,180" fill="#90a4ae"/>
+
+  <rect x="20" y="192" width="300" height="126" rx="10" fill="#fafafa" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="34" y="216" font-size="12" font-weight="700" fill="#37474f">落盘去向</text>
+  <text x="34" y="240" font-size="11" fill="#546e7a">Paged Block KV → 3FS 专用集群（约 100 PiB）</text>
+  <text x="34" y="260" font-size="11" fill="#546e7a">TTL：Agent 3 天 / Chatbot 7 天，由 3FS GC 回收</text>
+  <text x="34" y="286" font-size="11" fill="#546e7a">SWA → 本机 Host 内存，单副本，不进 3FS</text>
+  <text x="34" y="306" font-size="11" fill="#546e7a">跨机命中走 400G VLAN 回拉</text>
+
+  <rect x="360" y="192" width="300" height="126" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.2"/>
+  <text x="374" y="214" font-size="12" font-weight="700" fill="#e65100">一个 StateBlock 的内部</text>
+
+  <rect x="374" y="224" width="130" height="42" rx="6" fill="#c8e6c9" stroke="#43a047" stroke-width="1.2"/>
+  <text x="439" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20">stored region</text>
+  <text x="439" y="258" text-anchor="middle" font-size="10" fill="#2e7d32">SWA window + 6</text>
+
+  <rect x="510" y="224" width="136" height="42" rx="6" fill="#ffcdd2" stroke="#e53935" stroke-width="1.2"/>
+  <text x="578" y="241" text-anchor="middle" font-size="11" font-weight="700" fill="#b71c1c">dropped region</text>
+  <text x="578" y="258" text-anchor="middle" font-size="10" fill="#c62828">consumer SWA</text>
+
+  <text x="374" y="286" font-size="10" fill="#8d6e63">dropped 里还有 ca_state / ica_state：压缩窗口边界</text>
+  <text x="374" y="306" font-size="10" fill="#8d6e63">天然对齐 128 落盘粒度，所以没有跨边界依赖</text>
+</svg>
