@@ -739,6 +739,59 @@ return messageClipping.clippingMessageList(agentContext, metaMessages, searchSou
             return self._fallback(request_id, "no_local_advantage")
         preferred = min(sid for sid, score in scores.items() if score == best)
         return preferred, self._servers[preferred]</code></pre>
+<h4>深入专题：Mooncake Conductor 多候选前缀查询优化（<code>Mooncake #5693</code>，已合入上游主干）</h4>
+<p>在大规模 KV 感知路由落地过程中，我们把 C++ <code>Mooncake Conductor</code> 接入 32～64 个 SGLang 副本后，暴露并根治了一个隐蔽的目录查询性能退化问题：</p>
+<ul>
+<li><strong>问题发现（业务触发场景）：</strong>网关路由层给 <code>ConductorHTTPClient.query()</code> 设了 <code>50ms</code> 硬超时保护。在多轮搜索 Agent 与 GRPO 采样负载下，所有请求共享 8K～16K 的固定前缀（System Prompt + 工具 Schema），且 64 个实例上几乎都缓存了这段公共前缀。上线并发流量后，路由查询频繁触发 <code>50ms</code> 超时并回退到普通最小负载路由，导致缓存亲和调度失效。</li>
+<li><strong>Profile 定位过程：</strong>最初怀疑是网络序列化或锁争用，随后通过 CPU 火焰图与独立微基准（涵盖单读与 4 读 1 写并发）拆解 <code>PrefixCacheTable::Query()</code> 耗时：① 块哈希计算已在锁外完成 chunked probe 与 memoize，并非主瓶颈；② <strong>超过 85% 的 CPU 时间消耗在持有 <code>std::shared_lock(state-&gt;mutex)</code> 后的读遍历阶段</strong>；③ 在 4 读 1 写并发下，由于读锁单次持有达上百毫秒，写线程消费 ZMQ KV 事件（<code>StoreEngine / RemoveEngine</code>）同样被阻塞，64 候选 8K 公共前缀中位查询延迟飙升至 <strong>507.5ms</strong>。</li>
+<li><strong>代码层根因（<code>O(B · M²)</code> 二次方扫描）：</strong>查看 <code>mooncake-conductor/src/prefixindex/prefix_indexer.cpp</code> 原生实现，其外层循环遍历每个注册候选 <code>(instance_id, dp_rank)</code>，内层沿前缀 Block 推进并在每个 Block 内对 <code>std::set&lt;EngineOwner&gt;</code> 执行线性 <code>std::any_of</code> 查找。当 <i>M</i> = 64 个候选副本全部持有同一段 <i>B</i> 块公共前缀时，每个 Block 的 <code>device_owners</code> 集合包含 <i>M</i> 个元素，外层 <i>M</i> 个候选各自全扫一遍，单次查询退化为 <strong>O(<i>B</i> · <i>M</i><sup>2</sup>)</strong> 次字符串 <code>instance_id</code> 比较。</li>
+<li><strong>优化方案与关键设计细节（不改持久化结构，兼顾多轮社区 Review 边界场景）：</strong>
+  <ol>
+    <li><strong>遍历方向转置（按块单次投影 + 4-bit 累积位掩码）：</strong>抽离独立函数 <code>MatchMultipleCandidates()</code>。维护扁平的 <code>candidates</code> 数组与 <code>active_candidates</code> 活跃下标列表，每个候选以 <code>uint8_t active = 0xf</code> 的 4 位掩码表示四级存储（<code>device / cpu_local / cpu_share / disk</code>）的前缀是否连续。每前进一个 Block，仅遍历一次该块的 Owner 集合给命中候选置位（如 <code>device</code> 置 <code>0xf</code>，<code>cpu_local</code> 置 <code>0xe</code>），随后执行 <code>active &amp;= presence[i]</code>；四级全断（<code>active == 0</code>）的候选以 <code>swap-and-pop</code> O(1) 移出活跃集。持久化 Owner 集合与 <code>source_stream</code> 隔离、vLLM <code>cpu_local_refs</code> 块引用计数语义保持 100% 不变。</li>
+    <li><strong>首块全局未命中短路：</strong>若第 0 个 Block 在 <code>state.blocks</code> 中不存在，直接为全部注册 Rank 填充零命中返回（约 <code>16.6µs</code>），跳过候选表与哈希索引分配。</li>
+    <li><strong>社区 Review 两轮打磨的自适应快路径（消除全部边界回退）：</strong>① <em>单实例过滤 / 小候选集回退</em>：64×2 实例按 <code>instance_filter</code> 仅查 1 个实例（2 个 DP Rank）时，建表并扫全量 128 个 Owner 反而使延迟从 <code>25µs</code> 退化至 <code>80µs</code>；改为 <code>single_instance || candidate_count &lt;= 4</code> 时跳过构建 <code>candidate_index</code> 直接匹配，并维护 <code>remaining_device</code> 计数器在全部活跃候选命中 <code>device_owners</code> 后提前结束扫描；② <em>极短请求 + 稀疏首块 Owner 快路径</em>：1～4 块短请求且仅 1 个副本持有设备缓存、其余 63 个走共享 Mooncake Store 时，建哈希表固定开销高于直接遍历；增加首块引擎 Owner 数门槛 <code>first_engine_owners &lt;= 4</code> 跳过建表，消除 1～8 块短请求回退；③ <em>独立快照 Oracle 随机测试</em>：编写覆盖 <code>vllm_v1 / sglang / sglang_bigram</code> 及随机并发 <code>Store / Clear / Unregister</code> 的随机 Oracle 回归测试，通过 Release 与 ASan/UBSan 全量校验后合入主干。</li>
+  </ol>
+</li>
+</ul>
+<div class="code-head"><span>mooncake-conductor/src/prefixindex/prefix_indexer.cpp:231</span><span>MatchMultipleCandidates：首块短路 + 自适应建表 + 按块位掩码投影</span></div>
+<pre><code>std::map&lt;std::string, CacheHitResult&gt; MatchMultipleCandidates(...) {
+    // 1. 首块全局未命中直接短路，不分配投影数组和哈希索引
+    const HashBlock* first = block_count == 0 ? nullptr : chain.At(0, chain_error);
+    if (first == nullptr || !state.blocks.contains(first-&gt;projected)) { ... return results; }
+
+    // 2. 自适应建表门控：单实例过滤、小候选集(&lt;=4)或首块稀疏 Owner(&lt;=4)跳过建哈希表
+    constexpr size_t kDirectCandidateThreshold = 4;
+    const bool single_instance = selected_instances.size() == 1;
+    const auto&amp; first_owners = state.blocks.at(first-&gt;projected);
+    const size_t first_engine_owners = first_owners.device_owners.size() +
+                                       first_owners.cpu_local_owners.size() +
+                                       first_owners.disk_owners.size();
+    const bool use_hash_index = !single_instance &amp;&amp;
+                                candidate_count &gt; kDirectCandidateThreshold &amp;&amp;
+                                first_engine_owners &gt; kDirectCandidateThreshold;
+
+    // 3. 逐 Block 单次扫描 Owner 集合投影 4-bit 累积掩码，全部命中 device 时提前终止
+    for (size_t depth = 0; depth &lt; block_count &amp;&amp; !active_candidates.empty(); ++depth) {
+        size_t remaining_device = active_candidates.size();
+        // mark_candidate 置位 presence[idx] |= tiers，若全部候选已命中 device 则提前 break
+        // 随后 candidate.active &amp;= presence[i]，active == 0 时 swap-and-pop O(1) 移出活跃集
+    }
+    return results;
+}</code></pre>
+<table>
+<thead>
+<tr><th>测试场景与配置</th><th>基线中位延迟</th><th>优化后中位延迟</th><th>提速比</th><th>说明</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>密集公共前缀（<code>block_size=128</code>, 8K, 64×1）</strong></td><td><code>986.46 µs</code></td><td><strong>119.42 µs</strong></td><td><strong>8.26×</strong></td><td>按块单次投影消除 <i>O</i>(<i>M</i><sup>2</sup>) 重复扫描</td></tr>
+<tr><td><strong>密集公共前缀（<code>block_size=128</code>, 8K, 64×2）</strong></td><td><code>3818.14 µs</code></td><td><strong>209.25 µs</strong></td><td><strong>18.25×</strong></td><td>128 候选密集共享前缀收益最显著</td></tr>
+<tr><td><strong>细粒度页 8K / 16K（<code>page_size=1</code>, 64 候选）</strong></td><td><code>126.93 ms / 262.31 ms</code></td><td><strong>9.35 ms / 19.71 ms</strong></td><td><strong>13.57× / 13.31×</strong></td><td>满足网关 50ms 路由超时预算</td></tr>
+<tr><td><strong>4 读 + 1 写并发（<code>page_size=1</code>, 8K, 64 候选）</strong></td><td><code>507.51 ms</code></td><td><strong>38.28 ms</strong></td><td><strong>13.26×</strong></td><td>大幅缩短 <code>shared_lock</code> 持有时间，释放写线程阻塞</td></tr>
+<tr><td><strong>单实例过滤（<code>64×2 / 64×4</code>, 首/中/尾位置）</strong></td><td><code>25.88 ～ 413.62 µs</code></td><td><strong>25.79 ～ 127.25 µs</strong></td><td><strong>1.00× ～ 3.25×</strong></td><td>直查 + <code>remaining_device</code> 提前退出消除过滤回退</td></tr>
+<tr><td><strong>短请求 + 稀疏 Owner + 共享池（1～8 块）</strong></td><td><code>17.79 ～ 22.92 µs</code></td><td><strong>16.46 ～ 20.42 µs</strong></td><td><strong>1.08× ～ 1.12×</strong></td><td>首块稀疏门控避免无谓建哈希表开销</td></tr>
+</tbody>
+</table>
+
 <h3>模块五：跨权重更新轨迹的训练数值对齐（trainer_base.py &amp; replay_buffer.py）</h3>
 <p>在异步训练中，一条长轨迹的前半段可能由参数版本 <i>π</i><sub><i>θ</i><sub>k−1</sub></sub> 生成，经历一次参数同步后，后半段由 <i>π</i><sub><i>θ</i><sub>k</sub></sub> 续写完成；同时推理引擎（SGLang）与训练引擎（FSDP2）底层的 Attention / MoE 算子实现存在数值精度差异（即训推 mismatch）。我们在训练侧通过三层机制保证梯度更新稳定：</p>
 <ul>
