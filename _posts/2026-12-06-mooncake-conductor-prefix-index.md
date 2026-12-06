@@ -50,17 +50,7 @@ Conductor 是 Mooncake 的全局前缀索引服务，订阅各引擎与 Store �
 
 Mooncake 有两个互不阻塞的平面。**数据面**是 Transfer Engine 真的搬 KV 字节（RDMA），**控制面**是 Conductor 告诉路由方「这段 prefix 在谁那里命中最多」。
 
-```text
-                          ┌──────────── 控制面（异步旁路）────────────┐
-   引擎 / Store ──KV event──▶  Conductor  ──query──▶  路由器
-   (ZMQ PUB)                │  前缀索引                  (选实例)      │
-                          └──────────────────────────────────────────┘
-                                                    │
-   客户端 ──▶ Proxy ──▶ Prefill ──KV──▶ Decode ──▶ 客户端
-                          │                    │
-                          └──── 数据面（同步）────┘
-                               Transfer Engine
-```
+![图 1-1｜Conductor 在 Mooncake 里的位置](/assets/img/posts/mooncake-conductor-prefix-index/fig-1-1-position.svg)
 
 Conductor 自身不存任何 KV 字节，只存「`block hash → 谁持有哪一层`」的映射。它的输入是 ZMQ 事件流，输出是每个实例每个 dp rank 在四个 tier 上的可复用 token 数。
 
@@ -178,18 +168,7 @@ struct ContextState {
 
 `PrefixCacheTable::Query`（`src/prefixindex/prefix_indexer.cpp:933`）输入是 `ContextKey` + `token_ids` + 可选 `cache_salt` / `instance_filter`，输出是 `map<instance_id, CacheHitResult>`。
 
-```text
-① LoadContextState          shared_lock(context_map_mutex_)
-② hybrid 分流                有 HybridIndex 则整段转交
-③ CreateHashStrategy        锁外，用 const profile
-④ CreateChain               锁外，建惰性 hash 链
-⑤ queried_tokens            sglang_bigram 时取 size-1
-⑥ 解析 instance_filter       持锁拷贝 selected_instances
-⑦ 分块探测 8→512             哈希锁外、contains 锁内
-⑧ 持 state->mutex 读锁
-⑨ 候选数分流                >1 走多候选，否则单候选
-⑩ MatchedTokens 截断        SGLang 尾部 partial block
-```
+![图 4-1｜Query 的十个步骤与加锁位置](/assets/img/posts/mooncake-conductor-prefix-index/fig-4-1-query-steps.svg)
 
 第 ⑤ 步容易被忽略：
 
@@ -294,13 +273,7 @@ auto shared_present = [&](const BlockPresence& block) {
 // 第四层：shared_present || accessible(disk_owners)
 ```
 
-```text
-device ⊂ cpu_local ⊂ cpu_share ⊂ disk
-   │          │           │          │
-   └──────────┴───────────┴──────────┘
-      同一个 cursor 单调前进，永不回退
-      → 四层各扫一次前缀，而不是四次
-```
+![图 6-1｜四层 tier 的嵌套谓词与单调游标](/assets/img/posts/mooncake-conductor-prefix-index/fig-6-1-nested-cursor.svg)
 
 因为 `local_present` 的定义里已经包含 `device_present`，所以游标不回退是安全的：**device 命中的块自动满足 cpu_local**。这比「四层各扫一遍」省 4 倍遍历。
 
@@ -459,22 +432,7 @@ Conductor 索引的 key 是 block hash，而 hash 是引擎算的。**查询侧�
 
 ### 8.1 vLLM v1 的链式结构
 
-```text
-root_digest = SHA256(codec(python_hash_seed))
-                    │
-   ┌────────────────┴────────────────┐
-   │  block 0                        │
-   │  bytes = codec(parent=root,     │
-   │                tokens[0:16],    │
-   │                lora?, salt?)    │  ← salt 只作用于 block 0
-   │  digest₀ = SHA256(bytes)        │
-   │  projected₀ = low64_be(digest₀) │
-   └────────────────┬────────────────┘
-                    │ parent = digest₀（32 字节全量）
-   ┌────────────────▼────────────────┐
-   │  block 1 ... block N           │
-   └─────────────────────────────────┘
-```
+![图 8-1｜vLLM v1 的链式 block hash 结构](/assets/img/posts/mooncake-conductor-prefix-index/fig-8-1-hash-chain.svg)
 
 注意 `parent` 传的是**完整 32 字节 digest**，而索引 key 用的是投影后的 64 位。
 
@@ -673,11 +631,7 @@ void EvictIfOverCapacity(ContextState& state) {
 
 ### 11.2 两级锁与锁序
 
-```text
-context_map_mutex_ (PrefixCacheTable 级，shared_mutex)
-        ↓ 锁序固定：先 map，后 state
-state->mutex      (ContextState 级，shared_mutex)
-```
+![图 11-1｜两级锁与固定锁序](/assets/img/posts/mooncake-conductor-prefix-index/fig-11-1-lock-order.svg)
 
 `ContextState` 的注释写得很硬：
 

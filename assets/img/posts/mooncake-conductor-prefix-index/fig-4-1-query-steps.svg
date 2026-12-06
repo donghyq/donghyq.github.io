@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="452" viewBox="0 0 680 452" font-family="PingFang SC, SF Pro Text, -apple-system, sans-serif">
+  <text x="20" y="22" font-size="12" fill="#607d8b">蓝色 = 锁外执行（哈希很贵，绝不能持锁算）；紫色 = 持锁；绿色 = 收尾</text>
+
+  <text x="20" y="105" font-size="13" font-weight="700" fill="#0d47a1">准备</text>
+  <text x="20" y="123" font-size="11" fill="#1565c0">锁外</text>
+  <rect x="108" y="40" width="4" height="130" rx="2" fill="#1e88e5"/>
+
+  <text x="20" y="238" font-size="13" font-weight="700" fill="#4a148c">探测</text>
+  <text x="20" y="256" font-size="11" fill="#6a1b9a">分块加放锁</text>
+  <rect x="108" y="190" width="4" height="130" rx="2" fill="#8e24aa"/>
+
+  <text x="20" y="371" font-size="13" font-weight="700" fill="#33691e">匹配与收尾</text>
+  <text x="20" y="389" font-size="11" fill="#558b2f">单次读锁</text>
+  <rect x="108" y="340" width="4" height="96" rx="2" fill="#7cb342"/>
+
+  <line x1="146" y1="68" x2="146" y2="74" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="102" x2="146" y2="108" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="136" x2="146" y2="142" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="170" x2="146" y2="190" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="218" x2="146" y2="224" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="252" x2="146" y2="258" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="286" x2="146" y2="292" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="320" x2="146" y2="340" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="374" x2="146" y2="380" stroke="#cfd8dc" stroke-width="1.5"/>
+  <line x1="146" y1="408" x2="146" y2="414" stroke="#cfd8dc" stroke-width="1.5"/>
+
+  <rect x="120" y="40" width="540" height="28" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <circle cx="146" cy="54" r="10" fill="#1e88e5"/>
+  <text x="146" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="166" y="58" font-size="12" fill="#0d47a1">LoadContextState · shared_lock(context_map_mutex_)</text>
+
+  <rect x="120" y="74" width="540" height="28" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <circle cx="146" cy="88" r="10" fill="#1e88e5"/>
+  <text x="146" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="166" y="92" font-size="12" fill="#0d47a1">hybrid 分流 · 有 HybridIndex 则整段转交</text>
+
+  <rect x="120" y="108" width="540" height="28" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <circle cx="146" cy="122" r="10" fill="#1e88e5"/>
+  <text x="146" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="166" y="126" font-size="12" fill="#0d47a1">CreateHashStrategy · 锁外，用 const profile</text>
+
+  <rect x="120" y="142" width="540" height="28" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <circle cx="146" cy="156" r="10" fill="#1e88e5"/>
+  <text x="146" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+  <text x="166" y="160" font-size="12" fill="#0d47a1">CreateChain · 锁外，建惰性 hash 链</text>
+
+  <rect x="120" y="190" width="540" height="28" rx="8" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.2"/>
+  <circle cx="146" cy="204" r="10" fill="#8e24aa"/>
+  <text x="146" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="166" y="208" font-size="12" fill="#4a148c">queried_tokens · sglang_bigram 时取 size − 1</text>
+
+  <rect x="120" y="224" width="540" height="28" rx="8" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.2"/>
+  <circle cx="146" cy="238" r="10" fill="#8e24aa"/>
+  <text x="146" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">6</text>
+  <text x="166" y="242" font-size="12" fill="#4a148c">解析 instance_filter · 持锁拷贝 selected_instances</text>
+
+  <rect x="120" y="258" width="540" height="28" rx="8" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.2"/>
+  <circle cx="146" cy="272" r="10" fill="#8e24aa"/>
+  <text x="146" y="276" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">7</text>
+  <text x="166" y="276" font-size="12" fill="#4a148c">分块探测 8 → 512 · 哈希锁外、contains 锁内</text>
+
+  <rect x="120" y="292" width="540" height="28" rx="8" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.2"/>
+  <circle cx="146" cy="306" r="10" fill="#8e24aa"/>
+  <text x="146" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">8</text>
+  <text x="166" y="310" font-size="12" fill="#4a148c">持 state-&gt;mutex 读锁</text>
+
+  <rect x="120" y="340" width="540" height="28" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <circle cx="146" cy="354" r="10" fill="#7cb342"/>
+  <text x="146" y="358" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">9</text>
+  <text x="166" y="358" font-size="12" fill="#33691e">候选数分流 · &gt; 1 走多候选，否则单候选</text>
+
+  <rect x="120" y="374" width="540" height="28" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <circle cx="146" cy="388" r="10" fill="#7cb342"/>
+  <text x="146" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">10</text>
+  <text x="166" y="392" font-size="12" fill="#33691e">MatchedTokens 截断 · SGLang 尾部 partial block</text>
+
+  <text x="20" y="440" font-size="11" fill="#90a4ae">查询全程只拿读锁，且不更新 write_order 这条 LRU 链</text>
+</svg>
