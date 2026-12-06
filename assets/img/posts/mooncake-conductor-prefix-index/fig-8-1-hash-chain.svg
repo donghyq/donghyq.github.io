@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="330" viewBox="0 0 680 330" font-family="PingFang SC, SF Pro Text, -apple-system, sans-serif">
+  <text x="20" y="22" font-size="12" fill="#607d8b">parent 传的是完整 32 字节 digest，索引 key 用的是投影后的 64 位</text>
+
+  <rect x="180" y="38" width="320" height="38" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="340" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#37474f">root_digest = SHA256(codec(python_hash_seed))</text>
+
+  <line x1="340" y1="76" x2="340" y2="98" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="336,94 340,102 344,94" fill="#90a4ae"/>
+
+  <rect x="120" y="102" width="440" height="96" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="144" y="126" font-size="14" font-weight="700" fill="#0d47a1">block 0</text>
+  <text x="144" y="148" font-size="12" fill="#1565c0">bytes = codec(parent = root, tokens[0:16], lora?, salt?)</text>
+  <text x="144" y="168" font-size="12" fill="#1565c0">digest₀ = SHA256(bytes)</text>
+  <text x="144" y="188" font-size="12" fill="#1565c0">projected₀ = low64_be(digest₀)</text>
+  <rect x="404" y="136" width="140" height="26" rx="6" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.2"/>
+  <text x="474" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#e65100">salt 只作用于 block 0</text>
+
+  <line x1="340" y1="198" x2="340" y2="222" stroke="#90a4ae" stroke-width="1.5"/>
+  <polygon points="336,218 340,226 344,218" fill="#90a4ae"/>
+  <text x="352" y="214" font-size="11" fill="#78909c">parent = digest₀（32 字节全量）</text>
+
+  <rect x="120" y="226" width="440" height="40" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <text x="340" y="251" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">block 1 … block N</text>
+
+  <rect x="20" y="284" width="640" height="34" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <text x="340" y="306" text-anchor="middle" font-size="12" fill="#33691e">惰性求值：求到第 i 块才哈希到第 i 块，探测 stall 之后尾部永不计算</text>
+</svg>

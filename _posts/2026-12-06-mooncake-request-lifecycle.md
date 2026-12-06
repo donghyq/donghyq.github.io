@@ -80,36 +80,14 @@ Mooncake 不是推理引擎，是引擎旁边的**KV 搬运与缓存层**。一�
 <a id="ch2"></a>
 ## 2. 一次请求的十个阶段
 
-```text
-① Client ──POST /v1/chat/completions──▶ Proxy
-② Proxy ──注入 kv_transfer_params, max_tokens=1──▶ Prefill
-③ Prefill 算完，scheduler.request_finished
-        └─ 回传 {do_remote_prefill, remote_host, remote_port, remote_request_id}
-④ Proxy ──原样回填 kv_transfer_params, stream=True──▶ Decode
-⑤ Decode scheduler.get_num_new_matched_tokens → (count, True)  声明异步拉取
-⑥ Decode worker.start_load_kv → ZMQ REQ ──msgpack(MooncakeAgentMetadata)──▶ Prefill
-⑦ Prefill 侧 ROUTER 收到 → _build_transfer_params（await ready、分组、拼地址）
-⑧ Prefill ──batch_transfer_sync_write──▶ RDMA 直写 Decode 显存
-⑨ Prefill 回 TRANS_DONE → Decode 标记 finished_recving → vLLM 开始 decode
-⑩ （旁路）引擎/Store ──ZMQ PUB KV event──▶ Conductor ──query──▶ 路由方
-```
+![图 2-1｜一次 PD 分离请求的十个阶段](/assets/img/posts/mooncake-request-lifecycle/fig-2-1-request-stages.svg)
 
 关键的**两次 HTTP + 一次 ZMQ + 一次 RDMA**：HTTP 传的是「谁要什么」，ZMQ 传的是「往哪写」，RDMA 传的是字节本身。三者分工不能混。
 
 <a id="ch3"></a>
 ## 3. 控制面与数据面的分工
 
-```text
-   ┌──────────────── 控制面（异步旁路，不阻塞请求）────────────────┐
-   │  vLLM 引擎 ──KV event──▶ Conductor ──/query──▶ 路由方         │
-   │  Store master ─KV event──▶  （前缀索引）        （选实例）      │
-   └───────────────────────────────────────────────────────────────┘
-                                    │
-   Client ─▶ Proxy ─▶ Prefill ─KV─▶ Decode ─▶ Client
-                       │              │
-                       └── 数据面（同步）──┘
-                          Transfer Engine (RDMA)
-```
+![图 3-1｜控制面与数据面的分工](/assets/img/posts/mooncake-request-lifecycle/fig-3-1-planes.svg)
 
 数据面是同步的：Decode 必须等 KV 落到位才能开始 decode。控制面是旁路的：事件晚到、丢事件、索引被容量淘汰，都只影响命中率，不影响正确性。这个「正确性只依赖数据面」的划分，是理解整个系统的前提。
 
@@ -541,16 +519,7 @@ def group_concurrent_contiguous(
 4. **地址 = base + 首个 block_id × block_len**，长度 = `block_len × 组内 block 数`。
 5. **一次 batch 覆盖「所有层 × 所有组」**。
 
-```text
-src_ptrs / dst_ptrs / lengths 三个等长数组
-
-  layer 0 ─┬─ group 0: [b12,b13,b14] ──▶ [d7,d8,d9]   len = 3 × block_len
-           └─ group 1: [b40]          ──▶ [d20]        len = 1 × block_len
-  layer 1 ─┬─ group 0 ...
-           └─ group 1 ...
-  ...
-  layer N ─┴─ ...
-```
+![图 9-1｜src_ptrs / dst_ptrs / lengths 三个等长数组的拼装](/assets/img/posts/mooncake-request-lifecycle/fig-9-1-transfer-arrays.svg)
 
 隐含前提：**P/D 的 `kv_caches_base_addr` 顺序、层数、每层 block 数必须一致**（`zip` 按下标配对），靠「同模型同 attention backend」保证，代码里没有校验。
 
@@ -1222,11 +1191,7 @@ Conductor 侧严格收 3 帧：
 
 线格式：
 
-```text
-[ topic ] [ 8 字节大端 sequence ] [ msgpack payload ]
-
-payload = [ timestamp, [event_map, ...], dp_rank ]
-```
+![图 18-1｜KV 事件的三帧线格式](/assets/img/posts/mooncake-request-lifecycle/fig-18-1-wire-format.svg)
 
 payload 按 publisher kind 三选一解码（`zmq_client.cpp:396-417`）：vLLM / SGLang / Mooncake。
 

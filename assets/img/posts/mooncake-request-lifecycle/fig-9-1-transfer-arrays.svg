@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="300" viewBox="0 0 680 300" font-family="PingFang SC, SF Pro Text, -apple-system, sans-serif">
+  <text x="20" y="22" font-size="12" fill="#607d8b">一次 batch 覆盖「所有层 × 所有连续 block 组」，三个数组按下标一一对应</text>
+
+  <text x="26" y="52" font-size="12" font-weight="700" fill="#546e7a">层 · 组</text>
+  <text x="164" y="52" font-size="12" font-weight="700" fill="#33691e">src_ptrs（P 侧显存）</text>
+  <text x="352" y="52" font-size="12" font-weight="700" fill="#0d47a1">dst_ptrs（D 侧显存）</text>
+  <text x="540" y="52" font-size="12" font-weight="700" fill="#37474f">lengths</text>
+
+  <rect x="20" y="62" width="128" height="34" rx="8" fill="#eceff1" stroke="#b0bec5" stroke-width="1.2"/>
+  <text x="84" y="84" text-anchor="middle" font-size="12" fill="#37474f">layer 0 · group 0</text>
+
+  <rect x="156" y="62" width="176" height="34" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <text x="244" y="84" text-anchor="middle" font-size="12" fill="#33691e">P_base0 + 12 × block_len</text>
+
+  <rect x="344" y="62" width="176" height="34" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <text x="432" y="84" text-anchor="middle" font-size="12" fill="#0d47a1">D_base0 + 7 × block_len</text>
+
+  <rect x="532" y="62" width="128" height="34" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="596" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#37474f">3 × block_len</text>
+
+  <rect x="20" y="104" width="128" height="34" rx="8" fill="#eceff1" stroke="#b0bec5" stroke-width="1.2"/>
+  <text x="84" y="126" text-anchor="middle" font-size="12" fill="#37474f">layer 0 · group 1</text>
+
+  <rect x="156" y="104" width="176" height="34" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <text x="244" y="126" text-anchor="middle" font-size="12" fill="#33691e">P_base0 + 40 × block_len</text>
+
+  <rect x="344" y="104" width="176" height="34" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <text x="432" y="126" text-anchor="middle" font-size="12" fill="#0d47a1">D_base0 + 20 × block_len</text>
+
+  <rect x="532" y="104" width="128" height="34" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="596" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#37474f">1 × block_len</text>
+
+  <rect x="20" y="146" width="128" height="34" rx="8" fill="#eceff1" stroke="#b0bec5" stroke-width="1.2"/>
+  <text x="84" y="168" text-anchor="middle" font-size="12" fill="#37474f">layer 1 · group 0</text>
+
+  <rect x="156" y="146" width="176" height="34" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <text x="244" y="168" text-anchor="middle" font-size="12" fill="#33691e">P_base1 + 12 × block_len</text>
+
+  <rect x="344" y="146" width="176" height="34" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <text x="432" y="168" text-anchor="middle" font-size="12" fill="#0d47a1">D_base1 + 7 × block_len</text>
+
+  <rect x="532" y="146" width="128" height="34" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="596" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#37474f">3 × block_len</text>
+
+  <text x="84" y="204" text-anchor="middle" font-size="14" fill="#b0bec5">⋯</text>
+  <text x="244" y="204" text-anchor="middle" font-size="14" fill="#b0bec5">⋯</text>
+  <text x="432" y="204" text-anchor="middle" font-size="14" fill="#b0bec5">⋯</text>
+  <text x="596" y="204" text-anchor="middle" font-size="14" fill="#b0bec5">⋯</text>
+
+  <rect x="20" y="216" width="128" height="34" rx="8" fill="#eceff1" stroke="#b0bec5" stroke-width="1.2"/>
+  <text x="84" y="238" text-anchor="middle" font-size="12" fill="#37474f">layer N · group 0</text>
+
+  <rect x="156" y="216" width="176" height="34" rx="8" fill="#f1f8e9" stroke="#7cb342" stroke-width="1.2"/>
+  <text x="244" y="238" text-anchor="middle" font-size="12" fill="#33691e">P_baseN + 12 × block_len</text>
+
+  <rect x="344" y="216" width="176" height="34" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.2"/>
+  <text x="432" y="238" text-anchor="middle" font-size="12" fill="#0d47a1">D_baseN + 7 × block_len</text>
+
+  <rect x="532" y="216" width="128" height="34" rx="8" fill="#eceff1" stroke="#90a4ae" stroke-width="1.2"/>
+  <text x="596" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#37474f">3 × block_len</text>
+
+  <text x="20" y="278" font-size="11" fill="#90a4ae">group 由 group_concurrent_contiguous 按「本地连续且远端也连续」切出；block_len = 每层每 block 字节数</text>
+</svg>
