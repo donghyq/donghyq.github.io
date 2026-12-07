@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="455" viewBox="0 0 1060 455" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif">
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e"/></marker>
+  <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#7c3aed"/></marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#64748b"/></marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#db2777"/></marker>
+</defs>
+<rect x="1" y="1" width="1058" height="453" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" font-size="14" font-weight="700" fill="#0f172a">消费级桌面机器人端云协同架构：进程隔离与四层推理降本链路</text>
+<text x="24" y="53" font-size="11" fill="#64748b">将单机月均视觉/文本输入从上亿 Token 压缩至百万级以内，同时保证弱网/断网时底层运控不抖动</text>
+<rect x="20" y="68" width="416" height="368" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="36" y="92" font-size="12.5" font-weight="700" fill="#0f766e">端侧低算力 SoC (如 RK3566 · 5–15 W)</text>
+<rect x="34" y="106" width="388" height="114" rx="9" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+<text x="48" y="128" font-size="11.6" font-weight="700" fill="#134e4a">硬实时运控进程 (Rust / C++ · CPU 绑核 SCHED_FIFO)</text>
+<rect x="48" y="140" width="172" height="66" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+<text x="134.0" y="161.78" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">ONNX / RKNN 策略推理</text>
+<text x="134.0" y="178.28" text-anchor="middle" font-size="10.8" fill="#475569">PPO 步态 / 轻量技能</text>
+<text x="134.0" y="193.46" text-anchor="middle" font-size="10.3" fill="#64748b">单次前向 1–3 ms</text>
+<rect x="236" y="140" width="172" height="66" rx="8" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.4"/>
+<text x="322.0" y="161.78" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">伺服与安全环</text>
+<text x="322.0" y="178.28" text-anchor="middle" font-size="10.8" fill="#475569">500–1000 Hz 舵机闭环</text>
+<text x="322.0" y="193.46" text-anchor="middle" font-size="10.3" fill="#64748b">断网/云超时仍稳定运行</text>
+<text x="228" y="238" text-anchor="middle" font-size="10.1" font-weight="700" fill="#64748b">▲ JSON-RPC / Unix Domain Socket / 共享内存（与网络 I/O 隔离）▼</text>
+<rect x="34" y="250" width="388" height="172" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.3"/>
+<text x="48" y="272" font-size="11.6" font-weight="700" fill="#334155">端侧感知门控与业务进程 (允许网络抖动)</text>
+<rect x="48" y="284" width="174" height="124" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+<text x="135" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">① 事件驱动视觉抽帧</text>
+<text x="135" y="336" text-anchor="middle" font-size="10.6" fill="#475569">帧差检测 · VAD 语音触发</text>
+<text x="135" y="360" text-anchor="middle" font-size="10.4" fill="#64748b">轻量人脸 / 手势变化检测</text>
+<text x="135" y="390" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b45309">拦截 90%–98% 静态无效帧</text>
+<rect x="234" y="284" width="174" height="124" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="321" y="310" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">④ 热路径端侧小模型</text>
+<text x="321" y="336" text-anchor="middle" font-size="10.6" fill="#475569">承接高频简单唤醒 / 情绪</text>
+<text x="321" y="360" text-anchor="middle" font-size="10.4" fill="#64748b">离线蒸馏持续吸收云端热路</text>
+<text x="321" y="390" text-anchor="middle" font-size="10.4" font-weight="700" fill="#6d28d9">零云端边际调用成本</text>
+<path d="M 436 320 L 494 320" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<text x="465" y="311" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">仅关键帧</text>
+<text x="465" y="335" text-anchor="middle" font-size="9.8" fill="#475569">+ 语音事件</text>
+<path d="M 496 158 L 438 158" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-t)"/>
+<text x="467" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">技能指令</text>
+<rect x="496" y="68" width="544" height="280" rx="11" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="512" y="92" font-size="12.5" font-weight="700" fill="#1e40af">云端协同网关与分层推理池</text>
+<rect x="512" y="108" width="168" height="122" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="596.0" y="148.26" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">② 分级路由 Router</text>
+<text x="596.0" y="178.76" text-anchor="middle" font-size="10.8" fill="#475569">按意图复杂度动态分流</text>
+<text x="596.0" y="206.82" text-anchor="middle" font-size="10.3" fill="#64748b">80% 走轻量 / 20% 走旗舰</text>
+<path d="M 680 142 L 714 142" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-b)"/>
+<path d="M 680 200 L 714 200" fill="none" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arr-p)"/>
+<rect x="716" y="108" width="296" height="56" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="864.0" y="132.07999999999998" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">廉价 Flash / 轻量多模态模型 (约 80%)</text>
+<text x="864.0" y="149.44" text-anchor="middle" font-size="10.6" fill="#475569">基础情绪回应 · 常规技能参数组装 · 低单价</text>
+<rect x="716" y="174" width="296" height="56" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<text x="864.0" y="198.07999999999998" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">旗舰多模态模型 (如 GPT-6 Astra · 10%–20%)</text>
+<text x="864.0" y="215.44" text-anchor="middle" font-size="10.6" fill="#475569">复杂视觉问答 · Async Tool Calling · Mid-turn Steering</text>
+<rect x="512" y="246" width="500" height="86" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="526" y="268" font-size="11.3" font-weight="700" fill="#1e40af">③ Prompt Caching 友好上下文排布（长前缀复用，输入成本降 50%–90%）</text>
+<rect x="526" y="280" width="138" height="38" rx="6" fill="#eff6ff" stroke="#60a5fa"/><text x="595" y="297" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1e40af">固定人设 Prompt</text><text x="595" y="312" text-anchor="middle" font-size="9.4" fill="#475569">KV Cache 常驻命中</text>
+<rect x="672" y="280" width="160" height="38" rx="6" fill="#eff6ff" stroke="#60a5fa"/><text x="752" y="297" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1e40af">L2 Tool Schema + 长期记忆</text><text x="752" y="312" text-anchor="middle" font-size="9.4" fill="#475569">低频变更 · 命中前缀池</text>
+<rect x="840" y="280" width="160" height="38" rx="6" fill="#fff7ed" stroke="#fb923c"/><text x="920" y="297" text-anchor="middle" font-size="10.4" font-weight="700" fill="#9a3412">尾部动态关键帧 + 新事件</text><text x="920" y="312" text-anchor="middle" font-size="9.4" fill="#7c2d12">仅增量 Prefill 计算</text>
+<rect x="496" y="366" width="544" height="70" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4"/>
+<text x="512" y="390" font-size="12" font-weight="700" fill="#5b21b6">离线热路径蒸馏管道 (Hot-Path Distillation)</text>
+<text x="512" y="413" font-size="10.6" fill="#475569">聚合线上高频“感知 → 意图 → 技能”短链路日志 → 定期蒸馏轻量权重/路由表 → 推送至端侧</text>
+<path d="M 1012 202 L 1026 202 L 1026 364" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-p)"/>
+<path d="M 496 401 L 438 401" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="4 3" marker-end="url(#arr-p)"/>
+<text x="467" y="392" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6d28d9">下发权重</text>
+</svg>

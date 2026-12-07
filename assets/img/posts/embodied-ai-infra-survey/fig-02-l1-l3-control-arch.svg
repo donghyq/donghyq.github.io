@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif">
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e"/></marker>
+  <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#7c3aed"/></marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#64748b"/></marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#db2777"/></marker>
+</defs>
+<rect x="1" y="1" width="1058" height="508" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" font-size="14" font-weight="700" fill="#0f172a">具身系统 L1–L3 三层频率域解耦架构与异步执行链路</text>
+<text x="24" y="53" font-size="11" fill="#64748b">按时间尺度隔离语义规划、原子技能与安全反射，避免网络/推理抖动击穿底层控制周期</text>
+<rect x="20" y="68" width="1020" height="94" rx="11" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="36" y="92" font-size="12.5" font-weight="700" fill="#1e40af">L3 云端 / 高算力大脑</text>
+<rect x="176" y="76" width="86" height="22" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1"/><text x="219.0" y="90.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">0.5–2 Hz</text>
+<text x="276" y="91" font-size="10.8" fill="#475569">单周期预算 500–2000 ms · 允许异步等待 · 只调度技能，不输出关节角</text>
+<rect x="36" y="104" width="300" height="46" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="186.0" y="123.78" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">通用多模态大模型 (如 GPT-6 Astra)</text>
+<text x="186.0" y="138.04" text-anchor="middle" font-size="10.6" fill="#475569">语音 + 关键帧理解 · Async Tool Calling</text>
+<rect x="358" y="104" width="320" height="46" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="518.0" y="123.78" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">长期记忆与情绪状态机</text>
+<text x="518.0" y="138.04" text-anchor="middle" font-size="10.6" fill="#475569">用户偏好 · 对话历史 · 交互节奏决策</text>
+<rect x="700" y="104" width="322" height="46" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="861.0" y="123.78" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">任务编排与中途打断 (Mid-turn Steering)</text>
+<text x="861.0" y="138.04" text-anchor="middle" font-size="10.6" fill="#475569">下发 Skill ID + Args + 单调递增 command_epoch</text>
+<path d="M 420 162 L 420 200" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arr-b)"/>
+<text x="432" y="185" font-size="10.5" font-weight="600" fill="#1e40af">异步 RPC / WebSocket (Skill ID + Args + command_epoch)</text>
+<rect x="20" y="202" width="982" height="162" rx="11" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="36" y="226" font-size="12.5" font-weight="700" fill="#5b21b6">L2 端侧原子技能库与异步队列</text>
+<rect x="222" y="210" width="96" height="22" rx="11" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/><text x="270.0" y="224.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">30–200 Hz</text>
+<text x="332" y="225" font-size="10.8" fill="#475569">单周期预算 5–33 ms · 按物理任务特性分治，不强行用单一神经网络覆盖全部动作</text>
+<rect x="36" y="238" width="214" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="143.0" y="258.46" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">确定性控制 / 几何 IK</text>
+<text x="143.0" y="273.96" text-anchor="middle" font-size="10.8" fill="#475569">视线追踪 · 表情联动 · 回中姿态</text>
+<text x="143.0" y="288.22" text-anchor="middle" font-size="10.3" fill="#64748b">PID / 样条插值 · 零幻觉低算力</text>
+<rect x="264" y="238" width="214" height="62" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="371.0" y="258.46" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Sim2Real RL 策略</text>
+<text x="371.0" y="273.96" text-anchor="middle" font-size="10.8" fill="#475569">双足平衡行走 · 转向 · 抗扰动</text>
+<text x="371.0" y="288.22" text-anchor="middle" font-size="10.3" fill="#64748b">MuJoCo PPO 训练 → ONNX 端侧跑</text>
+<rect x="492" y="238" width="214" height="62" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="599.0" y="258.46" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">轻量模仿学习策略</text>
+<text x="599.0" y="273.96" text-anchor="middle" font-size="10.8" fill="#475569">推球 · 叼物 · 桌面局部接触交互</text>
+<text x="599.0" y="288.22" text-anchor="middle" font-size="10.3" fill="#64748b">ACT / Diffusion Policy (30–50 Hz)</text>
+<rect x="734" y="238" width="252" height="112" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="860" y="263" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">异步双缓冲动作队列 &amp; 拼接</text>
+<text x="860" y="287" text-anchor="middle" font-size="10.7" fill="#334155">后台推理线程写 Chunk [a_t..a_t+H]</text>
+<text x="860" y="310" text-anchor="middle" font-size="10.5" fill="#64748b">前台 50 Hz 定时消费 · 时间戳对齐</text>
+<text x="860" y="335" text-anchor="middle" font-size="10.3" font-weight="700" fill="#7c3aed">新 epoch 到达立即清空旧队列并平滑过渡</text>
+<rect x="36" y="312" width="670" height="38" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2"/>
+<text x="371" y="335" text-anchor="middle" font-size="10.8" font-weight="600" fill="#334155">统一技能路由器 (Skill Dispatcher)：按 Skill ID 激活对应策略，向右侧动作队列输出关节目标</text>
+<path d="M 706 331 L 732 331" fill="none" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arr-p)"/>
+<path d="M 420 364 L 420 400" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-t)"/>
+<text x="432" y="387" font-size="10.5" font-weight="600" fill="#0f766e">进程间共享内存 / 实时总线 (固定节拍目标关节角 q_target)</text>
+<rect x="20" y="402" width="716" height="92" rx="11" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="36" y="425" font-size="12.5" font-weight="700" fill="#0f766e">L1 底层运控与传感闭环 (Rust / C++ / MCU)</text>
+<rect x="304" y="409" width="108" height="22" rx="11" fill="#ffffff" stroke="#5eead4" stroke-width="1"/><text x="358.0" y="423.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">500–1000 Hz</text>
+<rect x="36" y="438" width="214" height="44" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="143.0" y="456.92" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">电机 / 舵机伺服闭环</text>
+<text x="143.0" y="470.56" text-anchor="middle" font-size="10.6" fill="#475569">位置-速度-电流环 (1–2 ms)</text>
+<rect x="266" y="438" width="214" height="44" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="373.0" y="456.92" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">高频本体状态估计</text>
+<text x="373.0" y="470.56" text-anchor="middle" font-size="10.6" fill="#475569">IMU 姿态角速度 · 编码器读数</text>
+<rect x="496" y="438" width="224" height="44" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="608.0" y="456.92" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">柔顺阻尼控制</text>
+<text x="608.0" y="470.56" text-anchor="middle" font-size="10.6" fill="#475569">电流估算外力 · 碰撞主动让步</text>
+<rect x="754" y="402" width="286" height="92" rx="11" fill="#fdf2f8" stroke="#db2777" stroke-width="1.6"/>
+<text x="770" y="425" font-size="12.5" font-weight="700" fill="#9d174d">硬件级安全反射 (最高抢占权)</text>
+<text x="770" y="448" font-size="10.8" fill="#831843">• ToF 桌面悬崖检测 → 2 ms 直接截断急停</text>
+<text x="770" y="468" font-size="10.8" fill="#831843">• 过流 / 堵转 / 过温 → 降矩断电防烧舵机</text>
+<text x="770" y="485" font-size="10.3" font-weight="600" fill="#be185d">触发后绕过模型直接刹车，异步上报事件</text>
+<path d="M 1022 402 L 1022 164" fill="none" stroke="#db2777" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-r)"/>
+<rect x="944" y="172" width="94" height="20" rx="4" fill="#fdf2f8" stroke="#f9a8d4"/><text x="991" y="185.5" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be185d">CLIFF_ABORT</text>
+</svg>
