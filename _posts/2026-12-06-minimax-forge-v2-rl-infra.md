@@ -211,11 +211,11 @@ $$A_{i,t}^{(d)} = \operatorname{clip}\!\Big(\log\pi_{E_d}(y_{i,t}\mid x,y_{i,<t}
 
 ## 6. 对中小规模 veRL 集群的工程启发
 
-万卡 3T 集群与中小规模集群（例如我们在 [128×H20 集群上基于 veRL × SGLang × Mooncake 的异步 RL 实践](/ai-infra-interview/projects/#sec-rl)）在硬件量级上相差两个数量级，但底层矛盾高度同源。跳出具体集群规模，Forge V2.0 有四条经验可以直接嫁接到百卡级 veRL 体系里：
+万卡 3T 集群与中小规模开源集群（例如百卡级 `veRL × SGLang × Mooncake` 异步 RL 架构）在硬件量级上相差两个数量级，但底层面临的工程矛盾高度同源。跳出具体集群规模，Forge V2.0 有四条经验可以直接嫁接到常见的 veRL 体系里：
 
-1. **共性验证了 Semi-Async 与异步存储底座的方向**：我们在 128×H20（Qwen3.5-35B 混合架构）上通过“64 卡 Hybrid 两阶段回收（<15s 释放 72GB+ 显存）+ 64 卡 Standalone 经 Mooncake 零重算接管尾组”，将单步耗时从 205s 压到 178s（有效吞吐 +15.2%，切换重算 −65%）；并用合并单次 Preload 把异步 Checkpoint 主线程停顿从 1018s 压到 1.17s。Forge V2.0 在万卡规模上依然坚持大盘共卡 + 少量长尾快车道 + 统一 RDMA 内存平面，说明这条演进路线在百卡和万卡上完全一致。
-2. **给路由器补上“窗口阻塞度”信号**：目前我们的 `ConductorLoadBalancer` 主要看当前 `inflight` 与 ZMQ 本地块命中分数；参考 Forge 的前瞻思路，可以直接复用 `AgentLoopManager` 掌握的轮次、工具类型和 `TransferQueue` 组齐度，优先把 Group 最后一条在途轨迹或阻塞队头的慢轨迹导向低并发专属副本，从而压低静态 Standalone 常驻池的配比，把更多卡时还给训练。
-3. **把 HBM `holder` 和 Host DRAM 反哺做成标配**：我们的 `async_checkpoint_batch.py` 已经走通了本地盘暂存与后台异步写盘，确认落盘后释放的 Host 内存完全可以动态还给 SGLang HiCache L2；同时在单机侧加一个极轻量的 HBM IPC 句柄托管进程，就能把推理 Worker 崩溃后的恢复耗时从几十秒压到十秒内。
+1. **共性验证了 Semi-Async 与分布式内存平面的方向**：在百卡多轮 Agent RL（如 35B 混合架构）中，同样会遭遇纯混部切换排空阻塞长尾、以及社区 `async_save` 多次入队引发慢盘队列背压的问题；采用“混部池两阶段快速释放显存 + 常驻推理池经 Mooncake 零重算接管尾组 + 合并预加载异步 Checkpoint”已经能带来显著的步长缩短。Forge V2.0 在万卡规模上依然坚持大盘共卡 + 少量长尾快车道 + 统一 RDMA 内存平面，说明这条架构演进路线在不同规模下完全同源。
+2. **给 KV 亲和路由器补上“窗口阻塞度”信号**：常规的缓存路由主要看当前 `inflight` 负载与 ZMQ 本地块命中分数；参考 Forge 的前瞻思路，可以直接复用 `AgentLoopManager` 掌握的轮次、工具类型和样本队列组齐度，优先把 Group 最后一条在途轨迹或阻塞队头的慢轨迹导向低并发专属副本，从而压低静态常驻推理池的算力占比，把更多卡时还给训练。
+3. **把 HBM `holder` 和 Host DRAM 反哺做成标配**：在异步 Checkpoint 后台写盘确认完成后，把释放出来的 Host Staging 内存动态还给 SGLang HiCache 充当外层 KV 池；同时在单机侧加一个极轻量的 HBM IPC 句柄托管进程，就能把推理 Worker 进程 OOM/崩溃后的恢复耗时从几十秒压到十秒以内。
 4. **低侵入收获 MoE 与低精度红利**：在 MoE 模型上让 Rollout 顺手带回逐层专家命中计数指导 Trainer 均衡，在开启低精度 RL 时重点核查 Stochastic Rounding 与 AdamW $\varepsilon$ 配置，都是改动极小、但收益和稳定性回报极高的工程动作。
 
 ---
@@ -226,4 +226,4 @@ $$A_{i,t}^{(d)} = \operatorname{clip}\!\Big(\log\pi_{E_d}(y_{i,t}\mid x,y_{i,<t}
 2. [知乎 — MiniMax Forge 钟鱼关于 M4 RL Infra 与算法的技术解析](https://www.zhihu.com/question/2112081389369806955/answer/2112273328207564961)（2026-12）
 3. [MiniMax M4: 算力约束下的智能前沿](https://www.minimax.io/blog/m4) · [MiniMax-M4 GitHub](https://github.com/MiniMax-AI/MiniMax-M4)（2026-12）
 4. [MiniMax — Forge V1.0: Scalable Agent RL Framework and Algorithm](https://www.minimax.io/blog/forge-scalable-agent-rl-en-1779896141)
-5. [站内延伸阅读 — 128 卡 veRL × SGLang × Mooncake 异步 RL 架构与源码笔记](/ai-infra-interview/projects/#sec-rl)
+5. [站内延伸阅读 — SGLang HiCache 分层缓存与 RDMA 传输解析](/posts/sglang-hicache/)
