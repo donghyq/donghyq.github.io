@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="466" viewBox="0 0 1060 466" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Noto Sans SC,Microsoft YaHei,sans-serif">
+<defs>
+  <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker>
+  <marker id="arr-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e"/></marker>
+  <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#7c3aed"/></marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker>
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#64748b"/></marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#db2777"/></marker>
+</defs>
+<rect x="1" y="1" width="1058" height="464" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="24" y="34" font-size="14" font-weight="700" fill="#0f172a">大规模 VLA-RL 训练基础设施：三方 GPU 争抢与两类调度范式</text>
+<text x="24" y="53" font-size="11" fill="#64748b">区别于 LLM RL（环境跑在 CPU 沙箱），VLA-RL 的物理仿真渲染、多模态推理与分布式训练同时竞争 GPU 算力与显存</text>
+<rect x="20" y="68" width="1020" height="148" rx="11" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="36" y="91" font-size="12.2" font-weight="700" fill="#334155">VLA-RL 核心数据闭环（Env × Rollout × Learner）</text>
+<rect x="36" y="104" width="234" height="96" rx="9" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="153" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">Env Workers (GPU 仿真渲染)</text>
+<text x="153" y="148" text-anchor="middle" font-size="10.6" fill="#334155">Isaac Lab / ManiSkill / RoboTwin</text>
+<text x="153" y="168" text-anchor="middle" font-size="10.3" fill="#64748b">并行物理步进 + 多视角 RGB 渲染</text>
+<text x="153" y="188" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0f766e">产出高维视觉帧 + 稀疏/稠密奖励</text>
+<path d="M 270 132 L 320 132" fill="none" stroke="#0f766e" stroke-width="1.7" marker-end="url(#arr-t)"/>
+<text x="295" y="124" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0f766e">RGB+状态</text>
+<path d="M 322 172 L 272 172" fill="none" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-b)"/>
+<text x="297" y="188" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1e40af">Action</text>
+<rect x="322" y="104" width="230" height="96" rx="9" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="437" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Rollout Workers (VLA 推理)</text>
+<text x="437" y="148" text-anchor="middle" font-size="10.6" fill="#334155">vLLM / TensorRT / SGLang 推理</text>
+<text x="437" y="168" text-anchor="middle" font-size="10.3" fill="#64748b">离散 Token 或 Flow Matching 去噪</text>
+<text x="437" y="188" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e40af">高频多步交互 · 记录旧策略 logprob</text>
+<path d="M 552 152 L 594 152" fill="none" stroke="#d97706" stroke-width="1.7" marker-end="url(#arr-a)"/>
+<rect x="596" y="104" width="150" height="96" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="671" y="128" text-anchor="middle" font-size="11.8" font-weight="700" fill="#92400e">Trajectory Buffer</text>
+<text x="671" y="151" text-anchor="middle" font-size="10.4" fill="#475569">Ray / 分布式内存队列</text>
+<text x="671" y="172" text-anchor="middle" font-size="10.2" fill="#78350f">缓存图像序列与奖励</text>
+<text x="671" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">高带宽 RDMA / 显存池</text>
+<path d="M 746 152 L 788 152" fill="none" stroke="#7c3aed" stroke-width="1.7" marker-end="url(#arr-p)"/>
+<rect x="790" y="104" width="234" height="96" rx="9" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="907" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">Learner Workers (分布式训练)</text>
+<text x="907" y="148" text-anchor="middle" font-size="10.6" fill="#334155">PyTorch FSDP / Megatron-Core</text>
+<text x="907" y="168" text-anchor="middle" font-size="10.3" fill="#64748b">PPO / GRPO / SAC 梯度更新</text>
+<text x="907" y="188" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5b21b6">反向广播新权重同步至 Rollout</text>
+<path d="M 907 104 L 907 84 L 437 84 L 437 102" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-p)"/>
+<rect x="612" y="74" width="136" height="19" rx="4" fill="#f5f3ff" stroke="#c4b5fd"/><text x="680" y="87" text-anchor="middle" font-size="9.8" font-weight="700" fill="#5b21b6">NCCL / RDMA 权重同步</text>
+<rect x="20" y="232" width="500" height="218" rx="11" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="36" y="256" font-size="12.2" font-weight="700" fill="#1e40af">模式 A：共卡混部 + 细粒度微流水线 (如 RLinf M2Flow)</text>
+<text x="36" y="275" font-size="10.6" fill="#475569">适合中小集群最大化单卡利用率：将环境切分为多个 Micro-Batch 重叠执行</text>
+<rect x="36" y="290" width="468" height="106" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+<text x="48" y="310" font-size="10.3" font-weight="700" fill="#334155">GPU 时间轴（同卡分时复用：Rollout 阶段掩盖渲染等待 → 切换 Trainer）</text>
+<text x="48" y="335" font-size="10" font-weight="700" fill="#0f766e">Env 渲染</text>
+<rect x="104" y="321" width="64" height="20" rx="4" fill="#ccfbf1" stroke="#0f766e"/><text x="136" y="334.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">Batch 1</text>
+<rect x="174" y="321" width="64" height="20" rx="4" fill="#ccfbf1" stroke="#0f766e"/><text x="206" y="334.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">Batch 2</text>
+<rect x="244" y="321" width="64" height="20" rx="4" fill="#ccfbf1" stroke="#0f766e"/><text x="276" y="334.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#134e4a">Batch 1'</text>
+<text x="48" y="361" font-size="10" font-weight="700" fill="#1e40af">VLA 推理</text>
+<rect x="174" y="347" width="64" height="20" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="206" y="360.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Batch 1</text>
+<rect x="244" y="347" width="64" height="20" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="276" y="360.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Batch 2</text>
+<rect x="314" y="347" width="64" height="20" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="346" y="360.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e40af">Batch 1'</text>
+<text x="48" y="387" font-size="10" font-weight="700" fill="#5b21b6">FSDP 训练</text>
+<rect x="386" y="373" width="106" height="20" rx="4" fill="#ede9fe" stroke="#7c3aed"/><text x="439" y="386.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5b21b6">PPO / GRPO 更新</text>
+<line x1="382" y1="316" x2="382" y2="394" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1.2"/>
+<text x="36" y="418" font-size="10.4" fill="#1e3a8a">• 优点：严格 On-Policy，所有卡既参与采样又参与训练，无静态闲置</text>
+<text x="36" y="437" font-size="10.4" fill="#475569">• 难点：需做精细显存 Offload/释放，长尾 Episode 仍会阻塞切入训练</text>
+<rect x="540" y="232" width="500" height="218" rx="11" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+<text x="556" y="256" font-size="12.2" font-weight="700" fill="#5b21b6">模式 B：训推分离全异步 (千卡 VLA-RL) 与真机在线 RL (HIL-SERL)</text>
+<text x="556" y="275" font-size="10.6" fill="#475569">彻底解耦采样与梯度更新，通过队列与版本控制消除长尾空等</text>
+<rect x="556" y="290" width="468" height="72" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.3"/>
+<text x="568" y="311" font-size="11.2" font-weight="700" fill="#5b21b6">1. 大规模仿真异步 RL（独立节点池 + 周期权重广播）</text>
+<text x="568" y="331" font-size="10.4" fill="#334155">仿真/推理节点池持续向队列灌轨迹，训练池异步拉批更新并定时推送新权重</text>
+<text x="568" y="350" font-size="10.2" fill="#64748b">代价：引入 Off-Policy 偏差，需控制最大策略版本滞后（Staleness Bound）</text>
+<rect x="556" y="372" width="468" height="66" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.3"/>
+<text x="568" y="393" font-size="11.2" font-weight="700" fill="#9d174d">2. 真机在线 RL（HIL-SERL：高样本效率 + 人工安全接管）</text>
+<text x="568" y="413" font-size="10.4" fill="#831843">物理真机 Actor 实时运行 + 遥操作安全介入 → 异步 Off-Policy SAC Learner 更新</text>
+<text x="568" y="430" font-size="10.2" fill="#be185d">适用于接触丰富、仿真难建模的精密操作（几十分钟~数小时真机收敛）</text>
+</svg>
