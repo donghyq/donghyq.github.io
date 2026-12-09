@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-08T19:52:00.458269+00:00Z",
+  "generated_at": "2026-12-09T22:51:33.003530+00:00Z",
   "lookback_days": 30,
-  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）和 12 篇最新 ArXiv 论文。GitHub 最热方向是「其他热门」。",
+  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Python, Rust, TypeScript）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「其他热门」。",
   "categories": [
     {
       "id": "agent-tools",
@@ -12,53 +12,53 @@
           "name": "VoltAgent/awesome-design-md",
           "url": "https://github.com/VoltAgent/awesome-design-md",
           "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
-          "summary_zh": "汇集热门品牌设计系统的 DESIGN.md 文件，丢进项目即可让编码 Agent 生成风格匹配的 UI",
-          "stars": 137431,
-          "forks": 15014,
+          "summary_zh": "汇集主流品牌设计系统的 DESIGN.md 文件，放入项目即可让编码 Agent 生成风格匹配的 UI",
+          "stars": 138109,
+          "forks": 15074,
           "language": "",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 6680
+          "stars_period": 7273
+        },
+        {
+          "name": "tt-a1i/archify",
+          "url": "https://github.com/tt-a1i/archify",
+          "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthro",
+          "summary_zh": "把任意想法或代码库一键转成十种交互图表并附带架构诊断与视频讲解的 Agent 技能",
+          "stars": 106854,
+          "forks": 7398,
+          "language": "JavaScript",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 4283
         },
         {
           "name": "mvanhorn/last30days-skill",
           "url": "https://github.com/mvanhorn/last30days-skill",
           "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
-          "summary_zh": "一句话让AI Agent跨Reddit、X、YouTube等15+平台做社交搜索调研的智能技能",
-          "stars": 82331,
-          "forks": 7481,
+          "summary_zh": "一个 AI Agent 技能，可跨 Reddit、X、YouTube、TikTok 等 15+ 平台自动调研任意话题，一站式聚合社交舆情",
+          "stars": 82807,
+          "forks": 7519,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 3959
+          "stars_period": 3692
         },
         {
           "name": "ayghri/i-have-adhd",
           "url": "https://github.com/ayghri/i-have-adhd",
           "description": "A skill to stop your coding agent from burying the answer. ADHD-friendly output.",
-          "summary_zh": "让编码 Agent 不再把答案埋在长篇废话里，专为 ADHD 用户打造直给式输出的技能",
-          "stars": 65506,
-          "forks": 3859,
+          "summary_zh": "让编码 Agent 不再把答案埋在长篇大论里，专为 ADHD 用户打造的简洁输出技能",
+          "stars": 65784,
+          "forks": 3873,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2113
-        },
-        {
-          "name": "ChromeDevTools/chrome-devtools-mcp",
-          "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
-          "description": "Chrome DevTools for coding agents",
-          "summary_zh": "让 AI 编码 Agent 直接操控 Chrome DevTools 调试网页，把浏览器变成可编程的调试接口",
-          "stars": 62164,
-          "forks": 5257,
-          "language": "TypeScript",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 1989
+          "stars_period": 2245
         }
       ]
     },
@@ -68,37 +68,11 @@
       "desc": "主动抓取社区、社媒、网页、GitHub 等外部信号",
       "repos": [
         {
-          "name": "Alishahryar1/free-claude-code",
-          "url": "https://github.com/Alishahryar1/free-claude-code",
-          "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or ph",
-          "summary_zh": "免费白嫖13亿+Token让Claude Code、Codex等十余种AI编码工具在终端、IDE、手机和浏览器中随意使用",
-          "stars": 78207,
-          "forks": 12193,
-          "language": "Python",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 3528
-        },
-        {
-          "name": "WhiskeySockets/Baileys",
-          "url": "https://github.com/WhiskeySockets/Baileys",
-          "description": "Socket-based TS/JavaScript API for WhatsApp Web",
-          "summary_zh": "基于 Socket 的 TypeScript/JavaScript WhatsApp Web API，无需浏览器即可直连收发消息，轻量高效",
-          "stars": 11909,
-          "forks": 3590,
-          "language": "TypeScript",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 118
-        },
-        {
           "name": "yzsind/wodenbase",
           "url": "https://github.com/yzsind/wodenbase",
           "description": "A high-performance MySQL-compatible database for HTAP and AI agents  Mixed transactional and analytical workloads, with native AI retrieval.",
-          "summary_zh": "兼容 MySQL 的高性能 HTAP 数据库，用 Rust 打造，原生支持 AI 检索，一套引擎同时扛事务与分析负载",
-          "stars": 271,
+          "summary_zh": "兼容 MySQL 的高性能 Rust 数据库，同时支撑事务与分析混合负载并原生集成 AI 检索",
+          "stars": 272,
           "forks": 35,
           "language": "Rust",
           "topics": [
@@ -106,8 +80,8 @@
             "data",
             "database",
             "mysql",
-            "rag",
-            "rust"
+            "postgresql",
+            "rag"
           ],
           "created_at": "2026-11-16T22:52:44Z",
           "source": "search",
@@ -117,8 +91,8 @@
           "name": "abundantbeing/sourcebook",
           "url": "https://github.com/abundantbeing/sourcebook",
           "description": "SourceBook: source-grounded research notebooks, hybrid retrieval, Claim Ledger, and 8-format interactive Studio for Hermes Desktop.",
-          "summary_zh": "为 Hermes Desktop 打造的溯源式研究笔记本，用混合检索与 Claim Ledger 让每条结论都能追溯到原始出处",
-          "stars": 96,
+          "summary_zh": "为 Hermes Desktop 打造的溯源式研究笔记本，用混合检索和 Claim Ledger 让每条结论都能追溯到原始出处",
+          "stars": 97,
           "forks": 2,
           "language": "JavaScript",
           "topics": [
@@ -130,6 +104,46 @@
             "research-notebook"
           ],
           "created_at": "2026-11-24T00:50:55Z",
+          "source": "search",
+          "stars_period": 0
+        },
+        {
+          "name": "punit2911/meridian-multimodal-rag",
+          "url": "https://github.com/punit2911/meridian-multimodal-rag",
+          "description": "Evidence-grounded multimodal RAG for industrial maintenance documentation, with hybrid retrieval, citations, conflict resolution, claim verification a",
+          "summary_zh": "面向工业维护文档的多模态RAG系统，通过混合检索、引用溯源与冲突消解确保答案有据可查，并支持证据不足时主动弃答",
+          "stars": 74,
+          "forks": 0,
+          "language": "Python",
+          "topics": [
+            "document-processing",
+            "fastapi",
+            "hybrid-search",
+            "industrial-maintenance",
+            "information-retrieval",
+            "llm"
+          ],
+          "created_at": "2026-11-16T12:11:22Z",
+          "source": "search",
+          "stars_period": 0
+        },
+        {
+          "name": "UCSC-VLAA/OpenEmbed",
+          "url": "https://github.com/UCSC-VLAA/OpenEmbed",
+          "description": "OpenEmbed: frontier multimodal embedding models (0.8B to 9B) with open data, code, and weights",
+          "summary_zh": "开源多模态嵌入模型家族覆盖0.8B到9B参数并开放数据代码权重，一站式解决文档检索与多模态嵌入训练需求",
+          "stars": 63,
+          "forks": 5,
+          "language": "Python",
+          "topics": [
+            "document-retrieval",
+            "jax",
+            "mteb",
+            "multimodal-embeddings",
+            "pytorch",
+            "rag"
+          ],
+          "created_at": "2026-12-01T23:40:06Z",
           "source": "search",
           "stars_period": 0
         }
@@ -144,53 +158,53 @@
           "name": "unslothai/unsloth",
           "url": "https://github.com/unslothai/unsloth",
           "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
-          "summary_zh": "本地一站式运行与训练大模型和扩散模型的图形界面，兼容GGUF、MLX及Qwen、DeepSeek、FLUX等主流模型",
-          "stars": 82479,
-          "forks": 7943,
+          "summary_zh": "本地运行与训练大模型和扩散模型的图形界面，兼容GGUF、MLX及Qwen4、DeepSeek-V4.1等新模型",
+          "stars": 82840,
+          "forks": 7967,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1815
+          "stars_period": 1907
         },
         {
           "name": "jundot/omlx",
           "url": "https://github.com/jundot/omlx",
           "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
-          "summary_zh": "专为 Apple Silicon 打造的 LLM 推理服务器，支持连续批处理与 SSD 缓存，可从 macOS 菜单栏直接管理",
-          "stars": 25138,
-          "forks": 2593,
+          "summary_zh": "专为 Apple Silicon 打造的 LLM 推理服务器，支持连续批处理与 SSD 缓存，并可从 macOS 菜单栏直接管理",
+          "stars": 25274,
+          "forks": 2615,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 867
+          "stars_period": 1007
         },
         {
           "name": "magnitudedev/magnitude",
           "url": "https://github.com/magnitudedev/magnitude",
           "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, A",
-          "summary_zh": "把模型拆分到 GPU、内存和 SSD 上运行，让普通 Mac 和 PC 也能跑大模型，兼容 Apple Silicon、NVIDIA、AMD、Intel 及纯 CPU",
-          "stars": 12879,
-          "forks": 1086,
+          "summary_zh": "把模型拆分到 GPU、内存和 SSD 上协同推理，让普通 Mac 和 PC 也能跑大模型，兼容苹果、英伟达、AMD、英特尔及纯 CPU",
+          "stars": 14703,
+          "forks": 1241,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2079
+          "stars_period": 3172
         },
         {
           "name": "jesdga95/basalt",
           "url": "https://github.com/jesdga95/basalt",
           "description": "Local inference engine optimized for NVIDIA Blackwell",
-          "summary_zh": "专为 NVIDIA Blackwell 架构优化的本地 C++ 推理引擎，让新显卡算力在本地推理场景充分释放",
-          "stars": 4524,
-          "forks": 904,
+          "summary_zh": "专为NVIDIA Blackwell架构优化的本地C++推理引擎，让新显卡算力在本地推理场景充分释放",
+          "stars": 5093,
+          "forks": 976,
           "language": "C++",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1296
+          "stars_period": 1879
         }
       ]
     },
@@ -203,33 +217,46 @@
           "name": "p-e-w/heretic",
           "url": "https://github.com/p-e-w/heretic",
           "description": "Training-free language model modification: Remove censorship, suppress slop, reduce sycophancy, and more",
-          "summary_zh": "无需训练即可修改语言模型行为，一键去除审查、抑制废话、减少谄媚，让模型回归真实表达",
-          "stars": 46416,
-          "forks": 9228,
+          "summary_zh": "无需训练即可修改语言模型行为，一键去除审查、抑制废话并减少谄媚，让模型回归真实",
+          "stars": 46563,
+          "forks": 9348,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2245
+          "stars_period": 1942
         },
         {
           "name": "trycua/cua",
           "url": "https://github.com/trycua/cua",
           "description": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.",
-          "summary_zh": "用开源驱动和跨系统沙箱规模化计算机使用智能体，并提供训练评测与数据生成基准",
-          "stars": 35113,
-          "forks": 2630,
+          "summary_zh": "用开源驱动和跨系统沙箱为计算机使用智能体提供训练评测与数据生成的一站式基础设施",
+          "stars": 35245,
+          "forks": 2644,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1532
+          "stars_period": 1522
+        },
+        {
+          "name": "whitecircle/halo",
+          "url": "https://github.com/whitecircle/halo",
+          "description": "Halo is an open-source framework built by White Circle for training large language and multimodal models",
+          "summary_zh": "White Circle 开源的大语言与多模态模型训练框架，专注提供高效可扩展的训练基础设施",
+          "stars": 2554,
+          "forks": 1293,
+          "language": "Python",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 388
         },
         {
           "name": "Ndarrr07/pro-llm-api-hub",
           "url": "https://github.com/Ndarrr07/pro-llm-api-hub",
           "description": "Pro LLM API Hub: Structured Dataset of Large Language Model Interfaces",
-          "summary_zh": "结构化收录大语言模型接口的数据集，帮开发者快速检索和对比免费及各类 API 资源",
+          "summary_zh": "聚合多家大模型 API 接口的结构化数据集，方便开发者快速检索和对比免费与商用接口",
           "stars": 162,
           "forks": 0,
           "language": "HTML",
@@ -244,26 +271,6 @@
           "created_at": "2026-11-26T23:24:29Z",
           "source": "search",
           "stars_period": 0
-        },
-        {
-          "name": "nmjfry/active-vision-transformers",
-          "url": "https://github.com/nmjfry/active-vision-transformers",
-          "description": "Active Vision Transformers 👁️ foveated ViTs with persistent memory. Up to 10x fewer FLOPs, runs DINOv3-B at up to 90fps on iPhone 13. Pretrained model",
-          "summary_zh": "用中央凹视觉和持久记忆改造ViT，让DINOv3-B在iPhone 13上跑到90fps且FLOPs最高降10倍",
-          "stars": 141,
-          "forks": 8,
-          "language": "Python",
-          "topics": [
-            "active-vision",
-            "computer-vision",
-            "dinov3",
-            "edge-ai",
-            "foveation",
-            "pytorch"
-          ],
-          "created_at": "2026-11-28T14:36:15Z",
-          "source": "search",
-          "stars_period": 0
         }
       ]
     },
@@ -276,53 +283,53 @@
           "name": "rustdesk/rustdesk",
           "url": "https://github.com/rustdesk/rustdesk",
           "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
-          "summary_zh": "开源远程桌面工具，可自建服务器替代 TeamViewer，用 Rust 编写，安全高效且完全自主可控",
-          "stars": 134055,
-          "forks": 21952,
+          "summary_zh": "开源远程桌面工具，可自托管替代 TeamViewer，用 Rust 编写兼顾性能与安全",
+          "stars": 134279,
+          "forks": 22017,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1673
-        },
-        {
-          "name": "cathrynlavery/diagram-design",
-          "url": "https://github.com/cathrynlavery/diagram-design",
-          "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No",
-          "summary_zh": "为 AI 编码工具提供 54 种编辑级图表模板，纯 HTML+SVG 自包含输出，拒绝 Mermaid 的粗糙渲染",
-          "stars": 80743,
-          "forks": 5549,
-          "language": "HTML",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 4403
+          "stars_period": 1672
         },
         {
           "name": "thesysdev/openui",
           "url": "https://github.com/thesysdev/openui",
           "description": "The Open Standard for Generative UI",
-          "summary_zh": "让 AI 直接生成可交互 UI 的开放标准，把模型输出从纯文本升级为可渲染组件",
-          "stars": 21404,
-          "forks": 1681,
+          "summary_zh": "为生成式 AI 定义开放 UI 标准，让大模型输出可交互界面而非纯文本，两万星验证的 TypeScript 方案",
+          "stars": 22049,
+          "forks": 1725,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 4419
+          "stars_period": 5688
+        },
+        {
+          "name": "langbot-app/LangBot",
+          "url": "https://github.com/langbot-app/LangBot",
+          "description": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信,",
+          "summary_zh": "生产级多平台智能机器人开发平台，统一编排Agent、知识库与插件，一套代码接入Discord、Telegram、微信、飞书等主流IM",
+          "stars": 20562,
+          "forks": 1941,
+          "language": "Python",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 733
         },
         {
           "name": "fluxerapp/fluxer",
           "url": "https://github.com/fluxerapp/fluxer",
           "description": "A free and open source instant messaging and VoIP chat app built for friends, groups, and communities.",
-          "summary_zh": "免费开源的即时通讯与语音聊天应用，面向好友群组和社区，TypeScript 打造可自托管替代 Discord",
-          "stars": 11449,
-          "forks": 917,
+          "summary_zh": "免费开源的即时通讯与语音聊天应用，面向好友群组和社区，用 TypeScript 打造可自托管的 Discord 替代方案",
+          "stars": 11518,
+          "forks": 922,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 231
+          "stars_period": 254
         }
       ]
     },
@@ -335,53 +342,53 @@
           "name": "stablyai/orca",
           "url": "https://github.com/stablyai/orca",
           "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
-          "summary_zh": "用自有订阅跨桌面、移动和远程运行时批量调度 Claude Code、Codex 等 AI 机器人集群",
-          "stars": 166173,
-          "forks": 10677,
+          "summary_zh": "用自有订阅在桌面、移动和远程运行时批量调度 Claude Code、Codex 等多款 AI 机器人",
+          "stars": 169278,
+          "forks": 10870,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 15894
+          "stars_period": 17137
         },
         {
           "name": "iptv-org/iptv",
           "url": "https://github.com/iptv-org/iptv",
           "description": "Collection of publicly available IPTV channels from all over the world",
-          "summary_zh": "汇聚全球公开 IPTV 频道并自动整理为 M3U 播放列表，一站式解决找源难、频道失效快的痛点",
-          "stars": 146159,
-          "forks": 8761,
+          "summary_zh": "全球公开 IPTV 频道聚合库，按国家语言分类整理海量直播源，一站式解决找台难问题",
+          "stars": 146305,
+          "forks": 8764,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1168
+          "stars_period": 1200
         },
         {
           "name": "bitcoin/bitcoin",
           "url": "https://github.com/bitcoin/bitcoin",
           "description": "Bitcoin Core integration/staging tree",
-          "summary_zh": "比特币官方核心实现，维护全球最安全的去中心化账本与共识协议",
-          "stars": 92213,
-          "forks": 39858,
+          "summary_zh": "比特币官方核心客户端实现，维护完整节点与共识规则，是比特币网络运行与协议演进的权威参考代码库",
+          "stars": 92271,
+          "forks": 39866,
           "language": "C++",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1243
+          "stars_period": 1486
         },
         {
-          "name": "toeverything/AFFiNE",
-          "url": "https://github.com/toeverything/AFFiNE",
-          "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all togeth",
-          "summary_zh": "集笔记、白板与任务规划于一体的开源知识库，隐私优先且可自托管，挑战 Notion 与 Miro",
-          "stars": 82623,
-          "forks": 6104,
-          "language": "TypeScript",
+          "name": "ManimCommunity/manim",
+          "url": "https://github.com/ManimCommunity/manim",
+          "description": "A community-maintained Python framework for creating mathematical animations.",
+          "summary_zh": "社区维护的Python数学动画框架，用代码精确渲染公式与几何图形，让抽象数学可视化变得优雅可编程",
+          "stars": 43791,
+          "forks": 3563,
+          "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1965
+          "stars_period": 554
         }
       ]
     }
@@ -392,56 +399,53 @@
       "name": "🧠 LLM 推理与优化",
       "papers": [
         {
-          "title": "Action Decision Models for Computer Use",
-          "url": "http://arxiv.org/abs/2612.11711v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11711v1",
-          "abstract": "Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and a",
-          "summary_zh": "提出可复用动作偏好的动作决策模型ADMs，通过教师特权前瞻比较候选动作短续，兼顾测试时扩展与执行器改进",
+          "title": "Multitask, Every Region, All at Once: Region-Conditioned Simulation-Based Inference with Signal Detection and Region Evaluation at Colliders",
+          "url": "http://arxiv.org/abs/2612.13657v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13657v1",
+          "abstract": "Collider simulations jointly encode whether an event is signal or background, the physics parameters governing signal events, and the kinematics used to define the signal regions. Standard pipelines w",
+          "summary_zh": "提出区域条件化模拟推断框架，统一信号检测与区域评估，实现多任务同时覆盖所有区域的对撞机事件分析",
           "authors": [
-            "Zixian Ma",
-            "Piotr Teterwak",
-            "David An"
+            "Yong Sheng Koay",
+            "Thorsten Glüsenkamp",
+            "Stefano Moretti"
           ],
           "categories": [
-            "cs.AI"
+            "hep-ph",
+            "cs.LG"
           ],
-          "published": "2026-12-07T18:59:22Z"
+          "published": "2026-12-08T18:38:55Z"
         },
         {
-          "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
-          "url": "http://arxiv.org/abs/2612.11691v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11691v1",
-          "abstract": "When one model learns from another, what crosses between them? Correct answers cannot say, because an imported answer looks like one the student already knew. A teacher's mistakes can: each is a trace",
-          "summary_zh": "利用教师模型的自然错误作为可追踪标记，揭示后训练中模仿会引入教师错误而筛选会固化学生自身错误",
+          "title": "Engineering Markov Blankets for Clinical Triage: Triadic Active Inference Analysis of Interactive Scheduling Artifacts",
+          "url": "http://arxiv.org/abs/2612.13629v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13629v1",
+          "abstract": "Interactive decision-support systems in safety-critical domains such as Emergency Department (ED) triage are usually evaluated through aggregate throughput metrics. In this paper, we formulate a gener",
+          "summary_zh": "提出非对称三元主动推断框架审计分诊调度系统，用马尔可夫毯建模交互伪影并揭示聚合指标掩盖的临床决策偏差",
           "authors": [
-            "Liang Yue",
-            "Lekai Chen",
-            "Alvaro Velasquez"
+            "Cumhur Erkut",
+            "Daniel Zielasko"
           ],
           "categories": [
+            "cs.HC",
             "cs.LG",
-            "cs.AI",
-            "cs.CL"
+            "stat.ML"
           ],
-          "published": "2026-12-07T18:54:29Z"
+          "published": "2026-12-08T18:15:34Z"
         },
         {
-          "title": "The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture",
-          "url": "http://arxiv.org/abs/2612.11677v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11677v1",
-          "abstract": "In a competitive market for AI models, should it be possible to substantially outperform the best single model at a given price simply by combining cheaper models already on the market? Motivated by t",
-          "summary_zh": "提出AI有效市场假说与集成套利框架，揭示模型单一化风险并证明组合廉价模型可显著超越最优单模型",
+          "title": "Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings",
+          "url": "http://arxiv.org/abs/2612.13575v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13575v1",
+          "abstract": "The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow parameters to be off-loaded from accelerator memory are thus valuable a",
+          "summary_zh": "提出逐层N-gram嵌入结构将大量参数卸载至主机内存，突破加速器显存限制，实现LLM参数规模高效扩展",
           "authors": [
-            "Surbhi Goel",
-            "Meena Jagadeesan",
-            "Michael Kearns"
+            "David Tarjan"
           ],
           "categories": [
-            "cs.AI",
-            "cs.LG",
-            "econ.TH"
+            "cs.CL",
+            "cs.LG"
           ],
-          "published": "2026-12-07T18:51:25Z"
+          "published": "2026-12-08T17:40:04Z"
         }
       ]
     },
@@ -450,54 +454,19 @@
       "name": "🔍 RAG 与检索增强",
       "papers": [
         {
-          "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
-          "url": "http://arxiv.org/abs/2612.11688v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11688v1",
-          "abstract": "Retrievers, table budgets and generators for text-to-SQL are compared on public benchmarks by execution match (EX): does the query return the reference rows? We show that public-benchmark EX can overe",
-          "summary_zh": "揭示执行匹配准确率在陌生表名与键值下会高估检索增强text-to-SQL性能，提出应重新审视该评估指标",
+          "title": "When Early Offline Evaluation Rejects Better Conversion Models",
+          "url": "http://arxiv.org/abs/2612.13650v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13650v1",
+          "abstract": "Conversion-rate models are often compared offline on recent clicks whose conversions are still arriving. Such comparisons favor the model with lower average logits on the pending conversions. On Crite",
+          "summary_zh": "揭示近期点击离线评估偏好低平均logit模型的偏差，提出延迟反馈损失训练网络在Criteo 30天标签下获得更低成熟log loss",
           "authors": [
-            "Arjun Rao",
-            "Nishant Gopinath"
+            "Zhe Dong"
           ],
           "categories": [
-            "cs.IR",
-            "cs.AI",
-            "cs.DB"
+            "cs.LG",
+            "cs.IR"
           ],
-          "published": "2026-12-07T18:54:03Z"
-        },
-        {
-          "title": "MedNav: Navigating Guideline Graphs for Evidence-Grounded Surgical Procedure Coding",
-          "url": "http://arxiv.org/abs/2612.11687v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11687v1",
-          "abstract": "Procedure coding turns each operative note into Current Procedural Terminology (CPT) codes that determine reimbursement and compliance, so every code must follow from documented facts and obey interac",
-          "summary_zh": "提出基于指南图导航的循证手术编码框架MedNav，使大语言模型编码严格遵循当年计费规则并锚定病历事实",
-          "authors": [
-            "Amir Aghdam",
-            "Shawn Bonk",
-            "Mahdi Alizadeh"
-          ],
-          "categories": [
-            "cs.CL",
-            "cs.AI"
-          ],
-          "published": "2026-12-07T18:53:35Z"
-        },
-        {
-          "title": "Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR",
-          "url": "http://arxiv.org/abs/2612.11646v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11646v1",
-          "abstract": "Group-relative RLVR methods such as GRPO and Dr.GRPO broadcast a single scalar sequence advantage uniformly across every token of a failed rollout. In grounded generation (tool-log reporting, API func",
-          "summary_zh": "提出结果门控重读信用分配方法，无需超参数即实现令牌级信用分配，显著提升接地生成任务表现",
-          "authors": [
-            "Jinyuan Zhang"
-          ],
-          "categories": [
-            "cs.AI",
-            "cs.CL",
-            "cs.LG"
-          ],
-          "published": "2026-12-07T18:37:06Z"
+          "published": "2026-12-08T18:35:04Z"
         }
       ]
     },
@@ -506,36 +475,56 @@
       "name": "🤖 Agent 与规划",
       "papers": [
         {
-          "title": "Data-Aware Inductive Miner (Extended Version)",
-          "url": "http://arxiv.org/abs/2612.11704v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11704v1",
-          "abstract": "Modeling and analyzing data-dependent dynamic systems is a fundamental problem in AI, with applications spanning planning, verification, business process management, and process mining. A central task",
-          "summary_zh": "提出数据感知归纳挖掘算法，从事件日志自动发现兼顾控制流与数据约束的符号过程模型，拓展归纳挖掘至数据依赖场景",
+          "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+          "url": "http://arxiv.org/abs/2612.13684v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13684v1",
+          "abstract": "We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, ",
+          "summary_zh": "提出开源全双工语音交互智能体AmphionLive，以常驻语音前端搭配异步后端大模型实现边听边说，并开放数据模型与实时运行框架",
           "authors": [
-            "Margarida Ferreira",
-            "Inês Lynce",
-            "Ruben Martins"
+            "Jiaqi Li",
+            "Yutong Bian",
+            "Yanglin Zhang"
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.AI",
+            "cs.SD"
+          ],
+          "published": "2026-12-08T18:56:50Z"
+        },
+        {
+          "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+          "url": "http://arxiv.org/abs/2612.13675v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13675v1",
+          "abstract": "As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL",
+          "summary_zh": "提出有序状态变化预测作为强化学习辅助任务，通过建模环境状态转移顺序提升样本效率，在有限交互下显著增强智能体复杂任务表现",
+          "authors": [
+            "Yaoyin Zhang",
+            "Chongjun Tu",
+            "Zhibo Wang"
           ],
           "categories": [
             "cs.AI"
           ],
-          "published": "2026-12-07T18:58:19Z"
+          "published": "2026-12-08T18:54:25Z"
         },
         {
-          "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
-          "url": "http://arxiv.org/abs/2612.11675v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11675v1",
-          "abstract": "Beyond scaling individual model capacity, we investigate scaling intelligence through learned organization, coordination, and collective adaptation. Multi-agent language model systems typically commun",
-          "summary_zh": "提出图值概率潜在记忆机制替代语言编解码通信，实现多智能体语言模型的组织协调与集体自适应",
+          "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+          "url": "http://arxiv.org/abs/2612.13673v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13673v1",
+          "abstract": "AI systems increasingly act as social actors in people's decisions: they persuade, negotiate, and take actions on a person's behalf. Measuring how such a system bears on a decision is a precondition f",
+          "summary_zh": "提出基于结果锚定的战略对话过程评估框架，用大模型裁判量化AI代理的说服与谈判行为及其对决策的影响",
           "authors": [
-            "Omer Haq"
+            "Laurentiu-Georgian Vasilescu",
+            "Ritvik Gupta",
+            "Pavlos Andreadis"
           ],
           "categories": [
             "cs.LG",
             "cs.AI",
             "cs.CL"
           ],
-          "published": "2026-12-07T18:50:24Z"
+          "published": "2026-12-08T18:53:15Z"
         }
       ]
     },
@@ -544,22 +533,81 @@
       "name": "🖼️ 多模态",
       "papers": [
         {
-          "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
-          "url": "http://arxiv.org/abs/2612.11710v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11710v1",
-          "abstract": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, co",
-          "summary_zh": "系统评估视觉生成测试时扩展的深度广度与混合策略，揭示各自在精度延迟与画质上的权衡并提出优选组合方案",
+          "title": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+          "url": "http://arxiv.org/abs/2612.13678v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13678v1",
+          "abstract": "Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3",
+          "summary_zh": "提出以视觉程序作为统一词汇的可控视频生成框架，实现精确时空布局与运动控制",
           "authors": [
-            "Shantanu Jaiswal",
-            "Mihir Prabhudesai",
-            "Nikash Bhardwaj"
+            "Niladri Shekhar Dutt",
+            "Hyeonho Jeong",
+            "Niloy J. Mitra"
           ],
           "categories": [
             "cs.CV",
             "cs.AI",
-            "cs.LG"
+            "cs.GR"
           ],
-          "published": "2026-12-07T18:59:22Z"
+          "published": "2026-12-08T18:55:21Z"
+        },
+        {
+          "title": "A standardized schema for automated meta-analysis of white-matter tracts literature",
+          "url": "http://arxiv.org/abs/2612.13658v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13658v1",
+          "abstract": "Coordinated communication between cortical regions relies on white matter (WM) structural connectivity, which makes up half of human brain volume and is vital for understanding development, aging, and",
+          "summary_zh": "提出白质纤维束文献自动化元分析标准化模式，统一扩散MRI Tractography数据整合流程以支撑发育老化疾病研究",
+          "authors": [
+            "Stephen Kiilu",
+            "Kimberly L. Ray",
+            "Austin J. Leigh"
+          ],
+          "categories": [
+            "q-bio.NC",
+            "cs.CL",
+            "q-bio.QM"
+          ],
+          "published": "2026-12-08T18:40:24Z"
+        },
+        {
+          "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+          "url": "http://arxiv.org/abs/2612.13645v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13645v1",
+          "abstract": "Vision Language Action (VLA) models map multimodal inputs to robot actions, yet their interpretability remains critically underexplored (unlike in LLMs and VLMs) despite the direct physical consequenc",
+          "summary_zh": "提出基于权重稀疏自编码器的VLA模型推理时行为控制方法，无需机器人数据即可精准调控机器人动作",
+          "authors": [
+            "Sweta Jena",
+            "Shruthi Muthukumar",
+            "Adithya Casichetty Addepalli"
+          ],
+          "categories": [
+            "cs.AI",
+            "cs.LG",
+            "cs.RO"
+          ],
+          "published": "2026-12-08T18:28:55Z"
+        }
+      ]
+    },
+    {
+      "id": "alignment-safety",
+      "name": "🛡️ 对齐与安全",
+      "papers": [
+        {
+          "title": "The Mismeasure of Toxicity: Most Published Scores Cannot Be Identified, Reproduced, or Validated",
+          "url": "http://arxiv.org/abs/2612.13623v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13623v1",
+          "abstract": "Researchers increasingly use automated toxicity scores from Perspective API, moderation endpoints, guard models, open classifiers, and LLM judges to evaluate language models and measure harmful speech",
+          "summary_zh": "揭示毒性评分依赖工具版本与配置却普遍无法识别复现验证的问题，提出可追溯评分框架并量化多数已发表分数不可复现",
+          "authors": [
+            "David Hartmann",
+            "Anna Ricarda Luther",
+            "LK Seiling"
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.CY"
+          ],
+          "published": "2026-12-08T18:12:27Z"
         }
       ]
     },
@@ -568,55 +616,51 @@
       "name": "📝 其他前沿",
       "papers": [
         {
-          "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
-          "url": "http://arxiv.org/abs/2612.11716v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11716v1",
-          "abstract": "Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this ",
-          "summary_zh": "提出经验变分自编码器方法，兼顾唇动准确性与生成多样性，实现语音驱动3D面部动画的高质量合成",
+          "title": "Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?",
+          "url": "http://arxiv.org/abs/2612.13667v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13667v1",
+          "abstract": "Does a language model contain a representation of the correct answer to a causal question even when it does not give that answer? Studies have shown that the hidden states of a model encode informatio",
+          "summary_zh": "揭示语言模型在因果问答中虽输出错误但隐状态仍可解码正确答案，为弱行为下的内部表征提供新证据",
           "authors": [
-            "Ananta R. Bhattarai",
-            "Helge Rhodin",
-            "Vladislav Golyanik"
-          ],
-          "categories": [
-            "cs.CV",
-            "cs.AI",
-            "cs.LG"
-          ],
-          "published": "2026-12-07T18:59:56Z"
-        },
-        {
-          "title": "PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",
-          "url": "http://arxiv.org/abs/2612.11717v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11717v1",
-          "abstract": "On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward met",
-          "summary_zh": "提出基于查询的前馈4D高斯重建方法PointSplatV2，实现自由视点下稳定渲染的动态场景实时重建",
-          "authors": [
-            "Yujie Guo",
-            "Lingteng Qiu",
-            "Yihui Yang"
-          ],
-          "categories": [
-            "cs.CV",
-            "cs.AI"
-          ],
-          "published": "2026-12-07T18:59:56Z"
-        },
-        {
-          "title": "BadGNN: Multi-Class, Adaptive, and Learnable Graph Backdoor Attack",
-          "url": "http://arxiv.org/abs/2612.11681v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.11681v1",
-          "abstract": "Graph neural networks (GNNs) are widely deployed in high-stakes applications yet remain vulnerable to backdoor attacks that induce misclassification when a trigger is present. Early graph backdoor met",
-          "summary_zh": "提出多类自适应可学习图后门攻击框架BadGNN，仅需拓扑修改即可实现高攻击成功率并保持干净图性能",
-          "authors": [
-            "Md Nabi Newaz Khan",
-            "Yu Bi"
+            "Mina Mikhael"
           ],
           "categories": [
             "cs.LG",
-            "cs.CR"
+            "cs.CL"
           ],
-          "published": "2026-12-07T18:52:31Z"
+          "published": "2026-12-08T18:46:57Z"
+        },
+        {
+          "title": "Why Does Deep Learning Generalize? Coherent Fitting",
+          "url": "http://arxiv.org/abs/2612.13660v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13660v1",
+          "abstract": "Why do deep learning models memorize 100% random labels yet generalize on structured data? How do they avoid overfitting? We find a ratchet mechanism in which Cancellation Tension forces models to pro",
+          "summary_zh": "揭示深度学习泛化源于抵消张力驱动的棘轮机制，模型在记忆前被迫从简单共享特征逐步拟合至精细特征",
+          "authors": [
+            "Takuo Hamaguchi"
+          ],
+          "categories": [
+            "cs.LG"
+          ],
+          "published": "2026-12-08T18:41:26Z"
+        },
+        {
+          "title": "The $G$--Equivariant Gromov--Wasserstein distance",
+          "url": "http://arxiv.org/abs/2612.13644v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.13644v1",
+          "abstract": "For $p\\in[1,\\infty]$, we introduce the $G$--Equivariant Gromov--Wasserstein distance on metric measure spaces with a continuous $G$--action of a fixed topological group $G$ and a $G$--invariant probab",
+          "summary_zh": "提出G-等变Gromov-Wasserstein距离，通过对角G作用下不变耦合约束将经典GW问题推广至带群作用的度量测度空间",
+          "authors": [
+            "Facundo Mémoli",
+            "Tom Needham",
+            "Trung Nghia Nguyen"
+          ],
+          "categories": [
+            "math.MG",
+            "cs.CG",
+            "cs.LG"
+          ],
+          "published": "2026-12-08T18:28:40Z"
         }
       ]
     }
