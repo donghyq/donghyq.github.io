@@ -1034,6 +1034,12 @@ def switch_to_rollout(self, *, already_registered: bool = False):
     offset += tensor_meta.chunk_size
 
 # 尾桶发完同样需要 torch.cuda.synchronize()，避免缓冲提前释放</code></pre>
+<h4>RL Infra 深度专题：训推 0-Diff 排查 SOP、弹性空闲卡容错与 Rollout 演进</h4>
+<ul>
+<li><strong>训推 0-Diff 逐层排查 SOP（从 <code>k3_kl ~1e-3</code> 收敛至 0-diff）：</strong>① <em>优先排查 Harness 与 Prompt 前缀构造</em>（特殊 Token、工具模板顺序不一致往往是 KL 异常飙升的首要元凶）；② <em>确定性归约与 MoE 路由回放（R3）</em>：开启跨 DP 确定性归约消除归约顺序抖动，MoE 训练必须透传并回放 Rollout 路由专家（排查过 SGLang 开启 <code>overlap schedule</code> 时漏传 <code>routed_experts</code> 导致 KL 暴涨的隐蔽缺陷）；③ <em>算子编译与量化精度对齐</em>：逐层比对前向 Logprob 定位 Triton 编译参数、GEMM 核差异及量化（W8A8 / NVFP4）与 Fake Quant QAT 的数值偏差，同时过滤组内同分 Reward 的零梯度空跑（Dynamic Sampling）。</li>
+<li><strong>弹性空闲资源动态扩缩容训练（Elastic RL）与容错演进：</strong>在百卡集群利用空闲算力加速 RL 时，通过 Ray 动态注册临时节点异步初始化并入训练/推理，跑完若干步主动归还，且 extra 节点被抢占 kill 时不能拖垮主作业。早期“每步全量 dump Ckpt（35B 16 卡约 30s）”开销过高，正演进为<strong>多步合并异步 Checkpoint（<code>VeRL #8784</code>）+ Mooncake 轨迹持久化 + 停用副本快速拒绝重路由（<code>VeRL #8387</code>）</strong>的轻量容错架构。</li>
+<li><strong>Rollout 长尾流控与 Speculative 联合训练演进：</strong>实测多轮 RL 同 Group 内轨迹最大/最小耗时平均差 <strong>1.79×</strong>，需按请求粒度流控并结合瓶颈形态（Rollout-bound vs Trainer-bound）权衡 Colocated 与 P/D 分离；同时在 <code>verl-speco</code> 80 卡 Speculative（DSpark）联合训练中，Rollout 接受长度可达 <strong>3.24～3.42</strong>（需重点防护 drafter 显存 OOM 与 <code>overlap schedule</code> 下的路由透传一致性）。</li>
+</ul>
 <h3>模块六：Megatron 管线异步 Checkpoint 合并预加载（<code>VeRL #8784</code>）与静态 CP 修复（<code>#8785</code>）</h3>
 <p><em>（注：本节两项优化落地于团队面向更大规模 MoE / 长序列上下文并行的 Megatron-Core 训练管线，均已抽象为通用修复提交至 veRL 社区。）</em></p>
 <p>起点并非单点保存，而是<strong>已开启分布式分片（<code>use_dist_checkpointing=True</code>）与异步保存（<code>async_save=True</code>）的社区默认异步基线</strong>。但在高频容错保存时，分阶段打点暴露出三个问题：</p>
@@ -1862,6 +1868,24 @@ def release_beam_suffix(self, kv_indices: torch.Tensor) -&gt; None:
 </tbody>
 </table>
 
+<h2>2.5 百卡 MoE RL/SFT 真实量级对标与 MFU 瓶颈拆解（面试验真速查）</h2>
+<p>在头部大模型厂 RL Infra 面试中，面试官常通过<strong>真实 MFU 演进、EP/PP 气泡根因与百卡耗时量级</strong>判断候选人是否真正跑过大卡数 MoE 训练：</p>
+<table>
+<thead>
+<tr><th>Megatron 并行与优化配置（百卡 MoE 对照）</th><th>精度</th><th>通信后端</th><th>MFU（BF16 分母 / FP8 分母）</th><th>核心收益来源</th></tr>
+</thead>
+<tbody>
+<tr><td><code>PP8 × CP16 × EP8</code></td><td>BF16</td><td>DeepEP</td><td><code>25.7% / 12.5%</code></td><td>初始基线，PP 与 EP 通信气泡占比高</td></tr>
+<tr><td><code>PP8 × CP16 × EP8</code></td><td>FP8</td><td>DeepEP</td><td><code>29.0% / 14.0%</code></td><td>FP8 GEMM 降低计算耗时</td></tr>
+<tr><td><code>PP4 × EP16 × CP16</code> + DeepEPv2</td><td>FP8</td><td>DeepEPv2</td><td><code>32.0% / 16.0%</code></td><td>降低 PP 深度减少流水线气泡 + 升级 Megatron/DeepEPv2</td></tr>
+<tr><td><code>+ VPP2 + 1F1B overlap</code></td><td>FP8</td><td>DeepEPv2</td><td><strong>37.91% / 19.0%</strong></td><td>虚拟流水线交错掩盖 PP/EP 等待</td></tr>
+<tr><td><code>+ CP-balanced-indexer</code></td><td>FP8</td><td>DeepEPv2</td><td><strong>39.2% / 19.6%</strong></td><td>均衡各 CP Rank 的稀疏 Indexer 负载</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>为什么真实 RL 业务数据的 MFU 显著低于构造 SFT 数据？</strong>① <em>首 Batch 重编译</em>：变长 Math/Agent 数据在首个 microbatch 易触发 kernel 重编译，MFU 可直接跌至 ~10%（加 padding 对齐可拉回 ~16%，等长样本约 ~19.5%）；② <em>动态 Batch 引发 PP 气泡</em>：VeRL dynamic batch size 拼接下不同 microbatch 计算量不均，导致 PP 间通信等待峰值达数十秒（如 35s）；③ <em>MoE Expert 负载极度不均</em>：不同层/数据下最大与平均 Expert Token 数差达 <strong>4×～17×</strong>，<code>RoutePack</code>（利用 Rollout expert replay 重排 expert 与 batch）在 Colocate + EP8 下预估可带来 ~10% 收益，但在非 Colocate 或 EP16 下因需额外传输专家权重，不一定能被计算完全 overlap。</li>
+<li><strong>2026 百卡量级锚点参考：</strong><code>35B MoE</code>（32×H20、24K 上下文）每卡吞吐约 <code>400～500 tokens/s/GPU</code>；<code>284B MoE</code>（128×H20、20K 上下文）EP8 吞吐约 <code>79 tokens/s/GPU</code>，经本地专家直传与 PP 分桶优化后权重同步可从 <code>329s</code> 压至 <code>29s～62s</code> 级。</li>
+</ul>
 <h2>3. 分布式训练、通信与推理系统原理追问库</h2>
 <div class="qa-list">
 <details class="qa">
