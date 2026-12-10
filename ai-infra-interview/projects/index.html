@@ -1314,6 +1314,12 @@ def publish_directory(stage_root: Path, final_root: Path, *, workers: int = 4) -
 <tr><td><strong>FP8 <code>cache_scope</code> 前置校验</strong><br/>Decode Bootstrap 握手前</td><td>发起 P→D KV 传输握手前校验双端 FP8 缩放格式作用域</td><td>不兼容时建连前快速失败回退，避免传输阶段挂起</td></tr>
 </tbody>
 </table>
+<h4>前沿延伸：DeepSeek-V4.1-Flash 长上下文存储适配（MLA+CP HiCache 与 Engram 分块 Host Offload）</h4>
+<p>在面向 <code>DeepSeek-V4.1-Flash</code>（1M 上下文）与 <code>GLM-5.3</code> 的在线长上下文部署演进中，分层 KV 存储与 Host DRAM 内存管理进一步延伸至两类高频生产痛点：</p>
+<ul>
+<li><strong>Engram Host Offload 64MB 分块注册与 NUMA 治理（<code>sglang/srt/layers/engram.py</code>）：</strong><code>DeepSeek-V4.1-Flash</code> 引入的大体积 Engram 查表权重在 4×H20（96GB）上常驻显存易触发 OOM，需 offload 至 Host DRAM（TP4 下跑通 Rollout 吞吐可提升 <strong>+88%</strong>，TP8 未开 hugepage 时吞吐仅损 <strong>1%～2%</strong>）。但原生 <code>_HostTable</code> 通过单次 <code>cudaHostRegister(data_ptr, nbytes, 0)</code> 整块锁定数十 GB 映射区，在 4 卡多 NUMA 节点机器上极易因主机内存碎片或权重预热积压触发注册失败与启动 core dump。通过将整块注册切分为固定 <strong>64MB</strong> 粒度（失败时按已注册块回滚避免 pinned 内存泄漏，并保持 CUDA UVA 虚拟地址连续）及关闭 <code>preheat</code> 避免提前加载 400GB+ 权重挤爆单 NUMA 节点，可彻底消除启动崩溃。</li>
+<li><strong>MLA + CP 场景下的 HiCache L2/L3 复用与闲置节点存储池：</strong>补齐 <code>MLA + CP</code> 模式下 HiCache L2/L3 启用兼容后，结合本机 <code>fast_file</code> 或低流量兜底节点构建 L3 缓存池，Agent 长上下文场景下 <code>v4.1-flash</code> 平均缓存命中率由 <strong>86% 提升至 95%</strong>（<code>glm5.3</code> 由 <strong>62% 提升至 84%</strong>），TTFT 降低 <strong>50%+</strong>；L3 命中超过 50K Token 时该部分 TTFT 节省超过 <strong>68%</strong>。同时在线上排障中需警惕 Prompt 模板布局（如将工具描述置于系统前缀之前会直接破坏多轮前缀复用）。</li>
+</ul>
 <h2 id="kv-bug">5. 线上真实故障复盘与全流程模块数据总表</h2>
 <table>
 <thead>
@@ -1748,6 +1754,11 @@ def release_beam_suffix(self, kv_indices: torch.Tensor) -&gt; None:
 <div class="ans">两件事都围绕“写入隔离 + 引用守恒”：① 如果共享前缀停在未满的物理尾页（比如页长 4、前缀长 6），两个 child 分支下一步解码都会往同一页的第 6、7 槽写不同 Token，直接互相覆写，所以必须先复制未满尾页到各自私有页，只共享已写满的不可变整页；② <code>release_beam_suffix</code> 实质释放的是“该分支持有的全部页引用”，裁剪分支时如果不把共享前缀页的引用计数减 1，公共前缀页的 refcount 永远无法归零，必然造成显存泄漏。</div>
 </details>
 </div>
+<h3>前沿延伸：向 Infer-RSI / AlphaTune 自进化调优的演进实践</h3>
+<ul>
+<li><strong>重 Skill 轻 Harness 与自进化树搜索：</strong>随着推理侧自动调优向 <strong>Infer-RSI（Recursive Self-Improvement）/ AlphaTune</strong> 演进，框架收敛为轻量 Harness（约 4K 行核心编排）+ Bidding 探索策略 + Self-Evolving Tree + Task 四元组/行为轨迹评测。树搜索相对单步贪心的核心价值在于保留“单步负优化但组合正优化”的中间路径（例如 <code>RoPE+FP8+KV 写融合</code> 单上吞吐 <code>-9.6%</code>，但在该分支上叠加 <code>W8A8</code> 后吞吐跃升至全链峰值 <strong>+35.9%</strong>）。</li>
+<li><strong>LiveProfile 底层踩坑与人机协同边界：</strong>在线上服务引入 <code>Torch Profiler</code> 动态采点时，需规避 <strong>CUPTI 在同进程首次注入退出后残留拦截器、二次注入与 CUDA Graph replay 竞争导致进程崩溃</strong>的陷阱；同时在复杂多机训练侧，全自动端到端 RSI 目前难以直接替代人工观测拉升 MFU，将内置的<strong>跨 Node Nsys/Profiler 自动拆解工具</strong>独立抽离用于人机协同定位 PP/EP 气泡，是现阶段投入产出比最高的落地形态。</li>
+</ul>
 </section>
 <!-- SECTION 07: GLOBAL LEDGER & BROAD AI INFRA KNOWLEDGE -->
 <section class="card" id="sec-ledger">
