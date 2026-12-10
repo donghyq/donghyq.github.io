@@ -1,0 +1,286 @@
+{
+  "target_cities": ["上海", "杭州", "北京", "深圳"],
+  "keywords_query": [
+    "AI Infra",
+    "RL Infra",
+    "强化学习",
+    "大模型推理",
+    "KV Cache",
+    "Checkpoint",
+    "分布式训练"
+  ],
+  "companies": [
+    {
+      "id": "tencent",
+      "name": "腾讯（混元/微信/云）",
+      "tier": "target",
+      "category": "大厂核心",
+      "adapter": "tencent",
+      "queries": ["RL Infra", "混元", "AI Infra", "推理加速", "Checkpoint"],
+      "career_url": "https://careers.tencent.com/search.html?keyword=AI%20Infra"
+    },
+    {
+      "id": "bytedance",
+      "name": "字节跳动（Seed/火山）",
+      "tier": "target",
+      "category": "大厂核心",
+      "adapter": "feishu",
+      "host": "jobs.bytedance.com",
+      "portal_url": "https://jobs.bytedance.com/experienced/position",
+      "queries": ["AI Infra", "大模型推理", "强化学习", "RL", "分布式存储"],
+      "career_url": "https://jobs.bytedance.com/experienced/position?keywords=AI%20Infra"
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "adapter": "xiaohongshu",
+      "queries": ["AI Infra", "大模型推理", "强化学习", "存储"],
+      "career_url": "https://job.xiaohongshu.com/social/position?positionName=AI%20Infra"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "tier": "target",
+      "category": "AI独角兽",
+      "adapter": "feishu",
+      "host": "vrfi1sk8a0.jobs.feishu.cn",
+      "portal_url": "https://vrfi1sk8a0.jobs.feishu.cn/index/position",
+      "queries": ["Infra", "推理", "强化学习", "训练"],
+      "career_url": "https://vrfi1sk8a0.jobs.feishu.cn/"
+    },
+    {
+      "id": "agibot",
+      "name": "智元机器人（头部具身）",
+      "tier": "target",
+      "category": "头部具身",
+      "adapter": "feishu",
+      "host": "agirobot.jobs.feishu.cn",
+      "portal_url": "https://agirobot.jobs.feishu.cn/index/position",
+      "queries": ["Infra", "推理", "强化学习", "平台", "系统"],
+      "career_url": "https://agirobot.jobs.feishu.cn/"
+    },
+    {
+      "id": "wizardquant",
+      "name": "宽德投资（上海头部量化）",
+      "tier": "target",
+      "category": "上海头部量化",
+      "adapter": "wizardquant",
+      "career_url": "https://www.wizardquant.com/career"
+    },
+    {
+      "id": "jumptrading",
+      "name": "Jump Trading（外资顶级量化）",
+      "tier": "target",
+      "category": "上海头部量化",
+      "adapter": "greenhouse",
+      "board": "jumptrading",
+      "locations": ["shanghai", "china", "hong kong", "singapore"],
+      "career_url": "https://www.jumptrading.com/careers/"
+    },
+    {
+      "id": "towerresearch",
+      "name": "Tower Research（外资顶级量化）",
+      "tier": "target",
+      "category": "上海头部量化",
+      "adapter": "greenhouse",
+      "board": "towerresearchcapital",
+      "locations": ["shanghai", "china", "hong kong", "singapore"],
+      "career_url": "https://www.tower-research.com/open-positions/"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek（深度求索）",
+      "tier": "target",
+      "category": "AI独角兽",
+      "adapter": "manual_link",
+      "note": "杭州/北京重点热招：高性能分布式存储、大模型训练/推理框架、Agent 训练框架、Agent 弹性计算与 Harness 团队",
+      "career_url": "https://talent.deepseek.com/"
+    },
+    {
+      "id": "kuaishou",
+      "name": "快手（可灵 / AI Infra）",
+      "tier": "target",
+      "category": "大厂核心",
+      "adapter": "manual_link",
+      "note": "北京/杭州重点关注可灵大模型推理加速、分布式训练与异构存储基础设施",
+      "career_url": "https://zhaopin.kuaishou.cn/#/official/social/?name=AI%20Infra"
+    },
+    {
+      "id": "alibaba",
+      "name": "阿里系 / 阿里云 / 蚂蚁",
+      "tier": "target",
+      "category": "大厂核心",
+      "adapter": "manual_link",
+      "note": "官方接口启用 WAF 签名校验，建议每周点击直达链接按更新时间排序巡检（含通义、PAI、百灵）",
+      "career_url": "https://talent.alibaba.com/off-campus/position-list?keyword=AI%20Infra"
+    },
+    {
+      "id": "antgroup",
+      "name": "蚂蚁集团",
+      "tier": "target",
+      "category": "大厂核心",
+      "adapter": "manual_link",
+      "note": "上海/杭州核心岗位多，重点看百灵大模型与 AI Infra 基础设施",
+      "career_url": "https://talent.antgroup.com/off-campus?search=AI%20Infra"
+    },
+    {
+      "id": "kimi",
+      "name": "月之暗面（Kimi）",
+      "tier": "target",
+      "category": "AI独角兽",
+      "adapter": "manual_link",
+      "note": "自研前端招聘页，重点关注推理引擎、Mooncake 存储与强化学习基础设施",
+      "career_url": "https://careers.kimi.com/social"
+    },
+    {
+      "id": "zhipu",
+      "name": "智谱 AI",
+      "tier": "target",
+      "category": "AI独角兽",
+      "adapter": "manual_link",
+      "note": "Moka 加密接口，重点关注推理架构与 Coding Agent 基础设施",
+      "career_url": "https://zhipuai.jobs.feishu.cn/"
+    },
+    {
+      "id": "shanghai_quant_more",
+      "name": "明汯 / 衍复 / 幻方 / 九坤 / 灵均 / Optiver",
+      "tier": "target",
+      "category": "上海头部量化",
+      "adapter": "manual_link",
+      "note": "沪/杭/京第一梯队量化核心 AI Infra 与低延迟系统岗，建议结合官网与 Boss 技术直招",
+      "career_url": "https://mhfunds.com/join-us"
+    },
+    {
+      "id": "nvidia",
+      "name": "英伟达（NVIDIA）",
+      "tier": "target",
+      "category": "头部外企",
+      "adapter": "manual_link",
+      "note": "Workday 对云端机房限流，建议本地浏览器直达筛选 Shanghai / Beijing",
+      "career_url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?q=Inference&locations=91336993fab910af6d702fae9a7c7162"
+    },
+    {
+      "id": "amd_msft",
+      "name": "AMD（上海张江）/ 微软 STCA",
+      "tier": "target",
+      "category": "头部外企",
+      "adapter": "manual_link",
+      "note": "高性价比 WLB 外企：AMD 重点看 ROCm / vLLM / SGLang 推理优化（上海），微软看 Azure AI Infra（苏州/上海）",
+      "career_url": "https://careers.amd.com/careers-home/jobs?keywords=ROCm%20OR%20Inference&location=Shanghai"
+    },
+    {
+      "id": "apple",
+      "name": "苹果（Apple）",
+      "tier": "target",
+      "category": "头部外企",
+      "adapter": "manual_link",
+      "note": "前端动态渲染，且中国内地 AIML 岗多为长期慢招，建议按月直达核查",
+      "career_url": "https://jobs.apple.com/zh-cn/search?location=china-CHNC&team=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%9F%BA%E7%A1%80%E6%9E%B6%E6%9E%84-MLAI-MLI"
+    },
+    {
+      "id": "netease",
+      "name": "网易",
+      "tier": "practice",
+      "category": "二线互联网",
+      "adapter": "netease",
+      "queries": ["AI Infra", "大模型推理", "大模型训练"],
+      "career_url": "https://hr.163.com/job-list.html?keyword=AI%20Infra"
+    },
+    {
+      "id": "xpeng",
+      "name": "小鹏汽车（车企）",
+      "tier": "practice",
+      "category": "车企",
+      "adapter": "feishu",
+      "host": "xiaopeng.jobs.feishu.cn",
+      "portal_url": "https://xiaopeng.jobs.feishu.cn/index/position",
+      "queries": ["AI Infra", "推理", "训练", "集群"],
+      "career_url": "https://xiaopeng.jobs.feishu.cn/"
+    },
+    {
+      "id": "momenta",
+      "name": "Momenta（智驾/世界模型）",
+      "tier": "practice",
+      "category": "车企",
+      "adapter": "feishu",
+      "host": "momenta.jobs.feishu.cn",
+      "portal_url": "https://momenta.jobs.feishu.cn/index/position",
+      "queries": ["Infra", "推理", "训练", "存储", "集群"],
+      "career_url": "https://momenta.jobs.feishu.cn/"
+    },
+    {
+      "id": "stepfun_ailab",
+      "name": "阶跃星辰 / 上海 AI Lab / 无问芯穹 / 硅基流动",
+      "tier": "practice",
+      "category": "AI独角兽",
+      "adapter": "manual_link",
+      "note": "上海本土基模、开源实验室（LMDeploy）与异构推理 Infra 公司，适合上海面试练手与摸底",
+      "career_url": "https://www.stepfun.com/"
+    },
+    {
+      "id": "embodied_more",
+      "name": "宇树科技 / 傅利叶 / 银河通用",
+      "tier": "practice",
+      "category": "头部具身",
+      "adapter": "manual_link",
+      "note": "杭州/上海/北京具身热招：机器人数据工程、仿真 RL 集群与端侧部署",
+      "career_url": "https://unitree.zhiye.com/social/jobs"
+    },
+    {
+      "id": "huawei",
+      "name": "华为（2012 / 昇腾 CANN / 盘古 Infra）",
+      "tier": "practice",
+      "category": "二线互联网",
+      "adapter": "manual_link",
+      "note": "上海青浦练秋湖/杭州/北京扩招多，国产超节点与算力软件栈核心场景",
+      "career_url": "https://career.huawei.com/reccampportal/portal5/social-recruitment.html"
+    },
+    {
+      "id": "pdd_ctrip",
+      "name": "拼多多 / 携程（上海）",
+      "tier": "practice",
+      "category": "二线互联网",
+      "adapter": "manual_link",
+      "note": "拼多多测上海高薪上限；携程混合办公 WLB 极好，适合作为上海保底参照",
+      "career_url": "https://careers.pinduoduo.com/jobs"
+    },
+    {
+      "id": "auto_more",
+      "name": "理想 / 蔚来 / 小米汽车 / 地平线",
+      "tier": "practice",
+      "category": "车企",
+      "adapter": "manual_link",
+      "note": "上海/北京智驾与世界模型万卡集群训练、数据存储与推理加速 Infra",
+      "career_url": "https://www.lixiang.com/employ/social.html"
+    },
+    {
+      "id": "jd",
+      "name": "京东",
+      "tier": "practice",
+      "category": "二线互联网",
+      "adapter": "manual_link",
+      "note": "练手池：言犀大模型与零售搜索推理基础设施",
+      "career_url": "https://zhaopin.jd.com/web/job/job_info_list/3"
+    },
+    {
+      "id": "baidu",
+      "name": "百度",
+      "tier": "practice",
+      "category": "二线互联网",
+      "adapter": "manual_link",
+      "note": "练手池：智能云千帆与文心推理基础设施",
+      "career_url": "https://talent.baidu.com/jobs/social-list?keyword=AI%20Infra"
+    },
+    {
+      "id": "chipmakers",
+      "name": "芯片厂（壁仞 / 燧原 / 天数智芯 / 摩尔线程 / 寒武纪 / 沐曦）",
+      "tier": "practice",
+      "category": "芯片厂",
+      "adapter": "manual_link",
+      "note": "壁仞/燧原/天数总部均在上海张江，适合练手国产 GPU 推理框架适配与集群通信优化",
+      "career_url": "https://www.mthreads.com/careers"
+    }
+  ]
+}
