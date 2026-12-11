@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RL Infra 面试突击总控台 · 唯一日常入口</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --ink: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --p0: #dc2626;
+  --p0-bg: #fef2f2;
+  --p1: #d97706;
+  --p1-bg: #fffbeb;
+  --p2: #475569;
+  --p2-bg: #f1f5f9;
+  --ok: #059669;
+  --ok-bg: #ecfdf5;
+  --code-bg: #f1f5f9;
+  --shadow: 0 1px 3px rgba(15,23,42,.06);
+}
+html.dark {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-alt: #1e293b;
+  --border: #263349;
+  --ink: #f1f5f9;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --primary: #60a5fa;
+  --primary-soft: rgba(96,165,250,.12);
+  --p0: #f87171;
+  --p0-bg: rgba(248,113,113,.12);
+  --p1: #fbbf24;
+  --p1-bg: rgba(251,191,36,.12);
+  --p2: #94a3b8;
+  --p2-bg: rgba(148,163,184,.12);
+  --ok: #34d399;
+  --ok-bg: rgba(52,211,153,.12);
+  --code-bg: #1e293b;
+  --shadow: 0 1px 3px rgba(0,0,0,.35);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink-body);
+  line-height: 1.65;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .88em;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.head-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.hub-links a, .btn {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-body);
+  cursor: pointer;
+  font-weight: 600;
+  transition: all .15s;
+}
+.hub-links a:hover, .btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  text-decoration: none;
+}
+.hub-links a.current {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+.banner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.banner-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.banner h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: var(--ink);
+}
+.banner p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+.progress-wrap {
+  min-width: 240px;
+  flex: 0 0 auto;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--ok));
+  transition: width .25s ease;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.role-card {
+  background: var(--surface-alt);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+.role-card strong { color: var(--ink); display: block; margin-bottom: 2px; }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tab-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-body);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.panel { display: none; }
+.panel.active { display: block; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card h3 {
+  margin: 16px 0 8px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+.b-p0 { background: var(--p0-bg); color: var(--p0); }
+.b-p1 { background: var(--p1-bg); color: var(--p1); }
+.b-p2 { background: var(--p2-bg); color: var(--p2); }
+.b-ok { background: var(--ok-bg); color: var(--ok); }
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: var(--surface);
+  transition: opacity .15s, background .15s;
+}
+.check-item.done {
+  opacity: .62;
+  background: var(--surface-alt);
+}
+.check-item input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--ok);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.check-body { flex: 1; font-size: 14px; }
+.check-body strong { color: var(--ink); }
+.check-sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+.jump-links {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.jump-links a {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin: 10px 0;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 700;
+}
+.callout {
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  font-size: 13.5px;
+  margin: 10px 0;
+}
+.callout.warn {
+  background: var(--p1-bg);
+  border-left-color: var(--p1);
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+.mini-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 13.5px;
+}
+.mini-box h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.mini-box ul { margin: 4px 0 0; padding-left: 18px; }
+.mini-box li { margin: 4px 0; }
+@media (max-width: 640px) {
+  .head-inner { padding: 10px 14px; }
+  main { padding: 14px 12px 48px; }
+  .card { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">🎯 RL Infra 面试突击总控台</div>
+    <nav class="hub-links">
+      <a class="current" href="./">总控台（每天看这页）</a>
+      <a href="../projects/">项目母版（查代码/图）</a>
+      <a href="../">原理手册（查八股字典）</a>
+      <a href="../training-notes/">训练笔记（补CUDA/并行）</a>
+      <button class="btn" id="themeBtn" onclick="toggleTheme()">深色</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="banner">
+    <div class="banner-top">
+      <div>
+        <h1>告别资料分散：以后每天只开这一页</h1>
+        <p>把下面所有 <span class="badge b-p0">P0</span> 打完勾，Day 5 直接开始投第一批（别等 P1/P2 全看完才投）。勾选进度自动保存在本机浏览器。</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>P0 投递红线进度</span>
+          <span id="p0Stats">0 / 0 (0%)</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="p0Fill"></div></div>
+      </div>
+    </div>
+    <div class="role-grid">
+      <div class="role-card"><strong>1. 总控台（本页）</strong>每天唯一入口：5 天节奏 + P0 打卡 + 数据直觉 + 深水区速查。</div>
+      <div class="role-card"><strong>2. <a href="../projects/">项目母版</a></strong>平时不从头读！只在讲某条项目线卡壳时点过去查架构图/源码。</div>
+      <div class="role-card"><strong>3. <a href="../">原理手册（20章）</a></strong>纯字典！只在某个八股/公式忘了时按需 Ctrl+F 查。</div>
+      <div class="role-card"><strong>4. <a href="../training-notes/">训练笔记（14章）</a></strong>仅用于补 CUDA / FSDP / 显存账本基础。</div>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-plan', this)">📅 5 天执行表</button>
+    <button class="tab-btn" onclick="switchTab('tab-proj', this)">🔥 项目 &amp; 8 PR 速背</button>
+    <button class="tab-btn" onclick="switchTab('tab-deep', this)">📐 数据直觉 &amp; 深水区</button>
+    <button class="tab-btn" onclick="switchTab('tab-code', this)">💻 16 手撕 &amp; 高频八股</button>
+  </div>
+
+  <!-- TAB 1: 5-DAY SPRINT PLAN -->
+  <section id="tab-plan" class="panel active">
+    <div class="card">
+      <h2>📅 5 天极简突击表（每天 2 小时，以说代看）</h2>
+      <div class="callout"><strong>核心方法</strong>：不要默读 10 万字文档！每天直接对着条目<strong>开口说 3~5 分钟</strong>，卡壳的地方才点蓝色跳转链接去翻母版/手册。</div>
+      <table>
+        <thead>
+          <tr><th style="width:80px">天数</th><th>今日核心任务</th><th>验收标准（做到即可过）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Day 1</strong></td>
+            <td>啃透 <strong>项目一（异步 RL + 异步 Ckpt + 训推一致性）</strong> 开口录 10 分钟串讲 + 手撕 <strong>GRPO Loss &amp; Online Softmax</strong></td>
+            <td>不看稿能讲清 128 卡拓扑、GDN 跨副本恢复、1.2s Ckpt、双缓冲同步坑</td>
+          </tr>
+          <tr>
+            <td><strong>Day 2</strong></td>
+            <td>啃透 <strong>项目二（32 卡分层 KV）+ 前 5 个核心 PR</strong>（重点 <code>Mooncake #5693</code> &amp; <code>SGLang #56993</code>）+ 手撕 <strong>GQA/KV Cache &amp; LRU</strong></td>
+            <td>5 个 PR 每个能脱口说出「现象 → 根因 → 改动 → 边界保护」</td>
+          </tr>
+          <tr>
+            <td><strong>Day 3</strong></td>
+            <td>啃透 <strong>Tab 3 数据直觉（H20/KV/MFU）+ DeepSeek-V4.1-Flash 后训练 4 块 + 八股 P0</strong> + 刷 4 道 LC Medium</td>
+            <td>H20 算存比、RL 4 条诊断曲线、0-diff 4 步 SOP 脱口而出</td>
+          </tr>
+          <tr>
+            <td><strong>Day 4</strong></td>
+            <td>过 <strong>项目三/四 2 分钟精简版</strong> + 找 AI 做 <strong>2 轮压力模拟拷打（项目一 + PR）</strong> + 刷 4 道 LC Medium</td>
+            <td>扛住 3~4 层连环深挖不卡壳</td>
+          </tr>
+          <tr>
+            <td><strong>Day 5</strong></td>
+            <td><strong>立刻投递第一批（3~5 家对口 RL Infra 岗）</strong> + 补最后 2 道 LC Medium + 按面经查漏补缺</td>
+            <td>简历发出，用真实一面热身倒逼手感回暖</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>✅ 今日快速自检（打完勾立刻能发车）</h2>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="day-1" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>Day 1 完成：项目一 3 条主线口述顺畅 + GRPO/Online Softmax 手撕过关</strong></div></li>
+        <li class="check-item"><input type="checkbox" data-id="day-2" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>Day 2 完成：项目二 + 前 5 个开源 PR 讲顺 + GQA/LRU 手撕过关</strong></div></li>
+        <li class="check-item"><input type="checkbox" data-id="day-3" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>Day 3 完成：H20/MFU 数据直觉 + DSV4.1 后训练 + 八股 P0 过关</strong></div></li>
+        <li class="check-item"><input type="checkbox" data-id="day-4" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>Day 4 完成：完成 2 轮模拟深挖拷打 + 项目三/四 2 分钟版顺口</strong></div></li>
+        <li class="check-item"><input type="checkbox" data-id="day-5" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>Day 5 完成：发出第一批 3~5 份 RL Infra 简历</strong></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 2: PROJECTS & 8 PRS -->
+  <section id="tab-proj" class="panel">
+    <div class="card">
+      <h2>🔥 4 条 P0 核心项目主线（占面试 50% 时间）</h2>
+      <ul class="check-list">
+        <li class="check-item">
+          <input type="checkbox" data-id="proj-rl-1" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p0">P0</span> <strong>主线 1：128×H20 异步 RL 状态持久化与跨副本恢复</strong>
+            <div class="check-sub">64 Hybrid + 64 Standalone（64×TP2），<code>Qwen3.5-35B-A3B</code>（30层 GDN + 10层 Full Attention，71.9GB，单步 ~178s）。GDN 原地递推无法切片补算 → Ray 单写者（<code>Lease+generation</code>）+ Mooncake（<code>3.68MB/group</code>，读写 21ms）+ SGLang 导出 KV/Mamba Conv/SSM State → 0 重算、<code>max |Δlogprob| &lt; 0.004</code>、切训等待 <code>50s+→&lt;15s</code>、重算 <code>-65%</code>、吞吐 <code>+15.2%</code>。</div>
+            <div class="jump-links"><a href="../projects/#sec-rl" target="_blank">去母版查架构图与源码 ↗</a></div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="proj-rl-2" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p0">P0</span> <strong>主线 2：Megatron 强基线异步 Checkpoint 优化</strong>
+            <div class="check-sub">强基线 <code>use_dist_checkpointing + async_save</code> 仍卡主线程：VeRL 拆 <code>model/optimizer/extra</code> 三次独立入队触发 MCore 写队列背压 → 全 Rank 协商合并预加载 + CPU offload 写前快照 + EP 自适应多线程写防压爆 MDS + 本地暂存 <code>os.replace</code> 原子发布 → 主线程停顿 <strong>1.2s</strong>，共享盘提速 <strong>3.3x</strong>。</div>
+            <div class="jump-links"><a href="../projects/#sec-rl" target="_blank">去母版模块六查图与代码 ↗</a></div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="proj-rl-3" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p0">P0</span> <strong>主线 3：训推一致性对齐 &amp; NCCL 双缓冲权重同步</strong>
+            <div class="check-sub">分段 <code>weight_version</code> + <code>staleness</code> 淘汰 + 工具 <code>response_mask=0</code> + Decoupled PPO IS 截断 + R3 路由回放/确定性归约；<code>nccl_checkpoint_engine</code> 双缓冲交换前漏 <code>torch.cuda.synchronize()</code> 致 DMA 踩踏吐乱码；FSDP2 对比基线首步 Adam OOM 与多网卡 NCCL 排障。</div>
+            <div class="jump-links"><a href="../projects/#sec-rl" target="_blank">去母版模块五查双缓冲源码 ↗</a></div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="proj-kv-4" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p0">P0</span> <strong>主线 4：32×H20 Agentic KV Cache 与 P/D 恢复优化</strong>
+            <div class="check-sub">8P+8D（TP2，<code>Qwen3-30B-A3B</code>，上下文 P50 12.5K，工具等待 ~2s）。Commit-Last 代际写入 + 字节长度校验 + <code>all_reduce(MIN)</code>；<code>RadixCache</code> 拆 <code>session_ref/lock_ref</code> 换出 HBM；移除 77ms 跨 Rank 轮询 + Cost Gate（512 Token 切重算 <code>-26.6%</code>）；FP8 K-head/V-layer（MSE <code>-13.9%</code>）；8K 重算 <code>8216→34</code>，<code>ready→首字 460.8→215.8ms</code>，SLO 吞吐 <code>+12.9%</code>。</div>
+            <div class="jump-links"><a href="../projects/#sec-kv" target="_blank">去母版第 03 章查细节 ↗</a></div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="proj-34" />
+          <div class="check-body">
+            <span class="badge b-p1">P1</span> <strong>项目三（GPU IVF + Lucene）&amp; 项目四（SuperOpt/Infer-RSI + LUGR）各备 2 分钟精简版</strong>
+            <div class="check-sub">项目三：CPU 过滤 + GPU FP16 TopK、IVF 大桶拆 Block（<code>30.87→4.50ms</code>）、Base+Delta、Lucene <code>mmap</code> 改价。项目四：物理隔离防 CUDA Graph 假阳性、自进化树（<code>-9.6%</code> 叠 <code>W8A8</code> 达 <code>+35.9%</code>）、CUPTI 竞争崩溃、LUGR TP50 <code>-25%</code>。</div>
+            <div class="jump-links"><a href="../projects/#sec-ann" target="_blank">GPU 检索 ↗</a><a href="../projects/#sec-opt" target="_blank">AutoResearch/LUGR ↗</a></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🛠️ 8 个开源 PR 熟悉顺序（精背前 5 个）</h2>
+      <ul class="check-list">
+        <li class="check-item">
+          <input type="checkbox" data-id="pr-5693" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p0">P0 王牌</span> <span class="badge b-ok">MERGED</span> <strong><a href="https://github.com/kvcache-ai/Mooncake/pull/5693" target="_blank">Mooncake #5693</a> · Conductor 多候选前缀查询 18.25x</strong>
+            <div class="check-sub">50ms 路由超时 → <code>perf</code> 发现 &gt;85% CPU 卡 <code>shared_lock</code>（4读1写 507.5ms）→ 根因 <code>O(B·M²)</code> 扫 <code>std::set</code> → 按块单次投影 + 4-bit 掩码 + <code>swap-and-pop</code> + 首块 Miss 短路 → 2 轮 Review 防回归（小集合/单实例 <code>&lt;=4</code> + <code>remaining_device</code> 提前退出 + 首块稀疏 <code>&lt;=4</code> 门控 + 随机 Oracle + ASan/UBSan）。</div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="pr-56993" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p0">P0 新鲜</span> <strong><a href="https://github.com/sgl-project/sglang/pull/56993" target="_blank">SGLang #56993</a> · Engram Host Table 64 MiB 分块注册（贴合 DSV4.1）</strong>
+            <div class="check-sub"><code>_HostTable.__init__</code> 整块 <code>cudaHostRegister</code> 在 4 卡/多 NUMA 碎片下易崩溃 → 抽离 <code>_register_host_memory</code> 按 64 MiB 分块（CUDA UVA 保持虚拟地址连续）+ 失败逆序 <code>cudaHostUnregister</code> 防泄漏 + HIP 保留单次注册防非连续指针。</div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="pr-8784" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p1">P1</span> <strong><a href="https://github.com/verl-project/verl/pull/8784" target="_blank">VeRL #8784</a> · Megatron 异步 Checkpoint 合并预加载 + CPU Offload 快照</strong>
+            <div class="check-sub">解决三次独立 <code>schedule_async_request</code> 触发 MCore 队列背压及 offload 原地覆写风险，全 Rank 协商合并预加载，不改 v2 目录格式。</div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="pr-8387" data-p0="1" />
+          <div class="check-body">
+            <span class="badge b-p1">P1</span> <strong><a href="https://github.com/verl-project/verl/pull/8387" target="_blank">VeRL #8387</a> · SGLang 停用副本拒绝迟到请求（<code>reject_request=True</code>）</strong>
+            <div class="check-sub">复用 <code>_generation_allowed</code> 门控，停用立刻唤醒并返回 <code>aborted</code> 触发重路由；兼顾 <code>pause</code> 失败回滚、PD 分离 <code>decode_task</code> 拒绝时取消 <code>prefill_task</code>、<code>cache_salt</code> 复检。</div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="pr-46427" />
+          <div class="check-body">
+            <span class="badge b-p1">P1</span> <strong><a href="https://github.com/sgl-project/sglang/pull/46427" target="_blank">SGLang #46427</a> · HiCache 拒绝 Mooncake 不完整短读</strong>
+            <div class="check-sub">严格校验 <code>batch_get_into</code> 实际返回字节数 == 期望 <code>sum(size)</code>，防止静默短读把脏内存当合法 KV 塞进推理。</div>
+          </div>
+        </li>
+        <li class="check-item">
+          <input type="checkbox" data-id="pr-p2" />
+          <div class="check-body">
+            <span class="badge b-p2">P2 一句话防抽查</span> <strong><a href="https://github.com/sgl-project/sglang/pull/46451" target="_blank">SGLang #46451</a></strong>（L3 满命中 staging 超时上限保长尾 TTFT）、<strong><a href="https://github.com/verl-project/verl/pull/8785" target="_blank">VeRL #8785</a></strong>（5 行修静态 CP <code>real_tokens // cp_size</code> 丢余数）、<strong><a href="https://github.com/sgl-project/sglang/pull/40409" target="_blank">SGLang #40409</a></strong>（Mooncake <code>remove_all(True)</code> 强制清理）。
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 3: QUANTITATIVE INTUITION & DEEP WATER -->
+  <section id="tab-deep" class="panel">
+    <div class="card">
+      <h2>📐 大规模训推“数据直觉”速查表（必须印在脑子里）</h2>
+      <table>
+        <thead>
+          <tr><th>维度</th><th>H20（96GB）</th><th>H100 / H800（80GB）</th><th>反直觉洞察（面试秒杀点）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>HBM 带宽</strong></td><td><strong>~4.0 TB/s</strong></td><td>~3.35 TB/s</td><td>H20 带宽比 H100 还高 → 跑 Memory-bound 的 Decode 性价比极高</td></tr>
+          <tr><td><strong>BF16 / FP8 算力</strong></td><td><strong>148 / 296 TFLOPS</strong></td><td>989 / 1979 TFLOPS</td><td>H20 算存比（~37/74）远低于 H100（~295）→ Prefill 极易 Compute-bound，P/D 需更多 P 卡</td></tr>
+          <tr><td><strong>机内 NVLink vs 跨机 IB</strong></td><td>900 GB/s 双向</td><td>跨机单卡 ~50 GB/s</td><td>差 <strong>~9×</strong> → TP/机内 EP 必须锁机内，跨机 PP/EP/KV 必须做通信掩盖</td></tr>
+          <tr><td><strong>PCIe Gen5 vs FUSE 盘</strong></td><td>PCIe 实测 ~50 GB/s</td><td>FUSE 单流 20~35 MB/s</td><td>NVMe（3~7 GB/s）比 FUSE 快 <strong>100×+</strong> → Ckpt 必先落本地再并发刷盘（注意 FUSE 写 35 vs 冷读 12.9 不对称）</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>显存 &amp; MFU 真实水位防穿帮：</strong><br/>
+        • <strong>16B/param 铁律</strong>（BF16 混合精度 AdamW）：2B 参数 + 2B 梯度 + 12B FP32 优化器状态（35B 全量状态 ≈ 560 GB）。<br/>
+        • <strong>KV 对比</strong>：GQA ~100~320 KB/tok；MLA 压缩至 ~70 KB/tok（但引入 DSA + 超大 Engram 表）；Qwen3.5（30 GDN+10 Full）长上下文 KV 省 ~75%，但 GDN 状态原地递推无法按前缀切片。<br/>
+        • <strong>真实 MFU 水位</strong>：百卡 MoE 构造 SFT 做到 <strong>35%~40%（BF16 分母）</strong>已是一线顶尖；<strong>真实 RL 变长数据通常仅 15%~25%</strong>（首 batch 重编译 + 动态 batch PP 气泡 + Expert 4×~17× 不均）。单步 RL：Rollout 60~80%（同 Group max/min 差 1.8~3×）、Train 15~30%、Weight Sync 2~10%（284B 分桶优化后 29~62s）。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌊 五大领域“非基础、不常见”深水区重难点</h2>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>1. RL Infra &amp; DeepSeek-V4.1-Flash 后训练 <span class="badge b-p0">P0</span></h4>
+          <ul>
+            <li><strong>4 条曲线分辨 Infra Bug vs 算法问题</strong>：<code>k3_kl</code>（训推 diff）、<code>Zero-Variance Group Ratio</code>（全对/全错零梯度）、<code>Entropy</code>（熵崩塌）、<code>Response Length</code>（长度崩塌/爆炸）。</li>
+            <li><strong>训推 0-Diff 4 步 SOP</strong>：① 先查 Harness/Template 前缀构造 → ② 跨 DP 确定性归约 → ③ MoE R3 路由回放（防 SGLang <code>overlap schedule</code> 漏传 <code>routed_experts</code>）→ ④ 算子编译/GEMM/Fake Quant QAT 对齐。</li>
+            <li><strong>百卡 MoE MFU 演进链</strong>：<code>PP8×CP16×EP8</code> BF16 25.7% → FP8 29.0% → <code>PP4×EP16×CP16+DeepEPv2</code> 32.0% → <code>+VPP2+1F1B</code> 37.91% → <code>+CP-balanced-indexer</code> <strong>39.2%</strong>。</li>
+            <li><strong>Elastic RL 容错</strong>：Ray 动态注册空闲卡异步入组、被 kill 不拖垮主作业，靠多步异步 Ckpt + 独立轨迹持久化。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>2. 推理引擎 &amp; AI 存储深水区 <span class="badge b-p0">P0</span></h4>
+          <ul>
+            <li><strong>Host DRAM / NUMA / HugePage</strong>：大块 <code>cudaHostRegister</code> 碎片失败 → 64 MiB 分块注册 + 关 <code>preheat</code>；无 HugePage 致随机查表 TLB Miss 慢 10×（需 <code>MADV_HUGEPAGE</code> + <code>posix_fadvise(DONTNEED)</code> + <code>MADV_COLLAPSE</code>）。</li>
+            <li><strong>P/D 分离真实边界</strong>：长输入（&gt;4K~8K）+ 高并发 + 严 TPOT SLO 完胜；短输入或 Trainer-bound RL 可能反不如 Colocated。</li>
+            <li><strong>Prompt 布局与 KV 协同</strong>：tool description 或动态时间戳放开头会直接击穿前缀树复用。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>3. 算子、编译器 &amp; Profiling <span class="badge b-p1">P1</span></h4>
+          <ul>
+            <li><strong>CUDA Graph 5 大坑</strong>：固定 Shape、禁 CPU-GPU 隐式同步、静态地址复用（假阳性）、<strong>CUPTI 二次注入残留与 Graph Replay 竞争崩溃</strong>、TP 通信顺序错位 Hang。</li>
+            <li><strong>WGMMA <code>m=64</code> 约束</strong>：Decode 开 TP8 拆分 64 Head 仍要 pad 到 m=64 → 改 <strong>CP8</strong> 减少 padding 提速 7%~10%。</li>
+            <li><strong>Profiling 分工</strong>：<code>nsys</code> 看全局时间线/气泡；<code>ncu</code> 看单 Kernel Roofline/Occupancy/Bank Conflict；<code>PyTorch Profiler</code> 看算子归属与显存峰值。</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>4. RSI Agent &amp; 5. 向量检索底座 <span class="badge b-p1">P1</span></h4>
+          <ul>
+            <li><strong>RSI 防作弊 + 树搜索</strong>：改码与只读评测物理隔离、每次换输入地址防 Graph 静态 Buffer 复用；树搜索保留“单步负优化但组合正优化”跳板；训练侧拆跨 Node Profiler 做人机协同 ROI 最高。</li>
+            <li><strong>向量混合过滤</strong>：CPU 前置过滤 + GPU 常驻 FP16 算距离，IVF 大桶动态拆 Block 消 SM 长尾；Base+Delta（Revision/Tombstone）解实时更新；静态长期 Memory 放前缀协同 KV Cache。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CODING & FUNDAMENTALS -->
+  <section id="tab-code" class="panel">
+    <div class="card">
+      <h2>💻 16 道精选手撕题（够过 90% 一二面）</h2>
+      <h3>A. AI Infra 特色手撕（6 题 · 最容易拉分）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="code-1" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>数值稳定 Softmax &amp; Online Softmax</strong>（单遍维护 <code>m</code> 与 <code>d</code>）<div class="jump-links"><a href="../#c06" target="_blank">原理手册 Ch06 ↗</a></div></div></li>
+        <li class="check-item"><input type="checkbox" data-id="code-2" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>PyTorch 手写 Multi-Head Attention / GQA（带 KV Cache + Causal Mask）</strong><div class="jump-links"><a href="../#c05" target="_blank">原理手册 Ch05 ↗</a></div></div></li>
+        <li class="check-item"><input type="checkbox" data-id="code-3" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>PyTorch 手写 GRPO Advantage + PPO Clip Loss（带 <code>response_mask</code> 掩码与 KL）</strong><div class="jump-links"><a href="../#c12" target="_blank">原理手册 Ch12 ↗</a></div></div></li>
+        <li class="check-item"><input type="checkbox" data-id="code-4" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>LRU Cache（LC 146）</strong>（能顺带口述改造成带 <code>ref_count</code> 的 RadixCache 淘汰）</div></li>
+        <li class="check-item"><input type="checkbox" data-id="code-5" /><div class="check-body"><span class="badge b-p1">P1</span> <strong>异步并发限流 / Producer-Consumer 队列</strong>（<code>asyncio.Queue + Semaphore</code> 或超时门控）</div></li>
+        <li class="check-item"><input type="checkbox" data-id="code-6" /><div class="check-body"><span class="badge b-p1">P1</span> <strong>TopK / 并行归约（Reduction）思路</strong>（堆/QuickSelect + Shared Memory 二级归并伪代码）</div></li>
+      </ul>
+
+      <h3>B. 高频 LeetCode Medium（10 题 · 防一面挂算法）</h3>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="lc-1" /><div class="check-body"><span class="badge b-p1">P1</span> 链表：<strong>LC 23</strong>（合并 K 个升序链表）、<strong>LC 25</strong>（K 个一组翻转链表）</div></li>
+        <li class="check-item"><input type="checkbox" data-id="lc-2" /><div class="check-body"><span class="badge b-p1">P1</span> 滑窗/二分：<strong>LC 3</strong>（无重复最长子串）、<strong>LC 239</strong>（滑动窗口最大值）、<strong>LC 33</strong>（旋转排序数组）</div></li>
+        <li class="check-item"><input type="checkbox" data-id="lc-3" /><div class="check-body"><span class="badge b-p1">P1</span> 堆/图/树：<strong>LC 215</strong>（第 K 大）、<strong>LC 207</strong>（课程表拓扑排序）、<strong>LC 124</strong>（二叉树最大路径和）</div></li>
+        <li class="check-item"><input type="checkbox" data-id="lc-4" /><div class="check-body"><span class="badge b-p1">P1</span> 区间/DP：<strong>LC 56</strong>（合并区间）、<strong>LC 300</strong>（最长递增子序列）</div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📚 高频八股 P0 速检（忘了直接点右侧进字典）</h2>
+      <ul class="check-list">
+        <li class="check-item"><input type="checkbox" data-id="bg-rl" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>RL 算法与系统</strong>：PPO vs GRPO vs DAPO（Clip-Higher / Dynamic Sampling / Token-level loss）、IS 与 Dual-Clip、Colocated vs Hybrid/Standalone<div class="jump-links"><a href="../#c12" target="_blank">手册 Ch12 ↗</a></div></div></li>
+        <li class="check-item"><input type="checkbox" data-id="bg-dist" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>分布式训练与 NCCL</strong>：3D 并行 + CP（Ring/Ulysses）+ EP（DeepEP）、FSDP2 vs Megatron、AllReduce/AllToAll、多网卡 NCCL 排障<div class="jump-links"><a href="../#c10" target="_blank">手册 Ch10 ↗</a><a href="../#c11" target="_blank">手册 Ch11 ↗</a><a href="../training-notes/" target="_blank">训练笔记 ↗</a></div></div></li>
+        <li class="check-item"><input type="checkbox" data-id="bg-inf" data-p0="1" /><div class="check-body"><span class="badge b-p0">P0</span> <strong>推理引擎与 KV</strong>：Prefill vs Decode Roofline、Chunked Prefill、Paged/RadixAttention、P/D 分离、MLA、FP8 量化粒度<div class="jump-links"><a href="../#c05" target="_blank">Ch05 ↗</a><a href="../#c07" target="_blank">Ch07 ↗</a><a href="../#c09" target="_blank">Ch09 ↗</a></div></div></li>
+        <li class="check-item"><input type="checkbox" data-id="bg-cuda" /><div class="check-body"><span class="badge b-p1">P1</span> <strong>CUDA &amp; OS 底层</strong>：Warp/Coalescing/Bank Conflict、Stream/Event/Pinned Memory、<code>mmap</code>/Page Cache/NUMA/HugePage<div class="jump-links"><a href="../#c02" target="_blank">Ch02 ↗</a><a href="../#c13" target="_blank">Ch13 ↗</a></div></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+const KEY = 'rl_sprint_checks_v1';
+function loadChecks() {
+  try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; }
+}
+function saveChecks(map) {
+  try { localStorage.setItem(KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const p0Boxes = [...document.querySelectorAll('input[type="checkbox"][data-p0="1"]')];
+  const done = p0Boxes.filter(b => b.checked).length;
+  const total = p0Boxes.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('p0Stats').textContent = `${done} / ${total} (${pct}%)`;
+  document.getElementById('p0Fill').style.width = `${pct}%`;
+}
+function initChecks() {
+  const saved = loadChecks();
+  document.querySelectorAll('input[type="checkbox"][data-id]').forEach(box => {
+    const id = box.dataset.id;
+    if (saved[id]) {
+      box.checked = true;
+      box.closest('.check-item').classList.add('done');
+    }
+    box.addEventListener('change', () => {
+      const cur = loadChecks();
+      cur[id] = box.checked;
+      saveChecks(cur);
+      box.closest('.check-item').classList.toggle('done', box.checked);
+      updateProgress();
+    });
+  });
+  updateProgress();
+}
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleTheme() {
+  const dark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('rl_sprint_theme', dark ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = dark ? '浅色' : '深色';
+}
+if (localStorage.getItem('rl_sprint_theme') === 'dark') {
+  document.documentElement.classList.add('dark');
+  document.getElementById('themeBtn').textContent = '浅色';
+}
+initChecks();
+</script>
+</body>
+</html>
