@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "DeepSeek DeepInfer 与国产算力适配解析"
+title: "DeepSeek DeepInfer 与国产算力适配"
 date: 2026-12-04 10:00:00 +0800
 categories: [LLM Infra, DeepSeek]
 tags: [deepinfer, deepseek, ascend, moe, kv-cache, pd-disaggregation, speculative-decoding]
-description: "照着仓库源码拆一遍 DeepInfer：CED 架构下 YOCO 截断到底省了什么、Mega 系列融的是哪几步、DSpark 如何分配验证预算、ZOS 与 DP 相位投票怎么保证不卡死，以及昇腾 950DT 上从 TileLang 到 1GiB 大页 KV 的四个适配点。"
+description: "照着仓库源码拆一遍 DeepInfer：CED 架构下 YOCO 截断到底省了什么、Mega 系列融的是哪几步、DSpark 如何分配验证预算、ZOS 与 DP 相位投票怎么防止活锁，以及昇腾 950DT 上从 TileLang 到 1GiB 大页 KV 的四个适配点。"
 toc: true
 ---
 
@@ -12,7 +12,7 @@ toc: true
 
 DeepInfer 只开源了单模型离线执行内核，没带 KV 存储、E/P/D 编排和跨副本负载均衡。下面按源码拆三部分：显存里存了什么，单步怎么和主机重叠，换到昇腾要重写哪几处。仓库口径给代码位置（文末有对照表），外部口径标来源。
 
-1. **长上下文的收益主要来自「少算一段」**。CED 结构下 encoder 写全局 KV、decoder 只算末尾一小段滑动窗口，decoder 侧 Prefill 可以整段跳过 99,866 行；代价是缓存命中上界被钉在 `L − 134`。
+1. **长上下文的收益主要来自「少算一段」**。CED 结构下 encoder 写全局 KV、decoder 只算末尾一小段滑动窗口，100K 输入下 decoder 侧 Prefill 可以整段跳过前 99,866 行；代价是缓存命中上界被钉在 `L − 134`。
 2. **显存的紧张点不在 KV，在 State**。分页 Block 池随长度线性增长，但按序列占槽的 State ring 长度恒定；短请求高并发时先满的是 State。
 3. **CPU 露头和步型不一致，是两个独立问题**。ZOS 把后处理挪到下一步前向背后；相位由 DP 组两轮 all-reduce 投票决定，第二轮防的是「全组空手还硬做一步」的活锁。
 4. **投机收益取决于工作点**。DSpark 把每步验证量从固定 5 个压到 3.2–4.4，60 并发时吞吐 +5.4%，16 并发时 −1.5%，所以必须按实测曲线算。
@@ -153,7 +153,7 @@ V4.1-Flash 是 40 层的 CED（Causal Encoder-Decoder）结构：前 20 层 enco
 - 跨层运行时的 `topk_indices` 与 `block_candidate_idxs`；
 - 然后**主动清空** `candidate_mqa_lens` 与 `candidate_mqa_schedule_metadata`：query 行布局变了，这些派生量必须在新布局上重建。这一步最容易漏，漏了出的是静默错误。
 
-CP 大于 1 时不是简单 gather，而是「**先 compact 再 CP**」：先选出保留行，再重做 zigzag 切分，并生成边界重分布索引。整个 batch 只有一个贡献者时走 broadcast，否则走 all-gather。
+CP 大于 1 时采用「**先 compact 再 CP**」，不能简单 gather：先选出保留行，再重做 zigzag 切分，并生成边界重分布索引。整个 batch 只有一个贡献者时走 broadcast，否则走 all-gather。
 
 另一种更保守的模式是 `mask`：保留全部 query，只把 SWA 可见域收窄到「原始滑窗 ∩ 末尾 keep_tokens 矩形」。两种模式在保留区间内的注意力数值一致。`compact` 真的删掉前面那些行，省下计算；`mask` 保留原张量布局，只把可见域收窄，对齐和调试都省事。
 
@@ -228,7 +228,7 @@ MoE 解码阶段单卡每步的 token 数远小于 Prefill。如果把路由分�
 
 固定长度的投机解码有明显错配：每步固定验证 5 个草稿 token，但高熵分支上后几个 token 的接受概率极低，验证它们只拉高单步耗时。
 
-DSpark 不是「每个请求各自算一个最优前缀长度」，而是一个全局预算加二次分配：
+DSpark 采用全局预算加二次分配，而不是各请求独立算最优前缀长度：
 
 1. **实测并在线修正启动曲线**。离线 profile 出（graph size，forward 耗时）的采样点，按模型与并行配置 hash 缓存（TTL 1 小时）。运行期维护两个估计量：一是「耗时对 graph size 的斜率」，先在同一个 graph size 内部取中位数，再跨 graph size 取一次；二是 sampler 耗时按 `num_seqs` 聚合的中位数。
 2. **选全局预算 `Q`**。对每个候选 graph 档位算「本 rank 期望拿到多少 token」与「这一步要多久」，取吞吐最大的档位。
@@ -453,9 +453,9 @@ def get_free_1g_bytes(self) -> int:
 
 ### 16.2 950 与 910B/C 的代际分化
 
-官方主线聚焦 950（`dav-3510`）与超节点架构。存量规模更大的 **910B (A2) / 910C (A3)** 目前主要靠社区 PR 与 RFC（W8A8 权重转换、A2/A3 架构探测）推进向下兼容。用 910B/C 的团队拿不到 950DT 的二进制优化红利，精度格式与互联带宽都得二次适配。
+官方主线聚焦 950（`dav-3510`）与超节点架构。存量规模更大的 **910B (A2) / 910C (A3)** 目前主要靠社区 PR 与 RFC（W8A8 权重转换、A2/A3 架构探测）推进向下兼容。用 910B/C 的团队拿不到 950DT 的二进制优化收益，精度格式与互联带宽都得二次适配。
 
-### 16.3 反哺与分工边界
+### 16.3 社区合入与分工边界
 
 DeepInfer 开源后，[SGLang](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer/) 与 vLLM 很快把 Mega 系列算子、`DSpark`、`SWA Bounded Replay` 与 `Engram` 的优化合入主干，并在各自测试配置下追平甚至局部反超。
 

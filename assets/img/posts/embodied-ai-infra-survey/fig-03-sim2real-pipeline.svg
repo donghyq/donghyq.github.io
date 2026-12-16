@@ -7,7 +7,7 @@
   <marker id="arr-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#db2777"/></marker>
 </defs>
 <rect x="1" y="1" width="1058" height="406" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-<text x="24" y="34" font-size="14" font-weight="700" fill="#0f172a">Sim2Real 工程闭环：系统辨识、GPU 并行域随机化与真机误差回灌</text>
+<text x="24" y="34" font-size="14" font-weight="700" fill="#0f172a">Sim2Real 工程链路：系统辨识、GPU 并行域随机化与真机误差校准</text>
 <text x="24" y="53" font-size="11" fill="#64748b">通过 SysID 对齐机电参数、域随机化覆盖未建模偏差，并用真机日志迭代修正仿真器</text>
 <rect x="20" y="68" width="1020" height="202" rx="11" fill="#f8fafc" stroke="#3b82f6" stroke-width="1.4"/>
 <text x="36" y="92" font-size="12.2" font-weight="700" fill="#1e40af">标准 Sim2Real 训练与部署主链路</text>
@@ -39,7 +39,7 @@
 <text x="252" y="219" font-size="10.5" font-weight="700" fill="#1e40af">域随机化核心注入项（逼迫策略容忍物理偏差）：</text>
 <text x="252" y="237" font-size="10.2" fill="#475569">地面摩擦 · 质量/质心偏移 · IMU 零偏噪声 · 10–30 ms 延迟 · 外力推搡</text>
 <path d="M 953 188 L 953 256 L 123 256 L 123 190" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-t)"/>
-<rect x="702" y="245" width="222" height="20" rx="4" fill="#f0fdfa" stroke="#5eead4"/><text x="813" y="258.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">真机轨迹与执行延迟日志回灌校准 SysID</text>
+<rect x="702" y="245" width="222" height="20" rx="4" fill="#f0fdfa" stroke="#5eead4"/><text x="813" y="258.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">真机轨迹与执行延迟日志回传校准 SysID</text>
 <rect x="20" y="286" width="1020" height="104" rx="11" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.3"/>
 <text x="36" y="310" font-size="12.2" font-weight="700" fill="#9d174d">真机迁移最常见的三类工程误差源（优先于 PPO 超参排查）</text>
 <rect x="36" y="322" width="316" height="54" rx="8" fill="#ffffff" stroke="#f9a8d4" stroke-width="1.4"/>

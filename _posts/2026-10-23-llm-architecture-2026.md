@@ -11,12 +11,12 @@ toc: true
 
 ## 太长不看（TL;DR）
 
-近两年大模型论文提出了很多新模块缩写（GQA、MLA、GDN、KDA、DSA、QSA、CSA2、CED），但如果从推理系统的视角看，**Attention 的演进其实只有两条主线——Linear Attention 和 Sparse Attention，或者把两者按层混用**：
+近两年大模型论文提出了很多新模块缩写（GQA、MLA、GDN、KDA、DSA、QSA、CSA2、CED），但从推理系统的视角看，**Attention 的演进归结为两条主线：Linear Attention、Sparse Attention，以及两者的按层混用**。
 
-1. **主线一：Linear Attention（GDN、KDA）——把变长历史压进固定大小的状态矩阵**。不再为每个历史 Token 保存独立的 K/V，而是维护一个固定形状的状态矩阵 $S_t \in \mathbb{R}^{d_k \times d_v}$ 和短卷积窗口。不管上下文是 4K 还是 1M，单层单请求的状态体积不变。**落地时有三个直接影响**：第一，固定大小的有损压缩在跨长文精确复制上弱于全注意力，所以 Qwen3.8 和 GLM-5.3-Flash 都保留了约 1/4 的全局或稀疏 Attention 层（3:1 混合）；第二，**短请求高并发下反而更占显存**——哪怕输入只有 200 个 Token，Qwen3.8 的 69 层 GDN 也要固定分配 284 MiB 状态空间，线上往往是 `State Pool` 比 `KV Pool` 先满；第三，状态矩阵由整段前缀递推得出，不能像 PagedAttention 那样按 16-Token 页任意切分，没对上 Checkpoint 位置就得重放（Replay）增量 Token。
-2. **主线二：Sparse Attention + KV 压缩（MLA + DSA / QSA / CSA2 / CED）——保留逐 Token 缓存，但压小单条体积、只读 Top-K 位置并跨层复用**。以 DeepSeek 和 GLM 基座为代表：先用 MLA + FP8/FP4 把单 Token 的 KV 字节数缩小一个数量级；再用轻量 Indexer 在主 Attention 前挑出 Top-$K$ 位置，减少 HBM 读取量；DeepSeek-V4.1 进一步引入 **CED（前 20 层 Encoder 统一生成后 20 层 Decoder 的 Global KV）+ CSA2（跨层复用 KV 与 Top-K 索引）**，把生产 KV 的层数也省掉了一半。**这条路线的难点在算子效率**：主 Attention 算得少了，但多出了 Indexer 打分、Top-K 排序和非连续内存 Gather，需要配合块级粒度（Micro-block）或定制融合算子（如 FlashMLA）。
-3. **MoE 与 Engram/N-gram 解决的是另一类问题——参数激活与外部词组查表**。Attention 管的是怎么读请求历史，MoE 管的是每个 Token 激活哪几个专家权重；而 DeepSeek 的 Engram 和 Qwen-Next 的 N-gram Embedding 则是把高频固定搭配抽成放在 Host 内存里的大查找表，省掉不必要的矩阵乘法。
-4. **推理引擎不能只管一种 `Paged KV Pool` 了**。混合架构下，一条请求同时带着 `KV Pages`、`GDN/KDA 状态矩阵`、`短卷积窗口`、`稀疏索引` 和 `SWA 滑动窗口`。它们的体积和重算成本完全不同，缓存管理器必须按类型决定哪些长驻显存、哪些落盘、哪些直接丢弃后按需重算（Bounded Replay）。
+1. **主线一：Linear Attention（GDN、KDA）把变长历史压进固定大小的状态矩阵。** 不再为每个历史 Token 保存独立 K/V，单请求状态体积与上下文长度无关，但长距离精确复制偏弱，通常按 3:1 混入全注意力层，且短请求高并发时 `State Pool` 往往比 `KV Pool` 先满。
+2. **主线二：Sparse Attention + KV 压缩（MLA + DSA / QSA / CSA2 / CED）保留逐 Token 缓存，但压小单条体积、只读 Top-K 并跨层复用。** 先通过低秩投影、低精度量化和跨层共享把存储和计算降下来，再用轻量 Indexer 筛选 Top-$K$ 位置，工程难点集中在索引打分、排序和非连续访存的融合算子效率。
+3. **MoE 与 Engram / N-gram 解决的是参数激活与静态词组查表问题。** Attention 负责读取请求历史，MoE 决定每个 Token 激活哪些专家权重；Engram 和 N-gram Embedding 则把高频固定搭配拆到 Host 内存大表里，省掉不必要的矩阵乘法。
+4. **推理引擎不能再只管单一的 `Paged KV Pool`。** 混合架构下每条请求同时携带 KV 页、循环状态矩阵、短卷积窗口、稀疏索引和滑动窗口，缓存管理器需要按重算代价和体积分别决定长驻显存、落盘还是按需重放。
 
 ### Linear 与 Sparse 两条路线对比
 
@@ -129,22 +129,9 @@ y_t&=S_t^{\top}q_t \quad &&\text{（4. 用当前 Query 读取输出）}
 
 ![图 4｜GDN 的 Read → Delta Update → Output 数据流](/assets/img/posts/llm-architecture-2026/fig04-gdn-flow.png)
 
-单步 Decode 的核心计算如下：
+Prefill 与 Decode 在算子实现上存在明显差异：Decode 阶段按单 Token 串行更新 $S_t$；Prefill 阶段若按 Token 逐个启动 CUDA Kernel 会被启动延迟拖慢，因此必须使用 **Chunkwise Parallel（分块并行融合算子，如 FLA / FlashQLA）**，在 64 或 128 Token 的块内做矩阵并行计算，仅在块间串行传递状态 $S$。
 
-```python
-# 单个 GDN Head 的核心更新逻辑（省略输入投影、短因果卷积与输出门）
-# S 形状固定为 [d_k, d_v]，不随序列长度 L 增长
-def gdn_step(q, k, v, S, alpha, beta):
-    old_state = alpha * S                        # 门控衰减
-    error = v - (old_state.T @ k)                # 计算预测残差
-    new_state = old_state + beta * outer(k, error)  # 增量修正状态矩阵
-    output = new_state.T @ q
-    return output, new_state
-```
-
-Prefill 与 Decode 在算子实现上存在明显差异：Decode 阶段按单 Token 串行更新 $S_t$；Prefill 阶段若按 Token 逐个启动 CUDA Kernel 会被启动延迟拖慢，因此必须使用 **Chunkwise Parallel（分块并行融合算子，如 FLA / FlashQLA）**——在 64 或 128 Token 的块内做矩阵并行计算，仅在块间串行传递状态 $S$。
-
-### 4.2 算一笔显存：为什么短请求高并发下 GDN 反而更占显存？
+### 4.2 短请求高并发下的 GDN 显存占用
 
 在实际模型中，每层 GDN 需要保存两部分请求状态：循环矩阵 `SSM State`（即 $S_t$）和短因果卷积滑动窗口 `Conv State`（保存最近 `kernel_size - 1` 个 Token 的输入）。
 
@@ -211,7 +198,7 @@ $$y_t=\sum_{e\in\operatorname{TopK}(r(h_t))}p_{t,e}\,\mathrm{FFN}_e(h_t)+\mathrm
 
 ## 7. Qwen3.8 系列：3:1 GDN 混合架构与 Host N-gram 表
 
-### 7.1 Qwen3.8-2.4T-A95B：为什么保留 1/4 的全注意力层？
+### 7.1 Qwen3.8-2.4T-A95B：3:1 混合层排布与精度取舍
 
 Qwen3.8-2.4T-A95B 共 92 层，采用 `23 × [3 × GDN + 1 × Gated Full Attention]` 的周期结构（69 层 GDN + 23 层全注意力）[1]。
 
@@ -246,11 +233,11 @@ GLM-5.3 系列包含两条架构分支 [4, 5]：
 
 ## 9. DeepSeek-V4.1-Flash：CED 跨层共享、CSA2 与 Bounded Replay
 
-2026 年 9 月发布的 **DeepSeek-V4.1-Flash（总参数 552B）** 展示了纯注意力路线在压缩上的极限：不引入 RNN/Linear 状态，而是通过**跨层共享、FP4 量化与局部窗口按需重放**大幅削减 KV Cache 体积 [6, 7]。
+2026 年 9 月发布的 **DeepSeek-V4.1-Flash（总参数 552B）** 展示了纯注意力路线在压缩上的极限：沿用纯注意力结构，靠**跨层共享、FP4 量化与局部窗口按需重放**大幅削减 KV Cache 体积 [6, 7]。
 
 ### 9.1 CED（Causal Encoder-Decoder）：削减上半段网络的 Prefill 计算
 
-DeepSeek-V4.1-Flash 的 40 层主干分为 **20 层 Causal Encoder** 和 **20 层 Decoder**。后 20 层 Decoder 所需的长程 **Global KV（$C_l$）和索引向量（$Z_l$），并非由 Decoder 各层自身的 Hidden State 计算得出，而是统一由第 20 层 Encoder 的输出 $H_{20}$ 线性投影生成**：
+DeepSeek-V4.1-Flash 的 40 层主干分为 **20 层 Causal Encoder** 和 **20 层 Decoder**。后 20 层 Decoder 所需的长程 **Global KV（$C_l$）和索引向量（$Z_l$）统一由第 20 层 Encoder 的输出 $H_{20}$ 线性投影生成**，Decoder 各层不再各自计算：
 
 $$C_l=H_{20}W^{KV}_l,\qquad Z_l=H_{20}W^Z_l,\qquad (l>20).$$
 
@@ -292,31 +279,13 @@ GPT-6 与 Claude 5.5 未公开内部层数与注意力变种，但 OpenAI 开放
 
 对比 Qwen3.8、GLM-5.3-Flash 和 DeepSeek-V4.1 可以看到，**Attention 的存储优化已经从单一的 Head 维度，扩展到序列维、层维、精度维与状态生命周期**。
 
-![图 16｜缓存压缩的四个轴：Head × Token × Layer × Precision](/assets/img/posts/llm-architecture-2026/fig16-axes.png)
+![图 15｜缓存压缩的四个轴：Head × Token × Layer × Precision](/assets/img/posts/llm-architecture-2026/fig16-axes.png)
 
-这对推理引擎（vLLM / SGLang / Mooncake）的直接影响是：过去"所有层统一使用等长 `Page Table` 管理连续 KV Tensor"的假设不再成立。Runtime 需要同时管理五类性质不同的状态：
+这对推理引擎（vLLM / SGLang / Mooncake）的直接影响是：过去“所有层统一使用等长 `Page Table` 管理连续 KV Tensor”的假设不再成立。Runtime 需要按统一的版本标识、布局 ABI 和对齐 Token 位置，同时跟踪五类性质不同的状态：
 
-![图 15｜多类型推理 State：生命周期、存储层与 P/D Transfer](/assets/img/posts/llm-architecture-2026/fig15-runtime.png)
+![图 16｜多类型推理 State：生命周期、存储层与 P/D Transfer](/assets/img/posts/llm-architecture-2026/fig15-runtime.png)
 
-```python
-@dataclass
-class StateManifest:
-    model_revision: str
-    kv_abi: str                 # 布局版本 / TP 切分 / FP8 或 FP4 scale 格式
-    request_generation: int     # 防止过期 Worker 覆盖状态
-    prefix_token_hash: str
-    committed_token_pos: int    # 所有异构状态共同对齐的 Token 边界
-    tensor_refs: dict[str, list[TensorRef]]
-    # 分别索引: full_kv / mla_latent_kv / gdn_kda_ssm / conv_ring / sparse_index / swa
-```
-
-当长上下文请求从等待中恢复或跨节点迁移时，调度器需要在 **Restore（搬运恢复）** 与 **Recompute / Replay（重算重放）** 之间做耗时权衡：
-
-$$T_{\mathrm{restore}}\approx T_{\mathrm{lookup}}+T_{\mathrm{queue}}+T_{\mathrm{network}}+T_{\mathrm{H2D}}+T_{\mathrm{install}}+T_{\mathrm{sync}},$$
-
-$$T_{\mathrm{recompute}}\approx T_{\mathrm{schedule}}+T_{\mathrm{prefill/replay}}(L_{\mathrm{missing}},\mathrm{StateType}).$$
-
-针对不同状态的特征，缓存管理器需要采取差异化的分级策略：
+当长上下文请求从等待中恢复或跨节点迁移时，调度器需要在**跨存储搬运恢复（索引查找、排队、RDMA/H2D 传输与页表挂载）**和**本地重算重放（按缺失长度重新 Prefill 或增量 Replay）**之间做耗时权衡。针对不同状态的特征，缓存管理器需要采取差异化的分级策略：
 1. **全局压缩 KV（MLA Latent / FP4 Global KV）**：单 Token 字节数极小、重算成本高，且支持按页哈希去重，适合放入 L2 Host 与 L3 RDMA 持久池长期缓存。
 2. **循环状态（GDN / KDA Recurrent State + Conv State）**：单次快照体积较大（如 Qwen3.8 的 284 MiB/请求），且不支持任意 Token 切片，适合在工具调用边界等关键节点做稀疏 Checkpoint，恢复时通过 Checkpoint + 尾部 Chunkwise 增量重放对齐最新位置。
 3. **局部滑动窗口（SWA State）与派生索引（Reuse Top-K）**：重放窗口有界且计算开销极低，适合仅在 GPU/Host 短驻，淘汰后直接通过 Bounded Replay 按需重建，不占用远端持久化存储与 RDMA 带宽。
