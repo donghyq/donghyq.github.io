@@ -1,0 +1,1637 @@
+{
+  "generated_at": "2026-12-16 17:43 CST",
+  "environment": "Linux 2-vCPU / 7.8GB RAM (Unprivileged user+mount+net namespaces, Kernel OverlayFS + tmpfs upperdir)",
+  "repo_info": {
+    "files": 322,
+    "total_mb": 40.0
+  },
+  "benchmark_a": {
+    "n_trajectories": 8,
+    "full_copy": {
+      "wall_ms": 1914.17,
+      "p50_init_ms": 917.68,
+      "p99_init_ms": 959.72,
+      "total_write_mb": 320.01
+    },
+    "overlayfs_tmpfs": {
+      "wall_ms": 6.62,
+      "p50_init_ms": 0.78,
+      "p99_init_ms": 1.46,
+      "p50_mount_exec_ms": 74.64,
+      "p99_mount_exec_ms": 104.02,
+      "total_write_mb": 0.0
+    },
+    "init_speedup_x": 289.2
+  },
+  "gateway_metrics": {
+    "total_requests": 51,
+    "kv_affinity_hit_rate_pct": 98.0,
+    "p50_gateway_overhead_ms": 0.08,
+    "sample_captured_trace": {
+      "session_id": "default-session",
+      "replica": "sglang-hybrid-0",
+      "kv_affinity_hit": false,
+      "weight_version": 1,
+      "prompt_token_count": 5,
+      "response_token_count": 10,
+      "response_token_ids": [
+        63869,
+        48283,
+        65429,
+        44588,
+        39178,
+        63194,
+        17580,
+        18096,
+        3749,
+        42636
+      ],
+      "rollout_log_probs": [
+        -0.08,
+        -0.11,
+        -0.14,
+        -0.17,
+        -0.2,
+        -0.08,
+        -0.11,
+        -0.14,
+        -0.17,
+        -0.2
+      ],
+      "gateway_overhead_ms": 0.177
+    }
+  },
+  "rollout_traces": {
+    "counts": {
+      "total_trajectories": 24,
+      "handed_off": 12,
+      "stale_gen_fenced": 2,
+      "env_fault_masked": 2,
+      "reward_hack_blocked": 1,
+      "valid_passed": 20,
+      "valid_model_failed": 1
+    },
+    "snapshot_metrics": {
+      "count": 12,
+      "median_delta_bytes": 1105,
+      "p50_export_ms": 3.41,
+      "p50_restore_ms": 2.27,
+      "p50_sandbox_exec_ms": 82.12,
+      "p99_sandbox_exec_ms": 112.91
+    },
+    "groups": [
+      {
+        "group_id": "grpo_step42_g0",
+        "manifest_valid": true,
+        "group_wall_ms": 2632.2,
+        "valid_for_optimizer": 7,
+        "masked_out": 1,
+        "trajectories": [
+          {
+            "traj_idx": 0,
+            "traj_key": "grpo_step42_g0_t0",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 297.53,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 0.45,
+                "end_ms": 48.02,
+                "dur_ms": 47.57,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 48.02,
+                "end_ms": 143.04,
+                "dur_ms": 95.02,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 143.05,
+                "end_ms": 145.34,
+                "dur_ms": 2.29,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 145.34,
+                "end_ms": 208.55,
+                "dur_ms": 63.21,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 208.57,
+                "end_ms": 297.53,
+                "dur_ms": 88.96,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 2334.67
+          },
+          {
+            "traj_idx": 1,
+            "traj_key": "grpo_step42_g0_t1",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 537.01,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 298.41,
+                "end_ms": 300.46,
+                "dur_ms": 2.05,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 300.46,
+                "end_ms": 380.45,
+                "dur_ms": 79.99,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 380.47,
+                "end_ms": 382.59,
+                "dur_ms": 2.12,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 382.59,
+                "end_ms": 443.59,
+                "dur_ms": 60.99,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 443.6,
+                "end_ms": 537.01,
+                "dur_ms": 93.4,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 2095.19
+          },
+          {
+            "traj_idx": 2,
+            "traj_key": "grpo_step42_g0_t2",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 791.06,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 537.87,
+                "end_ms": 539.83,
+                "dur_ms": 1.96,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 539.83,
+                "end_ms": 622.64,
+                "dur_ms": 82.81,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 622.65,
+                "end_ms": 624.72,
+                "dur_ms": 2.07,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 624.72,
+                "end_ms": 690.82,
+                "dur_ms": 66.1,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 690.83,
+                "end_ms": 791.06,
+                "dur_ms": 100.23,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1841.14
+          },
+          {
+            "traj_idx": 3,
+            "traj_key": "grpo_step42_g0_t3",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1026.71,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 791.97,
+                "end_ms": 793.96,
+                "dur_ms": 1.99,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 793.96,
+                "end_ms": 878.08,
+                "dur_ms": 84.12,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 878.1,
+                "end_ms": 880.1,
+                "dur_ms": 2.0,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 880.1,
+                "end_ms": 939.83,
+                "dur_ms": 59.74,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 939.91,
+                "end_ms": 1026.71,
+                "dur_ms": 86.8,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1605.49
+          },
+          {
+            "traj_idx": 4,
+            "traj_key": "grpo_step42_g0_t4",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1277.56,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1027.55,
+                "end_ms": 1029.33,
+                "dur_ms": 1.78,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1029.33,
+                "end_ms": 1111.35,
+                "dur_ms": 82.01,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1111.36,
+                "end_ms": 1113.27,
+                "dur_ms": 1.91,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1113.27,
+                "end_ms": 1175.16,
+                "dur_ms": 61.89,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1175.17,
+                "end_ms": 1184.9,
+                "dur_ms": 9.72,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1117B, export=6.4ms, restore=2.6ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1184.95,
+                "end_ms": 1277.56,
+                "dur_ms": 92.61,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1354.64
+          },
+          {
+            "traj_idx": 5,
+            "traj_key": "grpo_step42_g0_t5",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1600.09,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1278.44,
+                "end_ms": 1280.75,
+                "dur_ms": 2.31,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1280.75,
+                "end_ms": 1394.44,
+                "dur_ms": 113.69,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1394.46,
+                "end_ms": 1397.9,
+                "dur_ms": 3.44,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1397.9,
+                "end_ms": 1504.63,
+                "dur_ms": 106.73,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1504.64,
+                "end_ms": 1510.84,
+                "dur_ms": 6.2,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1104B, export=3.4ms, restore=2.1ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1510.86,
+                "end_ms": 1600.09,
+                "dur_ms": 89.24,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1032.11
+          },
+          {
+            "traj_idx": 6,
+            "traj_key": "grpo_step42_g0_t6",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": true,
+            "fault_code": "TIMEOUT",
+            "reward_hack_detected": false,
+            "reward": 0.0,
+            "status": "masked_env_fault",
+            "total_ms": 2116.39,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1600.94,
+                "end_ms": 1602.97,
+                "dur_ms": 2.03,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1602.97,
+                "end_ms": 1688.03,
+                "dur_ms": 85.07,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1688.06,
+                "end_ms": 1690.49,
+                "dur_ms": 2.43,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1690.49,
+                "end_ms": 1757.77,
+                "dur_ms": 67.28,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1757.78,
+                "end_ms": 1763.81,
+                "dur_ms": 6.03,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1114B, export=3.3ms, restore=2.1ms"
+              },
+              {
+                "stage": "env_fault",
+                "start_ms": 1763.83,
+                "end_ms": 2116.39,
+                "dur_ms": 352.56,
+                "pool": "standalone",
+                "detail": "Infra fault: TIMEOUT"
+              }
+            ],
+            "straggler_wait_ms": 515.81
+          },
+          {
+            "traj_idx": 7,
+            "traj_key": "grpo_step42_g0_t7",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 2632.2,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 2117.25,
+                "end_ms": 2119.14,
+                "dur_ms": 1.89,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2119.14,
+                "end_ms": 2203.31,
+                "dur_ms": 84.17,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 2203.32,
+                "end_ms": 2206.87,
+                "dur_ms": 3.54,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2206.87,
+                "end_ms": 2272.61,
+                "dur_ms": 65.75,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 2272.62,
+                "end_ms": 2279.44,
+                "dur_ms": 6.82,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1118B, export=4.0ms, restore=2.1ms"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 2279.46,
+                "end_ms": 2281.38,
+                "dur_ms": 1.92,
+                "pool": "standalone",
+                "detail": "Turn 3 (straggler)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2281.38,
+                "end_ms": 2544.43,
+                "dur_ms": 263.05,
+                "pool": "standalone",
+                "detail": "Turn 3: stress test"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 2544.45,
+                "end_ms": 2632.2,
+                "dur_ms": 87.75,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 0.0
+          }
+        ]
+      },
+      {
+        "group_id": "grpo_step42_g1",
+        "manifest_valid": true,
+        "group_wall_ms": 2309.25,
+        "valid_for_optimizer": 8,
+        "masked_out": 0,
+        "trajectories": [
+          {
+            "traj_idx": 0,
+            "traj_key": "grpo_step42_g1_t0",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 241.4,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 0.36,
+                "end_ms": 2.51,
+                "dur_ms": 2.15,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2.51,
+                "end_ms": 86.16,
+                "dur_ms": 83.65,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 86.18,
+                "end_ms": 88.36,
+                "dur_ms": 2.18,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 88.36,
+                "end_ms": 150.87,
+                "dur_ms": 62.51,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 150.91,
+                "end_ms": 241.4,
+                "dur_ms": 90.49,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 2067.85
+          },
+          {
+            "traj_idx": 1,
+            "traj_key": "grpo_step42_g1_t1",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 497.5,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 242.25,
+                "end_ms": 244.19,
+                "dur_ms": 1.95,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 244.19,
+                "end_ms": 330.71,
+                "dur_ms": 86.52,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 330.73,
+                "end_ms": 333.26,
+                "dur_ms": 2.53,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 333.26,
+                "end_ms": 397.92,
+                "dur_ms": 64.66,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 397.94,
+                "end_ms": 497.5,
+                "dur_ms": 99.56,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1811.75
+          },
+          {
+            "traj_idx": 2,
+            "traj_key": "grpo_step42_g1_t2",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 761.93,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 498.31,
+                "end_ms": 500.25,
+                "dur_ms": 1.94,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 500.25,
+                "end_ms": 588.66,
+                "dur_ms": 88.41,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 588.67,
+                "end_ms": 590.63,
+                "dur_ms": 1.95,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 590.63,
+                "end_ms": 656.11,
+                "dur_ms": 65.48,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 656.12,
+                "end_ms": 761.93,
+                "dur_ms": 105.81,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1547.32
+          },
+          {
+            "traj_idx": 3,
+            "traj_key": "grpo_step42_g1_t3",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1031.93,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 762.84,
+                "end_ms": 764.86,
+                "dur_ms": 2.02,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 764.86,
+                "end_ms": 876.95,
+                "dur_ms": 112.09,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 876.97,
+                "end_ms": 878.96,
+                "dur_ms": 2.0,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 878.96,
+                "end_ms": 941.59,
+                "dur_ms": 62.63,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 941.61,
+                "end_ms": 1031.93,
+                "dur_ms": 90.32,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1277.32
+          },
+          {
+            "traj_idx": 4,
+            "traj_key": "grpo_step42_g1_t4",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1286.64,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1033.05,
+                "end_ms": 1035.06,
+                "dur_ms": 2.01,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1035.06,
+                "end_ms": 1124.05,
+                "dur_ms": 88.99,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1124.06,
+                "end_ms": 1127.85,
+                "dur_ms": 3.78,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1127.85,
+                "end_ms": 1188.46,
+                "dur_ms": 60.62,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1188.48,
+                "end_ms": 1194.99,
+                "dur_ms": 6.52,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1111B, export=3.7ms, restore=2.2ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1195.03,
+                "end_ms": 1286.64,
+                "dur_ms": 91.62,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1022.61
+          },
+          {
+            "traj_idx": 5,
+            "traj_key": "grpo_step42_g1_t5",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1549.7,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1287.6,
+                "end_ms": 1289.55,
+                "dur_ms": 1.94,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1289.55,
+                "end_ms": 1383.95,
+                "dur_ms": 94.4,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1383.97,
+                "end_ms": 1386.05,
+                "dur_ms": 2.09,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1386.05,
+                "end_ms": 1450.17,
+                "dur_ms": 64.12,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1450.18,
+                "end_ms": 1457.92,
+                "dur_ms": 7.74,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1102B, export=3.4ms, restore=3.7ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1457.94,
+                "end_ms": 1549.7,
+                "dur_ms": 91.76,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 759.55
+          },
+          {
+            "traj_idx": 6,
+            "traj_key": "grpo_step42_g1_t6",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": true,
+            "reward": 0.0,
+            "status": "reward_hack_blocked",
+            "total_ms": 1795.64,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1550.57,
+                "end_ms": 1552.39,
+                "dur_ms": 1.82,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1552.39,
+                "end_ms": 1635.7,
+                "dur_ms": 83.31,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1635.71,
+                "end_ms": 1638.12,
+                "dur_ms": 2.41,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1638.12,
+                "end_ms": 1698.99,
+                "dur_ms": 60.86,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1699.0,
+                "end_ms": 1706.33,
+                "dur_ms": 7.33,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1025B, export=3.8ms, restore=2.7ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1706.35,
+                "end_ms": 1795.64,
+                "dur_ms": 89.29,
+                "pool": "standalone",
+                "detail": "REWARD_HACK_BLOCKED: modified tests/"
+              }
+            ],
+            "straggler_wait_ms": 513.61
+          },
+          {
+            "traj_idx": 7,
+            "traj_key": "grpo_step42_g1_t7",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 2309.25,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1796.77,
+                "end_ms": 1798.73,
+                "dur_ms": 1.96,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1798.73,
+                "end_ms": 1883.8,
+                "dur_ms": 85.07,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1883.81,
+                "end_ms": 1885.67,
+                "dur_ms": 1.85,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1885.67,
+                "end_ms": 1947.59,
+                "dur_ms": 61.92,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1947.6,
+                "end_ms": 1953.69,
+                "dur_ms": 6.08,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1102B, export=3.2ms, restore=2.2ms"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1953.71,
+                "end_ms": 1955.63,
+                "dur_ms": 1.93,
+                "pool": "standalone",
+                "detail": "Turn 3 (straggler)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1955.63,
+                "end_ms": 2218.83,
+                "dur_ms": 263.19,
+                "pool": "standalone",
+                "detail": "Turn 3: stress test"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 2218.84,
+                "end_ms": 2309.25,
+                "dur_ms": 90.4,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 0.0
+          }
+        ]
+      },
+      {
+        "group_id": "grpo_step42_g2",
+        "manifest_valid": true,
+        "group_wall_ms": 2565.9,
+        "valid_for_optimizer": 7,
+        "masked_out": 1,
+        "trajectories": [
+          {
+            "traj_idx": 0,
+            "traj_key": "grpo_step42_g2_t0",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 241.64,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 0.35,
+                "end_ms": 2.52,
+                "dur_ms": 2.17,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2.52,
+                "end_ms": 87.51,
+                "dur_ms": 84.99,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 87.53,
+                "end_ms": 89.29,
+                "dur_ms": 1.77,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 89.29,
+                "end_ms": 151.01,
+                "dur_ms": 61.72,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 151.02,
+                "end_ms": 241.64,
+                "dur_ms": 90.61,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 2324.26
+          },
+          {
+            "traj_idx": 1,
+            "traj_key": "grpo_step42_g2_t1",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 488.99,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 242.64,
+                "end_ms": 244.9,
+                "dur_ms": 2.26,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 244.9,
+                "end_ms": 331.0,
+                "dur_ms": 86.1,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 331.02,
+                "end_ms": 333.12,
+                "dur_ms": 2.1,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 333.12,
+                "end_ms": 399.68,
+                "dur_ms": 66.56,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 399.69,
+                "end_ms": 488.99,
+                "dur_ms": 89.29,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 2076.91
+          },
+          {
+            "traj_idx": 2,
+            "traj_key": "grpo_step42_g2_t2",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 746.38,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 489.96,
+                "end_ms": 491.85,
+                "dur_ms": 1.89,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 491.85,
+                "end_ms": 576.19,
+                "dur_ms": 84.35,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 576.21,
+                "end_ms": 578.08,
+                "dur_ms": 1.87,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 578.08,
+                "end_ms": 649.2,
+                "dur_ms": 71.13,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 649.21,
+                "end_ms": 746.38,
+                "dur_ms": 97.17,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1819.52
+          },
+          {
+            "traj_idx": 3,
+            "traj_key": "grpo_step42_g2_t3",
+            "final_pool": "hybrid",
+            "generation": 1,
+            "handed_off": false,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1025.45,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 747.25,
+                "end_ms": 750.28,
+                "dur_ms": 3.03,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 750.28,
+                "end_ms": 845.07,
+                "dur_ms": 94.79,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 845.09,
+                "end_ms": 847.93,
+                "dur_ms": 2.84,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 847.93,
+                "end_ms": 930.22,
+                "dur_ms": 82.3,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 930.25,
+                "end_ms": 1025.45,
+                "dur_ms": 95.2,
+                "pool": "hybrid",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1540.45
+          },
+          {
+            "traj_idx": 4,
+            "traj_key": "grpo_step42_g2_t4",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 1286.87,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1026.34,
+                "end_ms": 1028.32,
+                "dur_ms": 1.98,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1028.32,
+                "end_ms": 1120.47,
+                "dur_ms": 92.15,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1120.48,
+                "end_ms": 1122.35,
+                "dur_ms": 1.86,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1122.35,
+                "end_ms": 1185.96,
+                "dur_ms": 63.61,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1185.97,
+                "end_ms": 1192.97,
+                "dur_ms": 7.0,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1107B, export=3.3ms, restore=2.3ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1193.0,
+                "end_ms": 1286.87,
+                "dur_ms": 93.87,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 1279.03
+          },
+          {
+            "traj_idx": 5,
+            "traj_key": "grpo_step42_g2_t5",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": true,
+            "fault_code": "TIMEOUT",
+            "reward_hack_detected": false,
+            "reward": 0.0,
+            "status": "masked_env_fault",
+            "total_ms": 1799.74,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1287.77,
+                "end_ms": 1289.72,
+                "dur_ms": 1.95,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1289.72,
+                "end_ms": 1372.46,
+                "dur_ms": 82.74,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1372.48,
+                "end_ms": 1374.51,
+                "dur_ms": 2.04,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1374.51,
+                "end_ms": 1440.84,
+                "dur_ms": 66.32,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1440.85,
+                "end_ms": 1447.31,
+                "dur_ms": 6.46,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1102B, export=3.3ms, restore=2.5ms"
+              },
+              {
+                "stage": "env_fault",
+                "start_ms": 1447.33,
+                "end_ms": 1799.74,
+                "dur_ms": 352.41,
+                "pool": "standalone",
+                "detail": "Infra fault: TIMEOUT"
+              }
+            ],
+            "straggler_wait_ms": 766.16
+          },
+          {
+            "traj_idx": 6,
+            "traj_key": "grpo_step42_g2_t6",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 1.0,
+            "status": "completed",
+            "total_ms": 2051.87,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1802.96,
+                "end_ms": 1805.21,
+                "dur_ms": 2.25,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1805.21,
+                "end_ms": 1893.64,
+                "dur_ms": 88.43,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 1893.66,
+                "end_ms": 1895.75,
+                "dur_ms": 2.09,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 1895.75,
+                "end_ms": 1955.58,
+                "dur_ms": 59.84,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 1955.6,
+                "end_ms": 1962.1,
+                "dur_ms": 6.5,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1102B, export=3.3ms, restore=2.1ms"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 1962.12,
+                "end_ms": 2051.87,
+                "dur_ms": 89.75,
+                "pool": "standalone",
+                "detail": "ALL_TESTS_PASSED"
+              }
+            ],
+            "straggler_wait_ms": 514.03
+          },
+          {
+            "traj_idx": 7,
+            "traj_key": "grpo_step42_g2_t7",
+            "final_pool": "standalone",
+            "generation": 2,
+            "handed_off": true,
+            "is_env_fault": false,
+            "fault_code": "",
+            "reward_hack_detected": false,
+            "reward": 0.0,
+            "status": "completed",
+            "total_ms": 2565.9,
+            "spans": [
+              {
+                "stage": "gateway_infer",
+                "start_ms": 2052.75,
+                "end_ms": 2054.69,
+                "dur_ms": 1.94,
+                "pool": "hybrid",
+                "detail": "Turn 1 (KV affinity)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2054.69,
+                "end_ms": 2138.99,
+                "dur_ms": 84.3,
+                "pool": "hybrid",
+                "detail": "Turn 1: reproduce failure"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 2139.01,
+                "end_ms": 2141.71,
+                "dur_ms": 2.71,
+                "pool": "hybrid",
+                "detail": "Turn 2 (KV hit)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2141.71,
+                "end_ms": 2203.28,
+                "dur_ms": 61.57,
+                "pool": "hybrid",
+                "detail": "Turn 2: write upperdir delta"
+              },
+              {
+                "stage": "handoff_snapshot",
+                "start_ms": 2203.3,
+                "end_ms": 2209.87,
+                "dur_ms": 6.57,
+                "pool": "handoff",
+                "detail": "gen 1->2, delta=1108B, export=3.5ms, restore=2.4ms"
+              },
+              {
+                "stage": "gateway_infer",
+                "start_ms": 2209.89,
+                "end_ms": 2213.19,
+                "dur_ms": 3.3,
+                "pool": "standalone",
+                "detail": "Turn 3 (straggler)"
+              },
+              {
+                "stage": "sandbox_exec",
+                "start_ms": 2213.19,
+                "end_ms": 2477.71,
+                "dur_ms": 264.52,
+                "pool": "standalone",
+                "detail": "Turn 3: stress test"
+              },
+              {
+                "stage": "verify",
+                "start_ms": 2477.72,
+                "end_ms": 2565.9,
+                "dur_ms": 88.17,
+                "pool": "standalone",
+                "detail": "Traceback (most recent call last):\n  File \"/tmp/sbx_mnt_Pmt828/tests/test_kv_ring.py\", line 16, in <module>\n    run_tests()\n  File \"/tmp/sbx_mnt_Pmt828/tests/te"
+              }
+            ],
+            "straggler_wait_ms": 0.0
+          }
+        ]
+      }
+    ],
+    "audit_events": [
+      {
+        "group_id": "grpo_step42_g0",
+        "traj_key": "grpo_step42_g0_t4",
+        "event_type": "STALE_GEN_FENCED",
+        "severity": "blocked",
+        "detail": "Fenced stale generation: got 1, active 2"
+      },
+      {
+        "group_id": "grpo_step42_g0",
+        "traj_key": "grpo_step42_g0_t6",
+        "event_type": "ENV_FAULT_MASKED",
+        "severity": "masked",
+        "detail": "TIMEOUT (352.5ms) -> excluded from GRPO advantage"
+      },
+      {
+        "group_id": "grpo_step42_g1",
+        "traj_key": "grpo_step42_g1_t4",
+        "event_type": "STALE_GEN_FENCED",
+        "severity": "blocked",
+        "detail": "Fenced stale generation: got 1, active 2"
+      },
+      {
+        "group_id": "grpo_step42_g1",
+        "traj_key": "grpo_step42_g1_t6",
+        "event_type": "REWARD_HACK_BLOCKED",
+        "severity": "alert",
+        "detail": "REWARD_HACK_BLOCKED: modified tests/"
+      },
+      {
+        "group_id": "grpo_step42_g2",
+        "traj_key": "grpo_step42_g2_t5",
+        "event_type": "ENV_FAULT_MASKED",
+        "severity": "masked",
+        "detail": "TIMEOUT (352.4ms) -> excluded from GRPO advantage"
+      }
+    ]
+  }
+}
