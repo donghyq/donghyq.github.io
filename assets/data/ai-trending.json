@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T18:30:33.035936+00:00Z",
+  "generated_at": "2026-12-17T14:43:31.348004+00:00Z",
   "lookback_days": 30,
-  "digest": "过去 30 天，共追踪到 23 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
+  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Python, TypeScript, Rust）和 15 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
   "categories": [
     {
       "id": "agent-tools",
@@ -12,53 +12,53 @@
           "name": "NousResearch/hermes-agent",
           "url": "https://github.com/NousResearch/hermes-agent",
           "description": "The agent that grows with you",
-          "summary_zh": "Python 编写的可随你共同成长的 AI Agent 框架，让智能体持续学习进化而非一次性配置",
-          "stars": 273472,
-          "forks": 62682,
+          "summary_zh": "随你成长的 Python AI Agent 框架，让智能体能力持续演进而非一次性配置",
+          "stars": 273789,
+          "forks": 62493,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 3788
+          "stars_period": 4237
         },
         {
           "name": "DietrichGebert/ponytail",
           "url": "https://github.com/DietrichGebert/ponytail",
           "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
-          "summary_zh": "让 AI 编码 Agent 像最懒的资深工程师一样思考，用不写代码来减少冗余实现",
-          "stars": 214551,
-          "forks": 12750,
+          "summary_zh": "让 AI 编码 Agent 像最懒的资深工程师一样思考，用不写代码的哲学减少冗余实现",
+          "stars": 215167,
+          "forks": 12606,
           "language": "JavaScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 6805
-        },
-        {
-          "name": "Shubhamsaboo/awesome-llm-apps",
-          "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-          "description": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
-          "summary_zh": "汇集100多个免费开源的AI Agent、Agent技能与RAG应用，Python实现，拿来即用",
-          "stars": 148266,
-          "forks": 21898,
-          "language": "Python",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 1012
+          "stars_period": 7014
         },
         {
           "name": "garrytan/gstack",
           "url": "https://github.com/garrytan/gstack",
           "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding",
           "summary_zh": "为 Claude Code 等编码 Agent 提供代码审查、QA、破坏性命令防护和自带证据的 PR，让 Agent 写的代码可信可交付",
-          "stars": 144341,
-          "forks": 21432,
+          "stars": 144564,
+          "forks": 21449,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1378
+          "stars_period": 1437
+        },
+        {
+          "name": "openai/codex",
+          "url": "https://github.com/openai/codex",
+          "description": "Coding agent that runs in your terminal",
+          "summary_zh": "OpenAI 官方开源的终端编码 Agent，用 Rust 打造，直接在命令行里完成代码读写与任务执行",
+          "stars": 138911,
+          "forks": 21974,
+          "language": "Rust",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 1215
         }
       ]
     },
@@ -71,48 +71,35 @@
           "name": "KeygraphHQ/shannon",
           "url": "https://github.com/KeygraphHQ/shannon",
           "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove",
-          "summary_zh": "AI 渗透测试工具，分析源码定位攻击面并执行真实漏洞利用，上线前验证 Web 与 API 安全",
-          "stars": 54611,
-          "forks": 6682,
+          "summary_zh": "AI 渗透测试工具，分析源码定位攻击面并执行真实漏洞利用，上线前验证 Web 应用与 API 安全",
+          "stars": 54705,
+          "forks": 6433,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1664
-        },
-        {
-          "name": "honojs/hono",
-          "url": "https://github.com/honojs/hono",
-          "description": "Web framework built on Web Standards",
-          "summary_zh": "基于 Web 标准构建的轻量 TypeScript Web 框架，可跨运行时部署，兼顾极致性能与开发体验",
-          "stars": 33393,
-          "forks": 1596,
-          "language": "TypeScript",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 135
+          "stars_period": 1798
         },
         {
           "name": "longbridge/nsh",
           "url": "https://github.com/longbridge/nsh",
           "description": "Native Shell is a native UI framework for iOS, Android, macOS, Windows, Linux and the web, built in Rust.",
-          "summary_zh": "用 Rust 打造的原生 UI 框架，一套代码同时覆盖 iOS、Android、macOS、Windows、Linux 与 Web 六大平台",
-          "stars": 4783,
-          "forks": 408,
+          "summary_zh": "用 Rust 打造的原生 UI 框架，一套代码同时覆盖 iOS、Android、macOS、Windows、Linux 和 Web 六大平台",
+          "stars": 4898,
+          "forks": 421,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 480
+          "stars_period": 509
         },
         {
           "name": "StanislavV01/pdfctx",
           "url": "https://github.com/StanislavV01/pdfctx",
           "description": "Document retrieval for AI agents (PDF, Word, PowerPoint, HTML). Same FinanceBench accuracy as PageIndex (97%) with no LLM at indexing; local MCP serve",
-          "summary_zh": "为 AI Agent 提供 PDF、Word、PPT、HTML 文档检索，索引无需 LLM，精度达 97%，本地 MCP 服务约 50 毫秒响应",
-          "stars": 638,
-          "forks": 5,
+          "summary_zh": "为 AI Agent 提供多格式文档检索，索引无需 LLM 即可达 97% 准确率，本地 MCP 服务约 50 毫秒响应",
+          "stars": 728,
+          "forks": 7,
           "language": "Python",
           "topics": [
             "agents",
@@ -125,6 +112,26 @@
           "created_at": "2026-11-27T01:20:32Z",
           "source": "search",
           "stars_period": 0
+        },
+        {
+          "name": "abundantbeing/sourcebook",
+          "url": "https://github.com/abundantbeing/sourcebook",
+          "description": "SourceBook: source-grounded research notebooks, hybrid retrieval, Claim Ledger, and 8-format interactive Studio for Hermes Desktop.",
+          "summary_zh": "为 Hermes Desktop 打造的溯源研究笔记本，融合混合检索与 Claim Ledger 引证账本，支持 8 种格式交互式 Studio",
+          "stars": 107,
+          "forks": 3,
+          "language": "JavaScript",
+          "topics": [
+            "audio-overview",
+            "citations",
+            "hermes-desktop",
+            "hermes-plugin",
+            "rag",
+            "research-notebook"
+          ],
+          "created_at": "2026-11-24T00:50:55Z",
+          "source": "search",
+          "stars_period": 0
         }
       ]
     },
@@ -134,56 +141,63 @@
       "desc": "压缩、转换、整理输入，降低 Token 成本，加速推理",
       "repos": [
         {
-          "name": "vllm-project/vllm",
-          "url": "https://github.com/vllm-project/vllm",
-          "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
-          "summary_zh": "高吞吐、省显存的大模型推理与服务引擎，用 PagedAttention 显著提升吞吐并降低显存占用",
-          "stars": 98956,
-          "forks": 26328,
-          "language": "Python",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 521
-        },
-        {
           "name": "unslothai/unsloth",
           "url": "https://github.com/unslothai/unsloth",
           "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
-          "summary_zh": "本地运行与训练大模型和扩散模型的加速工具，支持 GGUF、MLX 及 Qwen、DeepSeek、Gemma、FLUX 等主流模型",
-          "stars": 84356,
-          "forks": 7960,
+          "summary_zh": "本地运行与训练大模型和扩散模型的开源工具，支持 GGUF、MLX 及 Qwen4、DeepSeek 等主流模型",
+          "stars": 84434,
+          "forks": 7908,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1846
+          "stars_period": 1648
         },
         {
           "name": "magnitudedev/magnitude",
           "url": "https://github.com/magnitudedev/magnitude",
           "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, A",
-          "summary_zh": "用 Rust 写的开源推理引擎，把模型分散到 GPU、内存和 SSD 上，让普通 Mac 和 PC 也能跑大模型，兼容 Apple Silicon、NVIDIA、AMD、Intel 甚至纯 CPU",
-          "stars": 21054,
-          "forks": 1737,
+          "summary_zh": "用 Rust 写的开源推理引擎，把模型分散到 GPU、内存和 SSD 上，让普通 Mac 和 PC 也能跑大模型",
+          "stars": 21556,
+          "forks": 1761,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 7804
+          "stars_period": 6972
         },
         {
           "name": "jesdga95/basalt",
           "url": "https://github.com/jesdga95/basalt",
           "description": "Local inference engine optimized for NVIDIA Blackwell",
-          "summary_zh": "专为 NVIDIA Blackwell 架构优化的 C++ 本地推理引擎，让新一代显卡跑本地大模型更高效",
-          "stars": 7656,
-          "forks": 1261,
+          "summary_zh": "专为 NVIDIA Blackwell 优化的 C++ 本地推理引擎，让新架构显卡上的大模型推理更高效",
+          "stars": 7899,
+          "forks": 1263,
           "language": "C++",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2937
+          "stars_period": 2714
+        },
+        {
+          "name": "51bodila/all-uncensored-ai",
+          "url": "https://github.com/51bodila/all-uncensored-ai",
+          "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, ",
+          "summary_zh": "一条命令自动检测设备并挑选最优模型，在 Ollama 中安装调优，让电脑或手机拥有免费离线的无审查本地 AI",
+          "stars": 7270,
+          "forks": 757,
+          "language": "Python",
+          "topics": [
+            "abliterated",
+            "cli",
+            "gguf",
+            "llm",
+            "local-ai",
+            "local-llm"
+          ],
+          "created_at": "2026-12-10T16:25:28Z",
+          "source": "search",
+          "stars_period": 0
         }
       ]
     },
@@ -196,20 +210,53 @@
           "name": "MiniMax-AI/minimax-code",
           "url": "https://github.com/MiniMax-AI/minimax-code",
           "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
-          "summary_zh": "TypeScript 编写的 AI 编码工具，在成本与注意力约束下交付智能，兼顾效率与质量",
-          "stars": 3668,
-          "forks": 442,
+          "summary_zh": "面向成本与注意力受限场景的 TypeScript 智能编码工具，在资源约束下兼顾智能与效率",
+          "stars": 3741,
+          "forks": 441,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1218
+          "stars_period": 1071
+        },
+        {
+          "name": "future-agi/future-agi",
+          "url": "https://github.com/future-agi/future-agi",
+          "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Ga",
+          "summary_zh": "开源端到端 LLM 与 AI Agent 评估观测平台，集追踪、评测、模拟、数据集、网关与护栏于一体，支持自托管",
+          "stars": 2998,
+          "forks": 765,
+          "language": "Python",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 660
+        },
+        {
+          "name": "nmjfry/active-vision-transformers",
+          "url": "https://github.com/nmjfry/active-vision-transformers",
+          "description": "Active Vision Transformers 👁️ foveated ViTs with persistent memory. Up to 10x fewer FLOPs, runs DINOv3-B at up to 90fps on iPhone 13. Pretrained model",
+          "summary_zh": "用中央凹视觉与持久记忆改造 ViT，FLOPs 最高降 10 倍，iPhone 13 上跑 DINOv3-B 达 90fps",
+          "stars": 164,
+          "forks": 8,
+          "language": "Python",
+          "topics": [
+            "active-vision",
+            "computer-vision",
+            "dinov3",
+            "edge-ai",
+            "foveation",
+            "pytorch"
+          ],
+          "created_at": "2026-11-28T14:36:15Z",
+          "source": "search",
+          "stars_period": 0
         },
         {
           "name": "Ndarrr07/pro-llm-api-hub",
           "url": "https://github.com/Ndarrr07/pro-llm-api-hub",
           "description": "Pro LLM API Hub: Structured Dataset of Large Language Model Interfaces",
-          "summary_zh": "结构化整理大模型 API 接口的数据集，帮开发者快速找到免费可用的 LLM 接口",
+          "summary_zh": "汇集大模型 API 接口的结构化数据集，为开发者提供免费 API 清单与选型参考",
           "stars": 163,
           "forks": 0,
           "language": "HTML",
@@ -224,26 +271,6 @@
           "created_at": "2026-11-26T23:24:29Z",
           "source": "search",
           "stars_period": 0
-        },
-        {
-          "name": "nmjfry/active-vision-transformers",
-          "url": "https://github.com/nmjfry/active-vision-transformers",
-          "description": "Active Vision Transformers 👁️ foveated ViTs with persistent memory. Up to 10x fewer FLOPs, runs DINOv3-B at up to 90fps on iPhone 13. Pretrained model",
-          "summary_zh": "带持久记忆的注视点视觉 Transformer，FLOPs 最高降 10 倍，iPhone 13 上跑 DINOv3-B 达 90fps",
-          "stars": 163,
-          "forks": 8,
-          "language": "Python",
-          "topics": [
-            "active-vision",
-            "computer-vision",
-            "dinov3",
-            "edge-ai",
-            "foveation",
-            "pytorch"
-          ],
-          "created_at": "2026-11-28T14:36:15Z",
-          "source": "search",
-          "stars_period": 0
         }
       ]
     },
@@ -253,56 +280,56 @@
       "desc": "面向终端用户的 AI 应用、UI 组件、聊天界面",
       "repos": [
         {
-          "name": "rustdesk/rustdesk",
-          "url": "https://github.com/rustdesk/rustdesk",
-          "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
-          "summary_zh": "用 Rust 打造的开源远程桌面工具，支持自托管部署，可作为 TeamViewer 的免费替代方案",
-          "stars": 135787,
-          "forks": 22381,
-          "language": "Rust",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 1647
-        },
-        {
           "name": "heygen-com/hyperframes",
           "url": "https://github.com/heygen-com/hyperframes",
           "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render ",
-          "summary_zh": "HeyGen 开源的 AI 视频编辑器，用 HTML 写视频、渲染成 MP4，支持 Claude Code 等 Agent 直接剪辑和重制素材",
-          "stars": 108259,
-          "forks": 10196,
+          "summary_zh": "HeyGen 开源 AI 视频编辑器，写 HTML 即可渲染 MP4，支持用 Claude Code 或 Codex 剪辑与重制任意视频",
+          "stars": 109441,
+          "forks": 10193,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 9046
+          "stars_period": 10291
+        },
+        {
+          "name": "Ray-lea/Argus",
+          "url": "https://github.com/Ray-lea/Argus",
+          "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
+          "summary_zh": "用 Rust 和 GPUI Kit 打造的现代 Windows 任务管理器，以原生高性能界面替代系统自带工具",
+          "stars": 23954,
+          "forks": 810,
+          "language": "Rust",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 12194
         },
         {
           "name": "longbridge/gpui-kit",
           "url": "https://github.com/longbridge/gpui-kit",
           "description": "Rust GUI components for building fantastic cross-platform desktop application by using GPUI.",
           "summary_zh": "基于 GPUI 的 Rust 跨平台桌面 GUI 组件库，让开发者用一套组件快速构建高性能桌面应用",
-          "stars": 23069,
-          "forks": 1446,
+          "stars": 23245,
+          "forks": 1455,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 845
+          "stars_period": 933
         },
         {
-          "name": "Ray-lea/Argus",
-          "url": "https://github.com/Ray-lea/Argus",
-          "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-          "summary_zh": "用 Rust 和 GPUI Kit 打造的现代 Windows 任务管理器，以原生高性能替代系统自带工具",
-          "stars": 22785,
-          "forks": 775,
-          "language": "Rust",
+          "name": "ethanplusai/sellbird",
+          "url": "https://github.com/ethanplusai/sellbird",
+          "description": "Sellbird (formerly Harvey): the open-source outreach platform that runs on your Claude or ChatGPT plan. Finds companies and decision makers, verifies ",
+          "summary_zh": "基于 Claude 或 ChatGPT 计划运行的开源外联平台，自动找公司决策人、验证邮箱并撰写发送个性化冷邮件",
+          "stars": 11692,
+          "forks": 2296,
+          "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 11684
+          "stars_period": 2098
         }
       ]
     },
@@ -315,53 +342,53 @@
           "name": "openclaw/openclaw",
           "url": "https://github.com/openclaw/openclaw",
           "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞",
-          "summary_zh": "跨平台 AI 执行代理，能在任意操作系统上真正动手完成任务，而非只聊天",
-          "stars": 396307,
-          "forks": 83224,
+          "summary_zh": "跨平台 AI 执行代理，能在任意操作系统上真正动手完成任务，以龙虾式独特架构实现自动化操作",
+          "stars": 396351,
+          "forks": 83233,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 801
+          "stars_period": 798
         },
         {
           "name": "stablyai/orca",
           "url": "https://github.com/stablyai/orca",
           "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
-          "summary_zh": "用自有订阅批量运行 Claude Code、Codex 等机器人舰队，支持桌面、移动与远程运行时",
-          "stars": 188427,
-          "forks": 12158,
+          "summary_zh": "用自有订阅批量运行 Claude Code、Codex 等机器人，支持桌面、移动端与远程运行时",
+          "stars": 191164,
+          "forks": 12331,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 19879
+          "stars_period": 19863
         },
         {
           "name": "ruvnet/RuView",
           "url": "https://github.com/ruvnet/RuView",
           "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel ",
           "summary_zh": "用普通 WiFi 信号实现实时空间感知、生命体征监测与存在检测，全程无需任何视频画面",
-          "stars": 107560,
-          "forks": 14011,
+          "stars": 107627,
+          "forks": 14021,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 991
+          "stars_period": 999
         },
         {
           "name": "shiyu-coder/Kronos",
           "url": "https://github.com/shiyu-coder/Kronos",
           "description": "Kronos: A Foundation Model for the Language of Financial Markets",
-          "summary_zh": "用基础模型读懂金融市场语言，把行情数据当文本建模，为量化预测提供通用底座",
-          "stars": 49695,
-          "forks": 8314,
+          "summary_zh": "用基础模型理解金融市场语言，把行情数据当文本建模，为量化分析提供统一预训练底座",
+          "stars": 49963,
+          "forks": 8204,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 819
+          "stars_period": 1074
         }
       ]
     }
@@ -372,38 +399,54 @@
       "name": "🧠 LLM 推理与优化",
       "papers": [
         {
-          "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
-          "url": "http://arxiv.org/abs/2612.25139v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25139v1",
-          "abstract": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights sep",
-          "summary_zh": "提出对冻结扩散Transformer一次性剪枝以适配任意计算预算的方法，避免逐稀疏度重训，显著降低多预算部署成本",
+          "title": "Prior Beliefs about Causal Structure: On the Consequences of Assuming Exchangeability",
+          "url": "http://arxiv.org/abs/2612.27143v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27143v1",
+          "abstract": "In Bayesian nonparametric inference, an agent may choose a prior over causal graphs on the grounds of symmetry and full support without having considered what probabilities she wishes to assign to par",
+          "summary_zh": "揭示仅凭对称性与全支撑假设选择因果图先验会预先决定特定因果主张概率，量化了可交换性假设对因果推断的隐性约束",
           "authors": [
-            "Walter Simoncini",
-            "Dheeraj Varghese",
-            "Pedro M. P. Curvo"
+            "Mauricio Gonzalez-Soto"
+          ],
+          "categories": [
+            "math.ST",
+            "cs.AI",
+            "stat.ME"
+          ],
+          "published": "2026-12-16T18:31:25Z"
+        },
+        {
+          "title": "CARI: Chain-Aware Recursive Induction Towards Coherent Multi-Step Visual Reasoning",
+          "url": "http://arxiv.org/abs/2612.27114v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27114v1",
+          "abstract": "Prevailing Abstract Visual Reasoning (AVR) benchmarks rely on single-step dependencies, often reducing to superficial pattern matching. To address this, we introduce Chain-of-Abstract Visual Reasoning",
+          "summary_zh": "提出链式抽象视觉推理基准CAVR与链感知递归归纳方法CARI，将单步模式匹配升级为多步规则传播推理",
+          "authors": [
+            "Chengtai Li",
+            "Huiwen Chen",
+            "Jianfeng Ren"
           ],
           "categories": [
             "cs.CV",
-            "cs.LG"
+            "cs.AI"
           ],
-          "published": "2026-12-15T18:58:23Z"
+          "published": "2026-12-16T18:20:30Z"
         },
         {
-          "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
-          "url": "http://arxiv.org/abs/2612.25078v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25078v1",
-          "abstract": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates chan",
-          "summary_zh": "研究LLM服务延迟估计在训练数据分布外场景下的误差变化，揭示GPU、模型或部署配置偏离训练数据时估计误差的演变规律",
+          "title": "Feature Selection for Trajectory Inference",
+          "url": "http://arxiv.org/abs/2612.27113v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27113v1",
+          "abstract": "Many high-stakes prediction problems produce an output that is not a single number but a trajectory, such as the recovery curve of a patient, the movement of the stock market, or the progression of th",
+          "summary_zh": "提出面向轨迹推断的分组特征选择方法，从含噪分组特征中识别少数关键信号以提升高维轨迹预测准确性",
           "authors": [
-            "Yasmin Moslem",
-            "John D. Kelleher"
+            "Jing Wang",
+            "Jie Shen",
+            "Sayantan Kumar"
           ],
           "categories": [
-            "cs.PF",
-            "cs.DC",
-            "cs.LG"
+            "cs.LG",
+            "stat.ML"
           ],
-          "published": "2026-12-15T18:38:29Z"
+          "published": "2026-12-16T18:19:47Z"
         }
       ]
     },
@@ -412,54 +455,56 @@
       "name": "🔍 RAG 与检索增强",
       "papers": [
         {
-          "title": "Hearing Notes, Missing Melodies: Why Frontier Audio Models Need Relational Pitch Geometry",
-          "url": "http://arxiv.org/abs/2612.25128v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25128v1",
-          "abstract": "Audio language models can now name single musical notes and tell which of two notes is higher. Yet their relative pitch, the intervals and chords that make up melody and harmony, lags far behind. We a",
-          "summary_zh": "指出前沿音频模型相对音高能力落后的结构性瓶颈在于音频词元未暴露对数频率的平移对称性，主张引入关系音高几何以弥补旋律与和声建模缺陷",
+          "title": "Data-Free Training of Neural Network Subgrid-Scale Models via Online Optimization of the Germano Identity",
+          "url": "http://arxiv.org/abs/2612.27198v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27198v1",
+          "abstract": "This paper works towards addressing two challenges in large-eddy simulation (LES) subgrid-scale (SGS) modeling: (i) how to scale machine learning (ML) SGS models to high Reynolds numbers when generati",
+          "summary_zh": "提出通过在线优化Germano恒等式实现神经网络亚格子模型的无数据训练，无需DNS数据即可将机器学习模型扩展至高雷诺数LES模拟",
           "authors": [
-            "Haochen Luo Qi Liu"
+            "Tom Hickling",
+            "Justin Sirignano",
+            "Jonathan MacArt"
           ],
           "categories": [
-            "cs.SD",
-            "cs.AI",
-            "cs.CL"
+            "physics.flu-dyn",
+            "cs.LG"
           ],
-          "published": "2026-12-15T18:56:04Z"
+          "published": "2026-12-16T18:53:39Z"
         },
         {
-          "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
-          "url": "http://arxiv.org/abs/2612.25099v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25099v1",
-          "abstract": "Clinical practice guidelines require repeated evidence retrieval, screening, appraisal, synthesis, recommendation formulation, and document preparation. Large language models may reduce drafting burde",
-          "summary_zh": "提出面向临床实践指南起草的智能体工作流CPGLM，引入最小重要差异上下文，实现证据检索筛选评价综合与推荐生成的全流程协同",
+          "title": "Conformal Prediction Under Calibration Data Leakage in Language Models",
+          "url": "http://arxiv.org/abs/2612.27189v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27189v1",
+          "abstract": "Conformal prediction is increasingly used to quantify uncertainty in language models. Its reliability, however, can be compromised when examples used for calibration have already been encountered duri",
+          "summary_zh": "揭示校准数据泄漏会破坏语言模型共形预测覆盖率，并提出量化泄漏影响与修正覆盖偏差的方法",
           "authors": [
-            "Xuan Zhong Feng",
-            "Keying Lyu",
-            "Anas H. Alzahrani"
+            "Renjitha Kulavil",
+            "Hari Prasad"
           ],
           "categories": [
-            "cs.AI"
-          ],
-          "published": "2026-12-15T18:44:49Z"
-        },
-        {
-          "title": "Pattern Storage and Retrieval in CA3-Inspired Spiking Neural Networks at Reduced Scales",
-          "url": "http://arxiv.org/abs/2612.25084v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25084v1",
-          "abstract": "Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks.",
-          "summary_zh": "提出受海马CA3启发的循环兴奋脉冲神经网络，在缩减规模下实现稳定模式存储与补全，揭示关键回路特征",
-          "authors": [
-            "Ribka Tiruneh",
-            "Joseph A. Kilgore",
-            "Gina C. Adam"
-          ],
-          "categories": [
-            "cs.NE",
+            "cs.CL",
             "cs.AI",
             "cs.LG"
           ],
-          "published": "2026-12-15T18:42:20Z"
+          "published": "2026-12-16T18:51:33Z"
+        },
+        {
+          "title": "Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels",
+          "url": "http://arxiv.org/abs/2612.27149v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27149v1",
+          "abstract": "Medical researchers rely heavily on case reports for tracking rare diseases. These documents are the richest resources for applications such as finding early drug side effects, yet manual annotation o",
+          "summary_zh": "提出预测驱动语料挖掘框架，利用大模型预测结合覆盖有效统计，从稀缺标注中实现大规模可靠分析",
+          "authors": [
+            "Jing Wang",
+            "Jie Shen",
+            "Amar Sra"
+          ],
+          "categories": [
+            "cs.LG",
+            "cs.CL",
+            "stat.ML"
+          ],
+          "published": "2026-12-16T18:34:52Z"
         }
       ]
     },
@@ -468,53 +513,56 @@
       "name": "🤖 Agent 与规划",
       "papers": [
         {
-          "title": "The Case for Machine Cognition",
-          "url": "http://arxiv.org/abs/2612.25135v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25135v1",
-          "abstract": "Learnt artificial systems now display capabilities that invite cognitive description (analogy, planning, apparent theory of mind) alongside failures that no human or animal would show. Research on the",
-          "summary_zh": "提出机器认知研究框架，跨机器学习心理学神经科学语言学哲学整合分析AI认知能力与类人失败模式",
+          "title": "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development",
+          "url": "http://arxiv.org/abs/2612.27214v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27214v1",
+          "abstract": "Frontier AI companies are increasingly using AIs to build AIs, a process known as recursive self-improvement (RSI). RSI is widely viewed as a risky process that could rapidly slip out of control, with",
+          "summary_zh": "提出评估AI能否被信任参与AI研发的基准框架，量化递归自我改进中的失控风险与安全边界",
           "authors": [
-            "Adrian de Wynter",
-            "Mervat Abassy",
-            "Dominika Agnieszka Długosz"
+            "Mantas Mazeika",
+            "Addison J. Wu",
+            "Richard Ren"
           ],
           "categories": [
+            "cs.LG",
             "cs.AI",
             "cs.CL"
           ],
-          "published": "2026-12-15T18:57:25Z"
+          "published": "2026-12-16T18:58:06Z"
         },
         {
-          "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
-          "url": "http://arxiv.org/abs/2612.25122v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25122v1",
-          "abstract": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). Ho",
-          "summary_zh": "提出面向具身智能体递归自我改进的基准测试，揭示重复任务成功率上升可能源于轨迹记忆而非真正能力提升",
+          "title": "Unit Tests for Circuit Boards: Closing the Feedback Loop for AI Hardware Design",
+          "url": "http://arxiv.org/abs/2612.27211v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27211v1",
+          "abstract": "AI agents can design circuit boards, but they have no unit tests to check their own edits. Design-rule checks cover only the fabricator's geometry rules, not the limits in each part's datasheet, so vi",
+          "summary_zh": "提出PCBUnit测试框架，将元器件数据手册限制转化为可执行单元测试，为AI电路板设计建立闭环反馈，提前拦截违规",
           "authors": [
-            "Weiye Hu",
-            "Baijun Chen",
-            "Zhangzheng Tu"
+            "Ruirong Huang",
+            "Zhe Ou",
+            "Jienan Chen"
           ],
           "categories": [
-            "cs.RO",
-            "cs.AI"
+            "cs.AI",
+            "cs.AR",
+            "cs.SE"
           ],
-          "published": "2026-12-15T18:54:04Z"
+          "published": "2026-12-16T18:56:23Z"
         },
         {
-          "title": "Computing, or Even Approximating, Planning Width Is Hard, Really",
-          "url": "http://arxiv.org/abs/2612.25088v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25088v1",
-          "abstract": "Given an instance of a STRIPS planning problem, one can capture its difficulty for width-based search in a single number, its planning width. Recently, Song et al. (ICAPS 2026) showed that deciding wh",
-          "summary_zh": "证明判定规划宽度是否不超过给定阈值在一般情况下是PSPACE完全的，并揭示其近似计算同样困难，深化了宽度搜索复杂度认识",
+          "title": "Object-side Representation Engineering: Social Representations and their Function in Large Language Models",
+          "url": "http://arxiv.org/abs/2612.27167v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27167v1",
+          "abstract": "Large language models increasingly interact with humans and other AI agents, raising concerns for multi-agent safety. Yet little is known about how they internally represent their social counterparts ",
+          "summary_zh": "提出对象侧表征工程方法，揭示大模型内部如何表征社交对象及其对多智能体行为的影响",
           "authors": [
-            "Andrzej Kaczmarczyk",
-            "Šimon Schierreich"
+            "Jiaxing Wu",
+            "Wenqi Zhang",
+            "Yucheng Wang"
           ],
           "categories": [
-            "cs.AI"
+            "cs.CL"
           ],
-          "published": "2026-12-15T18:42:45Z"
+          "published": "2026-12-16T18:43:22Z"
         }
       ]
     },
@@ -523,55 +571,56 @@
       "name": "🖼️ 多模态",
       "papers": [
         {
-          "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
-          "url": "http://arxiv.org/abs/2612.25148v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25148v1",
-          "abstract": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and i",
-          "summary_zh": "提出面向指代视频目标分割的智能体跟踪框架ReSight，通过主动推理与身份保持机制应对目标运动、消失及相似干扰，提升长时跟踪鲁棒性",
+          "title": "Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis",
+          "url": "http://arxiv.org/abs/2612.27231v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27231v1",
+          "abstract": "The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean ",
+          "summary_zh": "提出对齐含噪潜语义的VAE方法，突破重建与扩散性权衡，提升多模态合成质量",
           "authors": [
-            "Ardalan Aryashad",
-            "Parsa Razmara",
-            "Tina Khezresmaeilzadeh"
+            "Shilong Zhang",
+            "Shoufa Chen",
+            "Yatai Ji"
           ],
           "categories": [
             "cs.CV",
-            "cs.AI"
+            "cs.AI",
+            "cs.MM"
           ],
-          "published": "2026-12-15T18:59:39Z"
+          "published": "2026-12-16T18:59:56Z"
         },
         {
-          "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
-          "url": "http://arxiv.org/abs/2612.25144v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25144v1",
-          "abstract": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot",
-          "summary_zh": "提出利用手机单视角视频与力传感戳击交互重建物体物理属性（摩擦与质量分布）的低成本数字孪生框架，实现可交互物理仿真",
+          "title": "Sampling a Language Model by Perturbing Its Weights",
+          "url": "http://arxiv.org/abs/2612.27227v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27227v1",
+          "abstract": "Language models do not have to be sampled in token space alone. They can also be sampled in weight space. Sampling from a language model usually means drawing tokens from its output distribution while",
+          "summary_zh": "提出在权重空间而非词元空间采样语言模型的新范式，通过扰动模型权重实现生成，开辟了语言模型采样的全新维度",
           "authors": [
-            "Yuze Cai",
-            "Zehao Wen",
-            "Justin Ely"
+            "Akshat Gupta",
+            "Alexander Lu",
+            "Janice May Lin"
           ],
           "categories": [
-            "cs.RO",
-            "cs.AI"
-          ],
-          "published": "2026-12-15T18:59:02Z"
-        },
-        {
-          "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
-          "url": "http://arxiv.org/abs/2612.25141v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25141v1",
-          "abstract": "Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challengi",
-          "summary_zh": "提出结合学习式精炼与效用感知奖励的安全对齐框架，在统一多模态模型的理解与生成任务上同步提升安全性并保持效用",
-          "authors": [
-            "Viet Nguyen",
-            "Chi Tran",
-            "Anh Nguyen"
-          ],
-          "categories": [
-            "cs.CV",
+            "cs.AI",
             "cs.CL"
           ],
-          "published": "2026-12-15T18:58:43Z"
+          "published": "2026-12-16T18:59:34Z"
+        },
+        {
+          "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
+          "url": "http://arxiv.org/abs/2612.27215v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27215v1",
+          "abstract": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, howe",
+          "summary_zh": "提出因果并行解码蒸馏方法，通过并行生成多帧并蒸馏KV缓存，缓解长时视频生成的视觉漂移与上下文膨胀问题",
+          "authors": [
+            "Chao Liu",
+            "Ying Shen",
+            "Shaowei Liu"
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.LG"
+          ],
+          "published": "2026-12-16T18:58:10Z"
         }
       ]
     },
@@ -580,51 +629,55 @@
       "name": "📝 其他前沿",
       "papers": [
         {
-          "title": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
-          "url": "http://arxiv.org/abs/2612.25133v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25133v1",
-          "abstract": "Machine learning (ML) track-finders present a promising direction for reconstructing multiple exotic and unconventional track signatures, with one approach. This first requires knowing how well they p",
-          "summary_zh": "提出面向高亮度LHC条件的机器学习径迹寻找器基准测试，统一评估多种方法在常规径迹重建任务上的性能差异",
+          "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
+          "url": "http://arxiv.org/abs/2612.27226v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27226v1",
+          "abstract": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receivin",
+          "summary_zh": "提出晚期绑定操作基准MOSAIC，让机器人在收到任务指令前先积累经验，弥补仅凭当前观测不足的局限",
           "authors": [
-            "Benjamin Huth",
-            "Daniel Murnane"
+            "Tingyi Yang",
+            "Yinghua Zhou",
+            "Hao Gu"
           ],
           "categories": [
-            "hep-ex",
-            "cs.LG",
-            "physics.ins-det"
+            "cs.RO",
+            "cs.AI",
+            "cs.CV"
           ],
-          "published": "2026-12-15T18:56:58Z"
+          "published": "2026-12-16T18:59:31Z"
         },
         {
-          "title": "NeoGFM: A Prior-Fitted Graph Foundation Model for Node and Link Tasks",
-          "url": "http://arxiv.org/abs/2612.25112v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25112v1",
-          "abstract": "Graphs naturally represent a variety of real-world connected data. Many graph problems map to predictive tasks on nodes and edges. Classical algorithmic methods and supervised machine learning models ",
-          "summary_zh": "提出先验拟合图基础模型NeoGFM，统一支持节点与链接任务，突破传统方法在跨图泛化上的不足",
+          "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+          "url": "http://arxiv.org/abs/2612.27220v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27220v1",
+          "abstract": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems se",
+          "summary_zh": "提出基于潜在空间的音乐源分离方法DeFormer，突破传统四轨限制，可灵活分离任意数量音轨并提升分离质量",
           "authors": [
-            "Borun Shi",
-            "Alfred Clemedtson"
+            "Or Tal",
+            "Yossi Adi"
           ],
           "categories": [
+            "cs.SD",
             "cs.LG"
           ],
-          "published": "2026-12-15T18:50:58Z"
+          "published": "2026-12-16T18:59:00Z"
         },
         {
-          "title": "Oblivion-Resistant Continual Model Merging via Streaming Subspace Tracking",
-          "url": "http://arxiv.org/abs/2612.25108v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.25108v1",
-          "abstract": "Continual model merging aims to merge multiple task-specific models in a streaming manner, yielding a merged model that achieves strong overall performance across all tasks. However, existing methods ",
-          "summary_zh": "提出基于流式子空间跟踪的持续模型合并方法，有效抑制任务遗忘并提升多任务整体性能",
+          "title": "PathMark: Structured Encoding and Two-Stage List Decoding for Multi-Bit LLM Watermarking",
+          "url": "http://arxiv.org/abs/2612.27116v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.27116v1",
+          "abstract": "Multi-bit watermarking enables source tracing of large language model (LLM) outputs. However, even a single bit error can lead to incorrect attribution. Reliable source tracing therefore requires accu",
+          "summary_zh": "提出结构化编码与两阶段列表解码的多比特水印方法，降低解码复杂度并实现完整消息的准确恢复",
           "authors": [
-            "Yuxin Wu",
-            "Hongteng Xu"
+            "Yupeng Qiu",
+            "Han Fang",
+            "Ee-Chien Chang"
           ],
           "categories": [
-            "cs.AI"
+            "cs.CR",
+            "cs.CL"
           ],
-          "published": "2026-12-15T18:50:03Z"
+          "published": "2026-12-16T18:20:58Z"
         }
       ]
     }
