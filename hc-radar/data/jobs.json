@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-17 15:00 CST",
-  "date": "2026-12-17",
+  "generated_at": "2026-12-18 14:23 CST",
+  "date": "2026-12-18",
   "stats": {
-    "total": 283,
-    "high_hc": 25,
-    "high_match": 50,
-    "sh_hz_count": 181,
-    "target_count": 230,
+    "total": 266,
+    "high_hc": 21,
+    "high_match": 47,
+    "sh_hz_count": 166,
+    "target_count": 213,
     "practice_count": 53,
-    "closed_tracked": 24
+    "closed_tracked": 43
   },
   "adapters": [
     {
@@ -32,7 +32,7 @@
       "name": "小红书",
       "tier": "target",
       "category": "大厂核心",
-      "count": 32,
+      "count": 15,
       "career_url": "https://job.xiaohongshu.com/social/position?positionName=AI%20Infra"
     },
     {
@@ -48,7 +48,7 @@
       "name": "智元机器人（头部具身）",
       "tier": "target",
       "category": "头部具身",
-      "count": 23,
+      "count": 24,
       "career_url": "https://agirobot.jobs.feishu.cn/"
     },
     {
@@ -64,7 +64,7 @@
       "name": "Jump Trading（外资顶级量化）",
       "tier": "target",
       "category": "上海头部量化",
-      "count": 11,
+      "count": 10,
       "career_url": "https://www.jumptrading.com/careers/"
     },
     {
@@ -274,7 +274,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -304,7 +304,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -321,10 +321,10 @@
       "updated_at": "2026-12-03",
       "url": "https://job.xiaohongshu.com/social/position/20320",
       "summary": "建设面向公司核心业务和 AI 基础设施的新一代分布式缓存数据库系统。服务社交、推荐、搜索、电商、广告、AI 推理等高并发、低延迟场景。你将参与核心系统的架构设计、能力建设和性能优化，打造高可用、高可靠、高性能、高性价比的分布式数据底座。\n你将负责：\n- 参与大规模分布式缓存数据库、分布式 KVCache 系统设计和研发。\n- 建设高并发、低延迟、高可用的数据访问能力，以及多活容灾、故障恢复、弹性扩缩容、冷热分层、数据迁移、资源隔离等核心链路；\n- 围绕 AI 推理加速、建设分布式 KVCache；\n- 参与云原生、Serverless、多租户方向能力建设，提升系统在弹性伸缩、资源调度、租户隔离、容量治理、成本优化等方面的产品竞争力；\n- 参与 AI DevOps 相关需求开发，建设智能诊断、自动化巡检、故障定位、容量评估、性能调优等能力，提升数据库产品的智能化运维水平。\n- 有大规模分布式数据库、NoSQL 数据库、KVCach",
-      "hc_score": 85,
+      "hc_score": 77,
       "hc_level": "high",
       "hc_signals": [
-        "近14天更新(2026-12-03)",
+        "近30天更新",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -335,40 +335,9 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
-    },
-    {
-      "key": "bytedance::7716528380715485445",
-      "company_id": "bytedance",
-      "company": "字节跳动（Seed/火山）",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "7716528380715485445",
-      "title": "大模型推理KV Cache系统工程师/专家 - Seed Model",
-      "department": "基础架构",
-      "city": "杭州/北京",
-      "updated_at": "2026-12-07",
-      "url": "https://jobs.bytedance.com/experienced/position/7716528380715485445/detail",
-      "summary": "团队介绍：字节跳动 Seed 团队成立于 2023 年，致力于寻找通用智能的新方法，追求智能上限，为科技和社会发展作出贡献。\n\nSeed 团队在 AI 领域拥有长期愿景与决心，团队研究方向涵盖 MLLM、GenMedia、AI for Science、机器人等，在中国、新加坡、美国等地设有实验室和岗位。目前，团队已推出业界领先的通用大模型以及前沿的多模态能力，支持豆包、即梦、TRAE 等超过 50 个应用场景，并通过火山引擎开放给企业客户。第三方数据显示，豆包 App 用户量在中国市场排名第一，豆包大模型日均 Token 调用量行业领先。\n\n1、负责面向超大规模大模型在线推理场景（长上下文、高并发多轮交互、多模态等）的KV Cache管理与多级存储系统设计与研发，统筹显存、主机内存、本地高速盘及远端分布式存储的分级缓存体系；\n2、深入推理框架与流量调度链路，负责KV Cache的全生命周期管理与命中率优化，持续演进前缀复用（Pr",
-      "hc_score": 98,
-      "hc_level": "high",
-      "hc_signals": [
-        "近14天更新(2026-12-07)",
-        "新开HC",
-        "方向具体(2个前沿词)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 80,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 3,
-      "first_seen_at": "2026-12-15",
-      "direction": "存储与Checkpoint"
     },
     {
       "key": "tencent::1930438817001635840",
@@ -396,7 +365,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 1,
+      "days_alive": 2,
       "first_seen_at": "2026-12-17",
       "direction": "RL Infra"
     },
@@ -426,7 +395,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -456,8 +425,38 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "bytedance::7716528380715485445",
+      "company_id": "bytedance",
+      "company": "字节跳动（Seed/火山）",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "7716528380715485445",
+      "title": "大模型推理KV Cache系统工程师/专家 - Seed Model",
+      "department": "基础架构",
+      "city": "杭州/北京",
+      "updated_at": "2026-12-07",
+      "url": "https://jobs.bytedance.com/experienced/position/7716528380715485445/detail",
+      "summary": "团队介绍：字节跳动 Seed 团队成立于 2023 年，致力于寻找通用智能的新方法，追求智能上限，为科技和社会发展作出贡献。\n\nSeed 团队在 AI 领域拥有长期愿景与决心，团队研究方向涵盖 MLLM、GenMedia、AI for Science、机器人等，在中国、新加坡、美国等地设有实验室和岗位。目前，团队已推出业界领先的通用大模型以及前沿的多模态能力，支持豆包、即梦、TRAE 等超过 50 个应用场景，并通过火山引擎开放给企业客户。第三方数据显示，豆包 App 用户量在中国市场排名第一，豆包大模型日均 Token 调用量行业领先。\n\n1、负责面向超大规模大模型在线推理场景（长上下文、高并发多轮交互、多模态等）的KV Cache管理与多级存储系统设计与研发，统筹显存、主机内存、本地高速盘及远端分布式存储的分级缓存体系；\n2、深入推理框架与流量调度链路，负责KV Cache的全生命周期管理与命中率优化，持续演进前缀复用（Pr",
+      "hc_score": 85,
+      "hc_level": "high",
+      "hc_signals": [
+        "近14天更新(2026-12-07)",
+        "方向具体(2个前沿词)",
+        "跨城放开沪杭"
+      ],
+      "match_score": 80,
+      "matched_skills": [
+        "推理引擎 / KV Cache",
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 4,
+      "first_seen_at": "2026-12-15",
       "direction": "存储与Checkpoint"
     },
     {
@@ -486,7 +485,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "推理与KV"
     },
@@ -515,38 +514,7 @@
         "Checkpoint / 分布式训练",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
-    },
-    {
-      "key": "xiaohongshu::20201",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "20201",
-      "title": "大模型高性能推理研发工程师/专家",
-      "department": "引擎",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-09-22",
-      "url": "https://job.xiaohongshu.com/social/position/20201",
-      "summary": "工作职责：\n1.端到端训练引擎建设： 参与开源大模型RL训练引擎Relax研发，突破 RLHF/DPO/GRPO/RLVR 等对齐技术的工程瓶颈，基于 Megatron/veRL 等框架优化分布式并行与动态协同，解决千卡规模下的显存与通信痛点。\n2.推理框架与MaaS系统建设： 研发面向 LLM/MLLM/DiT 的高性能推理服务框架，主导 KV Router、PD 分离及请求动态调度能力建设，基于 vLLM、SGLang 等建设万亿级 Token 并行推理与服务高可用架构。\n3.大模型加速算法落地： 探索并落地大语言模型及多模态模型的低比特量化（W8A8/W4A8等）、投机采样、CoT压缩、蒸馏、剪枝等算法，支持各业务大幅降低推理成本。\n4.异构计算与底层优化： 主导基于国产异构计算芯片（昇腾 NPU 等）及主流 GPU 的软硬协同优化，负责 AI 框架适配、模型移植、关键算子开发与性能优化，实现高吞吐与低延迟的推理系统。\n5",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "挂岗86天",
-        "痛点明确(5个前沿词)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 99,
-      "matched_skills": [
-        "RL Rollout / 训推协同",
-        "推理引擎 / KV Cache",
-        "Checkpoint / 分布式训练",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -576,7 +544,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 1,
+      "days_alive": 2,
       "first_seen_at": "2026-12-17",
       "direction": "推理与KV"
     },
@@ -605,67 +573,9 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::12028",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "12028",
-      "title": "媒体AI高性能计算工程师-多媒体技术",
-      "department": "多媒体技术",
-      "city": "上海/北京",
-      "updated_at": "2026-11-18",
-      "url": "https://job.xiaohongshu.com/social/position/12028",
-      "summary": "1. 负责大模型（LLM/多模态生成/视觉理解等）推理引擎的性能优化与自研，包括调度策略、显存管理、算子融合、量化压缩等核心技术攻坚；\n2. 深入 GPU/CPU 底层架构，通过 CUDA/Triton 自定义 Kernel 开发、软硬协同优化，提升 AI 模型在服务端和客户端的推理性能，降低计算成本与功耗；\n3. 结合音视频/图像处理业务场景（编解码、画质增强、AI 视频分析等），推动 AI 高性能计算能力在多媒体算法中的工程落地与规模化应用；\n4. 跟踪 AI 推理领域前沿技术（投机解码、KV Cache 优化、分布式并行、异构硬件适配等），持续输出可复用的性能优化方案。\n\n1. 精通 C/C++ 编程，熟悉 Python 编程，具备 Linux/Android/iOS 中至少一种系统平台的开发经验；\n2. 熟悉 GPU 高性能计算，熟练掌握 CUDA/Triton 编程，具备 Kernel 级性能调优经验（如算子融合、内存",
-      "hc_score": 85,
-      "hc_level": "high",
-      "hc_signals": [
-        "近30天更新",
-        "痛点明确(4个前沿词)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "tencent::2064594834597003264",
-      "company_id": "tencent",
-      "company": "腾讯（混元/微信/云）",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "2064594834597003264",
-      "title": "混元训练 Infra 工程师-Dataloader/Checkpoint 方向-（北京/深圳/上海/杭州）",
-      "department": "TEG",
-      "city": "上海/杭州/北京/深圳",
-      "updated_at": "2026-12-10",
-      "url": "http://careers.tencent.com/jobdesc.html?postId=2064594834597003264",
-      "summary": "1.分布式 Dataloader：多源数据加载框架研发，优化预处理流水线、IO 瓶颈与数据倾斜，对接对象存储 / 分布式文件系统，支持动态采样与增量更新；​；\r\n2.Checkpoint 管理：设计高吞吐存储 / 加载方案，优化压缩、分片与冷热分层，实现版本管理、备份恢复与分布式训练框架兼容；​；\r\n3.系统优化：监控吞吐 / 延迟 / 显存指标，定位性能瓶颈，保障极端场景下训练连续性；​；\r\n4.跨团队协作：对齐业务需求，沉淀技术最佳实践。​。",
-      "hc_score": 78,
-      "hc_level": "high",
-      "hc_signals": [
-        "近7天更新(2026-12-10)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 74,
-      "matched_skills": [
-        "Checkpoint / 分布式训练",
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
     },
     {
       "key": "tencent::2062097141408641024",
@@ -691,7 +601,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -719,9 +629,39 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
+    },
+    {
+      "key": "xiaohongshu::16563",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "16563",
+      "title": "数据计算引擎研发工程师-搜广推",
+      "department": "数据引擎",
+      "city": "上海/北京/深圳",
+      "updated_at": "2026-12-18",
+      "url": "https://job.xiaohongshu.com/social/position/16563",
+      "summary": "团队与业务介绍\n小红书引擎架构数据工程团队支撑搜索、推荐、广告、电商等业务的数据基础设施。我们正处于人工智能时代架构演进的前沿，致力于打造新一代「湖流批一体」的统一数据计算引擎与存储底座，将特征工程、样本构建、索引传输、归因数据流等核心场景深度整合于一体，突破传统架构在复杂结构、多版本与时序数据处理上的性能瓶颈，全面支撑全模态特征与海量数据计算，以极致的性能与效率赋能小红书核心业务的智能化增长与创新。\n\n岗位职责\n引擎架构统一：参与搜广推统一计算引擎建设，攻克 LogJoin、数据聚合、CDC、级联更新等流批一体核心算子与执行引擎。\n存储底座建设：协同推进新一代流式存储 Apache Fluss、现代湖仓 Apache Paimon 的应用，构建高吞吐、低延迟的存储与计算一体化方案。\n业务场景落地：参与特征生产、样本构建、索引传输、归因流转等核心数据链路，推动传统散落业务逻辑向统一引擎收敛与融合。ß∑\n平台生态迁移：参与数据生产",
+      "hc_score": 85,
+      "hc_level": "high",
+      "hc_signals": [
+        "近7天更新(2026-12-18)",
+        "新开HC",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 1,
+      "first_seen_at": "2026-12-18",
+      "direction": "通用AI Infra"
     },
     {
       "key": "minimax::7703546588224211263",
@@ -748,7 +688,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -776,9 +716,38 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "推理与KV"
+    },
+    {
+      "key": "tencent::2064594834597003264",
+      "company_id": "tencent",
+      "company": "腾讯（混元/微信/云）",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "2064594834597003264",
+      "title": "混元训练 Infra 工程师-Dataloader/Checkpoint 方向-（北京/深圳/上海/杭州）",
+      "department": "TEG",
+      "city": "上海/杭州/北京/深圳",
+      "updated_at": "2026-12-10",
+      "url": "http://careers.tencent.com/jobdesc.html?postId=2064594834597003264",
+      "summary": "1.分布式 Dataloader：多源数据加载框架研发，优化预处理流水线、IO 瓶颈与数据倾斜，对接对象存储 / 分布式文件系统，支持动态采样与增量更新；​；\r\n2.Checkpoint 管理：设计高吞吐存储 / 加载方案，优化压缩、分片与冷热分层，实现版本管理、备份恢复与分布式训练框架兼容；​；\r\n3.系统优化：监控吞吐 / 延迟 / 显存指标，定位性能瓶颈，保障极端场景下训练连续性；​；\r\n4.跨团队协作：对齐业务需求，沉淀技术最佳实践。​。",
+      "hc_score": 71,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近14天更新(2026-12-10)",
+        "跨城放开沪杭"
+      ],
+      "match_score": 74,
+      "matched_skills": [
+        "Checkpoint / 分布式训练",
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
     },
     {
       "key": "tencent::2061810859658887168",
@@ -806,39 +775,9 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
-    },
-    {
-      "key": "agibot::7719433357314820406",
-      "company_id": "agibot",
-      "company": "智元机器人（头部具身）",
-      "tier": "target",
-      "category": "头部具身",
-      "job_id": "7719433357314820406",
-      "title": "具身智能AI Infra工程师",
-      "department": "互联网 / 电子 / 网游",
-      "city": "深圳",
-      "updated_at": "2026-12-15",
-      "url": "https://agirobot.jobs.feishu.cn/index/position/7719433357314820406/detail",
-      "summary": "一、岗位定位\n负责具身智能模型的底层基础设施与智能体系统建设，构建从数据生成、模型训练到评测的完整底层闭环，利用具身模型赋予机器人在复杂物理环境中自主决策与长程任务执行的能力。\n二、岗位职责\n基础设施与数据闭环：负责多模态数据处理流水线、质量监控与验收工具开发；负责分布式训练集群运维与算力调度，优化大模型训练效能。\n仿真与评测：搭建高保真仿真环境及评测benchmark，负责虚实迁移链路开发与仿真资产管理。\nAgent系统研发：集成大语言模型及外部API，构建状态管理与记忆模块，实现长时序操作任务的动态拆解与重规划机制。\nHarness与部署：将模型输出转化为可靠、可评测的任务执行能力；完成Agent在仿真与真机环境的工程化部署与验证。\n一、职位要求\n计算机、自动化等相关专业硕士及以上学历。\n精通Python/C++，熟悉PyTorch及主流分布式训练框架，熟悉ROS或机器人仿真环境。\n具备扎实的工程落地能力，有从仿真到真机的完",
-      "hc_score": 77,
-      "hc_level": "high",
-      "hc_signals": [
-        "近7天更新(2026-12-15)",
-        "新开HC",
-        "JD偏宽泛"
-      ],
-      "match_score": 62,
-      "matched_skills": [
-        "Checkpoint / 分布式训练",
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 3,
-      "first_seen_at": "2026-12-15",
-      "direction": "具身Infra"
     },
     {
       "key": "bytedance::7623376910307641605",
@@ -856,7 +795,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>261天(疑似存量)",
+        "挂岗>262天(疑似存量)",
         "痛点明确(6个前沿词)"
       ],
       "match_score": 99,
@@ -866,7 +805,7 @@
         "Checkpoint / 分布式训练",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -886,7 +825,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>261天(疑似存量)",
+        "挂岗>262天(疑似存量)",
         "痛点明确(6个前沿词)"
       ],
       "match_score": 99,
@@ -896,7 +835,7 @@
         "Checkpoint / 分布式训练",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -924,7 +863,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -953,63 +892,7 @@
         "RL Rollout / 训推协同",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
-    },
-    {
-      "key": "xiaohongshu::22764",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "22764",
-      "title": "大模型算法工程师（Cowork Expert 后训练方向）-TnS",
-      "department": "策略算法",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-15",
-      "url": "https://job.xiaohongshu.com/social/position/22764",
-      "summary": "1. 负责审核场景下 Cowork Expert 基模的研究与建设，面向审核策略分析、复杂案例研判及多步骤审核协作任务，提升模型对审核规则、内容语境和业务目标的理解能力，以及任务规划、工具调用、过程跟踪和结果校验能力。\n2. 负责审核场景相关的模型训练与迭代，包括训练数据构建、SFT、偏好优化及强化学习等；探索长流程审核任务中的轨迹学习、错误恢复、记忆与上下文管理等关键技术，提升模型对复杂、长尾及多体裁审核问题的处理能力。\n3. 建设 Cowork 审核场景的模型评测体系，围绕审核结论准确性、规则理解与执行、证据引用、工具调用、任务完成率、执行效率和安全性设计评测集与分析方法，推动评测结果进入训练、策略优化和产品迭代闭环。\n4. 与审核策略、产品、工程及业务团队合作，将模型能力应用到实际内容治理任务中，持续分析线上效果和失败案例，推动模型、Agent Harness 与审核工具链协同优化，提升审核效率与治理质量。\n\n\n1. 本科",
-      "hc_score": 70,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近7天更新(2026-12-15)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "RL Rollout / 训推协同",
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
-    },
-    {
-      "key": "xiaohongshu::20631",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "20631",
-      "title": "模型开发工程师",
-      "department": "后端开发",
-      "city": "上海/杭州",
-      "updated_at": "2026-12-10",
-      "url": "https://job.xiaohongshu.com/social/position/20631",
-      "summary": "岗位描述\n我们正在建设一套面向内容安全场景的 Agentic RL 训推一体基础设施，打通从数据合成、强化学习训练、评测闭环，到推理优化与模型生命周期管理的完整链路。\n这是一个高度复杂且尚未被标准化的问题：在多轮交互与长上下文条件下，如何让 Agent 稳定学习与持续进化？如何在真实业务中建立训练与推理的闭环？如何在效果与成本之间找到可规模化的工程解法？\n我们希望你不仅能够实现模块，而是能够负责一个方向的系统设计与落地——从问题定义、方案设计，到工程实现与持续演进。这是一个位于「模型 × 系统 × Agent」交叉点的岗位——你既要能深入框架内核做定制改造，也要能在系统层面做出正确的架构判断。\n工作职责\n1、负责 Agentic RL 训推一体基础设施中一个或多个核心子系统（如训练框架、推理系统、Agent 执行框架等）的设计与落地，并对其长期演进负责；\n2、主导复杂问题的技术拆解与方案设计，例如多轮轨迹建模、长上下文训练效率优",
-      "hc_score": 70,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近7天更新(2026-12-10)"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "RL Rollout / 训推协同",
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -1029,7 +912,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>174天(疑似存量)",
+        "挂岗>175天(疑似存量)",
         "方向具体(3个前沿词)",
         "跨城放开沪杭"
       ],
@@ -1040,7 +923,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -1068,65 +951,38 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
     {
-      "key": "xiaohongshu::12677",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
+      "key": "agibot::7720190298194463012",
+      "company_id": "agibot",
+      "company": "智元机器人（头部具身）",
       "tier": "target",
-      "category": "大厂核心",
-      "job_id": "12677",
-      "title": "AI Infra网络通信工程师/专家",
-      "department": "基础后端",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/12677",
-      "summary": "面向超大规模 AI 数据中心（AIDC），负责 AI 高性能网络与通信技术的研发、优化及规模化落地。聚焦 NVLink、CXL、RDMA/RoCE 等 Scale-up/Scale-out 高速互联，深入优化网络拓扑、传输协议、拥塞控制与流量调度，并结合集合通信、P2P 通信等高性能通信库，开展从底层网络、通信库到大模型训推框架的端到端协同优化与深度可观测能力建设，持续提升算力与网络资源利用效率，为小红书大模型训练与推理业务提供极致性能、稳定性与成本效益。\n1、精通 C/C++，熟悉 Python，具备扎实的计算机系统、数据结构与算法基础，在复杂系统研发、性能分析与极致优化方面有丰富经验；\n2、深入理解 AI 高性能网络与高速互联体系，具备 RoCE、InfiniBand、NVLink、CXL 等核心技术研发或深度优化经验，对网络拓扑、传输协议、拥塞控制（如 DCQCN）、流量调度及性能调优有深入实践；\n3、深入理解集合通信与分",
+      "category": "头部具身",
+      "job_id": "7720190298194463012",
+      "title": "MaaS 平台后端开发工程师（Go）",
+      "department": "企业软件",
+      "city": "上海/北京/深圳",
+      "updated_at": "2026-12-17",
+      "url": "https://agirobot.jobs.feishu.cn/index/position/7720190298194463012/detail",
+      "summary": "岗位职责\n参与 MaaS 大模型服务平台的设计、开发与迭代，建设统一的模型接入、部署和服务管理能力。\n负责平台预置模型及内部模型的部署与服务化，完成模型环境配置、推理服务发布、版本更新和运行维护。\n负责第三方模型 API 接入，建设统一的模型管理能力，支持不同来源模型的注册、配置、版本管理、发布、下线及状态管理。\n开发统一模型调用接口，支持 OpenAI 兼容协议及流式响应；建设 API Key 鉴权、权限控制、限流和配额管理能力。\n建设模型服务治理能力，包括模型路由、负载均衡、超时重试和故障切换，提升服务稳定性和可用性。\n建设模型调用日志、Token 用量统计、成本核算及运营数据查询功能。\n完善平台监控、告警、链路追踪和问题排查机制，持续优化模型服务性能与稳定性。\n与产品、前端、算法及运维团队协作，推进需求设计、开发、测试与上线。\n任职要求\n3–5 年后端开发经验，熟练使用 Go，具备良好的编码习惯和软件工程基础。\n熟悉 HT",
       "hc_score": 85,
       "hc_level": "high",
       "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "方向具体(3个前沿词)",
+        "近7天更新(2026-12-17)",
+        "新开HC",
+        "JD偏宽泛",
         "跨城放开沪杭"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::15738",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "15738",
-      "title": "dots-AI infra",
-      "department": "大模型",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-11-05",
-      "url": "https://job.xiaohongshu.com/social/position/15738",
-      "summary": "【训练推理框架研发】\n大模型hi lab AI Infra团队专注于大语言模型领域的前沿技术研究和落地，提供高性能、高可靠、可扩展的机器学习系统、丰富的异构计算资源和极致的端到端的机器学习服务体验，为公司提供核心技术能力和服务。\n1、负责机器学习框架的研究与开发，服务于公司各个产品；\n2、高效部署，优化NLP/多模态大模型核心业务模型；\n\n【轻量化】\n机器学习系统团队需要将传统或者新型的轻量化算法和工程有机结合起来进行加速，提高大语言模型训练或者推理性能的同时，通过算法手段尽可能降低效果损失。候选人将在以下几个方向进行深入探索和落地：\n1、量化方向：负责但不限于大语言模型的低精度训练(FP8)、推理（W8A8KV8等）、低精度优化器（量化梯度、优化器状态、参数等）\n2、高性能模型结构：大语言模型Finetune或者其他阶段的LoRA系列（熟悉各种变种），训练阶段的MQA/GQA系列等\n3、稀疏化方向：大语言模型剪枝、稀疏、蒸馏、",
-      "hc_score": 67,
-      "hc_level": "medium",
-      "hc_signals": [
-        "方向具体(2个前沿词)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
+      "days_alive": 1,
+      "first_seen_at": "2026-12-18",
+      "direction": "具身Infra"
     },
     {
       "key": "tencent::2061654749727600640",
@@ -1154,7 +1010,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -1183,7 +1039,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -1212,7 +1068,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -1241,38 +1097,9 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::23198",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "23198",
-      "title": "【Dots】Personal agent 大模型算法工程师",
-      "department": "大模型",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/23198",
-      "summary": "关于岗位\n我们希望做出真正属于每个人的 AI 助理。它记得你是谁、懂你的偏好，能在真实环境里替你规划和行动，而且用得越久越好用。团队面向 AGI，聚焦可扩展强化学习、多模态推理和持续学习，并和产品一起设计模型能力。你会从模型训练这一层出发，为下一代 Personal Agent 打造核心能力。\n\n工作职责\n通用后训练：建设和优化 SFT、偏好优化、奖励建模与强化学习流程，研究可扩展监督方法，提升模型的推理、多模态理解、工具调用和长程任务能力。\nAgent 专项能力：围绕 Coding、Cowork、General Agent 等核心任务，构建高质量轨迹、交互式训练环境和可验证奖励，提升任务规划、跨工具协作和结果验证能力。\n产品与模型协同设计：把真实用户场景转化为模型能力目标、训练任务和评测标准，打通“用户反馈、困难样本挖掘、训练、线上验证”的迭代闭环。\n记忆与个性化：研究长期记忆的提取、更新和检索，以及动态偏好建模，处理偏好变化",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "RL Rollout / 训推协同",
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
     },
     {
       "key": "minimax::7696078040379558207",
@@ -1290,7 +1117,7 @@
       "hc_score": 63,
       "hc_level": "medium",
       "hc_signals": [
-        "挂岗65天",
+        "挂岗66天",
         "痛点明确(4个前沿词)",
         "跨城放开沪杭"
       ],
@@ -1299,7 +1126,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1327,7 +1154,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1347,7 +1174,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>251天(疑似存量)",
+        "挂岗>252天(疑似存量)",
         "方向具体(3个前沿词)"
       ],
       "match_score": 96,
@@ -1357,7 +1184,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -1384,7 +1211,7 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1411,7 +1238,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1439,7 +1266,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1453,13 +1280,13 @@
       "title": "混元大模型推理加速工程师（北京/深圳）",
       "department": "TEG",
       "city": "北京/深圳",
-      "updated_at": "2026-12-16",
+      "updated_at": "2026-12-18",
       "url": "http://careers.tencent.com/jobdesc.html?postId=1967484294205169664",
       "summary": "1.配合算法工程师，推动深度学习相关算法的落地，打造高吞吐、低延时的推理系统；\n2.优化大模型推理性能，提升吞吐并控制成本；\n3.优化大模型推理框架，提升框架易用性和可调试性。",
       "hc_score": 62,
       "hc_level": "medium",
       "hc_signals": [
-        "近7天更新(2026-12-16)",
+        "近7天更新(2026-12-18)",
         "JD偏宽泛"
       ],
       "match_score": 62,
@@ -1467,9 +1294,38 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
+    },
+    {
+      "key": "agibot::7719433357314820406",
+      "company_id": "agibot",
+      "company": "智元机器人（头部具身）",
+      "tier": "target",
+      "category": "头部具身",
+      "job_id": "7719433357314820406",
+      "title": "具身智能AI Infra工程师",
+      "department": "互联网 / 电子 / 网游",
+      "city": "深圳",
+      "updated_at": "2026-12-15",
+      "url": "https://agirobot.jobs.feishu.cn/index/position/7719433357314820406/detail",
+      "summary": "一、岗位定位\n负责具身智能模型的底层基础设施与智能体系统建设，构建从数据生成、模型训练到评测的完整底层闭环，利用具身模型赋予机器人在复杂物理环境中自主决策与长程任务执行的能力。\n二、岗位职责\n基础设施与数据闭环：负责多模态数据处理流水线、质量监控与验收工具开发；负责分布式训练集群运维与算力调度，优化大模型训练效能。\n仿真与评测：搭建高保真仿真环境及评测benchmark，负责虚实迁移链路开发与仿真资产管理。\nAgent系统研发：集成大语言模型及外部API，构建状态管理与记忆模块，实现长时序操作任务的动态拆解与重规划机制。\nHarness与部署：将模型输出转化为可靠、可评测的任务执行能力；完成Agent在仿真与真机环境的工程化部署与验证。\n一、职位要求\n计算机、自动化等相关专业硕士及以上学历。\n精通Python/C++，熟悉PyTorch及主流分布式训练框架，熟悉ROS或机器人仿真环境。\n具备扎实的工程落地能力，有从仿真到真机的完",
+      "hc_score": 62,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近7天更新(2026-12-15)",
+        "JD偏宽泛"
+      ],
+      "match_score": 62,
+      "matched_skills": [
+        "Checkpoint / 分布式训练",
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 4,
+      "first_seen_at": "2026-12-15",
+      "direction": "具身Infra"
     },
     {
       "key": "tencent::2034532284522196992",
@@ -1495,7 +1351,7 @@
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -1515,7 +1371,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1605天(疑似存量)",
+        "挂岗>1606天(疑似存量)",
         "方向具体(3个前沿词)",
         "跨城放开沪杭"
       ],
@@ -1525,96 +1381,9 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
-    },
-    {
-      "key": "xiaohongshu::18875",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "18875",
-      "title": "AI Infra工程师/专家",
-      "department": "引擎",
-      "city": "上海/北京/深圳",
-      "updated_at": "2026-09-08",
-      "url": "https://job.xiaohongshu.com/social/position/18875",
-      "summary": "【部门介绍】引擎架构部是目前小红书AI Infra核心部门，囊括搜广推、CV、NLP、语音、多模态等主要业务场景。团队主导SOTA AI Infra架构设计与核心模块开发，支撑AI业务在AI前沿场景上规模落地。参与开发下一代超大模型（百亿-万亿级）模型的GPU/NPU/PPU/CPU千卡互联分布式训练和推理框架。\n\n1.参与开发分布式并行/流水线/通信优化/ZeRO/FSDP工作，消除大规模分布式训练通讯/计算/内存瓶颈，极致优化模型训练和推理的性能。\n2.参与开发Triton，TileLang计算图编译优化或者使用CUDA/cutlass编写高性能算子，将硬件性能压榨到极致，最大化发挥出GPU/NPU/PPU/CPU等异构硬件协同算力。\n3.参与开发/调试用于异构计算全链路的AI编译器，探索基于IR编译优化的片内多部件并行流水线等前沿技术，构建业界影响力。\n4.支撑业界领先的多模态模型在国内最大的生活兴趣社区上落地。\n\n1. ",
-      "hc_score": 45,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗>100天(疑似存量)",
-        "方向具体(3个前沿词)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 82,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "Checkpoint / 分布式训练",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::19544",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "19544",
-      "title": "AllSpark-基础大模型算法专家",
-      "department": "大模型",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-11-26",
-      "url": "https://job.xiaohongshu.com/social/position/19544",
-      "summary": "1、预训练：模型架构设计和实现，持续打磨多阶段预训练技巧，结合自动化和人工筛选，持续迭代化数据配比方案（质量、类别分布、难度等），训练全尺寸Dense和MoE模型，以及探索Hybrid架构、Diffusion训练/推理等新一代大模型范式； \n2、后训练：SFT数据合成、拒绝采样、数据配比、模型训练，样本级标签体系建设，RL数据合成、Reward Model设计、router replay、RL算法创新，显著提升alignment阶段模型生成能力； \n3、数据&评测：持续改进数据体系pipeline，包括：数据收集、清洗、去重和配比等，合成各种高质量agentic/reasoning训练数据，提升模型通用能力；持续完善大模型评估体系和Bench，能有效评估STEM、math、code、知识、指令跟随、多语言等维度能力。\n1、背景： 计算机、电子、数学等相关专业硕士/博士；深入理解大模型训练、推理和数据构建流程； -\n2、专业深耕：",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近30天更新",
-        "跨城放开沪杭"
-      ],
-      "match_score": 60,
-      "matched_skills": [
-        "Checkpoint / 分布式训练",
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::9397",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "9397",
-      "title": "分布式存储底座研发-存储&数据库",
-      "department": "后端开发",
-      "city": "上海/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/9397",
-      "summary": "分布式存储底座RedStore是小红书自研的分布式存储平台，为业务提供高可用、低成本、高性能的EB级分布式存储底座服务，支持小红书内部的大数据计算、对象存储、表格存储、分布式数据库等产品。\n\n【工作职责】\n1、负责RedStore产品的整体架构设计，未来方向演进；\n2、负责核心功能的研发，包括设计、开发、测试和发布；\n3、负责支撑对象存储产品的落地。\n【任职资格】\n1、3年以上系统软件，如操作系统，存储系统，数据库系统，分布式系统等大规模系统软件开发经验；\n2、精通C/C++/golang等一门或多门语言；\n3、有相关存储底座研发经验的优先；\n4、良好的沟通能力和团队合作精神，有一定的组织协调能力和决策能力；\n5、有在充满变化的环境下克服困难达成目的的能力和决心。",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
     },
     {
       "key": "xiaohongshu::14356",
@@ -1641,36 +1410,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
-    },
-    {
-      "key": "xiaohongshu::14017",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "14017",
-      "title": "分布式存储研发工程师/专家-存储&数据库部",
-      "department": "基础后端",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/14017",
-      "summary": "-负责公司新一代统一分布式存储（对象+文件）的核心架构设计与研发。面向 EB 级海量数据，打造百Tbps 级超高带宽与微秒级极低延迟的高可用存储服务，全面支撑AGI、社交、推荐、搜索、电商、广告等核心业务场景\n-深入剖析大模型训练与推理的 I/O 特征，攻克集群计算中的 I/O带宽和延迟瓶颈与百亿文件等难题，保障采集、清洗、训练、发布等全流程在统一存储上无缝运行，彻底打破“存储墙”，极致提升 GPU 算力利用率。\n-紧跟下一代硬件架构趋势，结合 PCIe 5.0 高带宽特性与QLC、FDP等新型固态存储技术进行底层 I/O 栈重构；探索 CXL 内存/存储池化、DPU/SmartNIC 硬件卸载及 GPUDirect Storage 技术，实现极致的内核旁路（Bypass Kernel）与端到端零拷贝优化，不断突破单机与集群的性能极限。\n-计算机相关专业本科及以上学历，1年以上大规模分布式存储或文件系统研发经验；精通 C/C++",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -1699,123 +1439,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
-    },
-    {
-      "key": "xiaohongshu::19886",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "19886",
-      "title": "存储业务研发工程师",
-      "department": "后端开发",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/19886",
-      "summary": "对象存储业务研发&存储离线业务研发方向\n\n一、对象存储业务研发\n【业务介绍】\n小红书存储提供高可靠、低成本、高性能的EB级别的云存储服务，支撑大模型训推、社交、推荐、搜索、电商、广告等核心业务场景。\n【工作职责】\n1、负责小红书对象存储统一网关的设计、开发、测试和发布，在EB级别存储规模下，提供百T级别带宽和毫秒级延迟；\n2、负责大模型训推、社交、推荐、搜索、电商、广告等核心业务的接入和支撑；\n3、负责对象存储产品的服务质量，保障吞吐延迟、可用性、可靠性达标，持续降低存储成本；\n【任职资格】\n1、1年以上系统软件，如操作系统，存储系统，数据库系统，分布式系统等大规模系统软件开发经验；\n2、精通C/C++/golang等一门或多门语言；\n3、熟悉S3协议有对象存储网关研发经验的优先；\n4、良好的沟通能力和团队合作精神，有一定的组织协调能力和决策能力；\n5、有在充满变化的环境下克服困难达成目的的能力和决心。\n\n二、存储离线业务研发方",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
-    },
-    {
-      "key": "xiaohongshu::12239",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "12239",
-      "title": "MySQL数据库内核工程师-存储&数据库",
-      "department": "基础后端",
-      "city": "上海/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/12239",
-      "summary": "【工作职责】\n1、内核开发与优化：负责MySQL数据库内核功能的开发与性能优化，确保数据库系统的高效运行；\n2、技术研究：主动跟踪和研究MySQL数据库技术的最新动态，将前沿技术应用到产品开发中；\n3、问题解决：深入分析和解决数据库运行中遇到的复杂技术问题，提升系统的稳定性和可靠性；\n4、团队协作：与团队成员紧密合作，分享技术经验，共同推动数据库技术的创新和进步。\n【任职要求】\n1、教育背景：本科及以上学历，计算机科学或相关专业；\n2、专业经验：3年以上MySQL数据库开发或内核优化经验，有实际的数据库系统设计和优化案例；\n3、编程技能：精通C/C++编程，熟悉MySQL源码和架构，具备良好的数据库理论基础；\n4、技术洞察力：对数据库性能优化有深刻理解，能够独立进行技术难题的攻关；\n5、沟通能力：具备出色的团队沟通能力和技术领导力，能够主动分享知识和引导团队技术方向；\n6、业界参与：积极参与开源社区，有贡献于MySQL或相关数据",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "通用AI Infra"
-    },
-    {
-      "key": "xiaohongshu::13937",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "13937",
-      "title": "分布式数据库研发工程师/专家-存储&数据库",
-      "department": "后端开发",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/13937",
-      "summary": "参与公司的图数据库、表格数据库、强一致性KV等产品的研发工作，支撑社交、推荐、搜索、电商、广告等核心业务场景；\n负责产品的能力建设，针对业务发展需要进行系统演进，提供高可用、高可靠、高性价比的分布式数据库产品；\n学习和吸纳业界优秀的技术和理论成果，积极探索和拓展新的产品能力，持续提升产品的技术和服务水平。\n有C/C++/Java/Go至少一种语言开发经验，熟悉算法、数据结构、操作系统知识；\n1年以上大规模分布式存储或分布式数据库系统研发经验，具备扎实的分布式系统功底；\n对技术有强烈的好奇心和热情，具备良好的分析和解决问题能力；\n熟悉HBase/Cassandra/TiDB/Nebula/OceanBase等数据库中的一个或多个系统者优先；\n有良好的编码能力和工程意识，不设边界，能主动补位。",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
-    },
-    {
-      "key": "xiaohongshu::13987",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "13987",
-      "title": "NoSQL数据库研发工程师/专家-存储&数据库部",
-      "department": "后端开发",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/13987",
-      "summary": "参与公司的NoSQL数据库产品研发工作，支撑社交、推荐、搜索、电商、广告等核心业务场景；\n负责产品的能力建设，针对业务发展需要进行系统演进，提供高可用、高可靠、高性价比的NoSQL数据库产品；\n学习和吸纳业界优秀的技术和理论成果，积极探索和拓展新的产品能力，持续提升产品的技术和服务水平；\n1年以上大规模NoSQL数据库系统或分布式存储系统研发经验，具备扎实的存储研发功底；\n精通C/C++/Golang一门或多门,  熟悉算法、数据结构、操作系统、存储系统知识；\n有KVRocks、PikiwiDB、HBase、Cassandra、TiKV、Redis等开源NoSQL产品经验者优先；\n具备优秀的自驱力和全局观，对技术有强烈的好奇心和热情，具备良好的分析和解决问题能力；",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -1835,7 +1459,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>104天(疑似存量)",
+        "挂岗>105天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -1845,7 +1469,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -1865,7 +1489,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>239天(疑似存量)",
+        "挂岗>240天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 96,
@@ -1875,7 +1499,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -1904,7 +1528,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1924,7 +1548,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>415天(疑似存量)",
+        "挂岗>416天(疑似存量)",
         "痛点明确(4个前沿词)"
       ],
       "match_score": 78,
@@ -1933,7 +1557,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -1961,61 +1585,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::14208",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "14208",
-      "title": "AI大模型Infra架构工程师 - 创作发布",
-      "department": "引擎",
-      "city": "上海/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/14208",
-      "summary": "业务介绍\n小红书智创技术团队负责用户发布工具、增长&商业化业务等多个公司重要业务场景里的创作能力的支持，技术范围广，技术栈深，利用大模型进行了全面的升级，因而对大模型的训练和推理Infra有较高需求。\n工作职责\n1. 负责端侧的AI算法的部署和工程化落地，提升端侧的智能化水平，并通过端侧推理架构的优化，提升用户的使用体验。\n2. 负责服务端的Diffusion、LLM、VLM、Omini模型等先进算法的部署和极致性能优化，提升推理效率，降低成本。\n3. 负责Diffusion、VLM等大模型算法训练的框架优化及效率提升，提高算法迭代训练效率，降低成本。\n4. 打造具有业界一流水平的大模型推理技术能力，并通过开源共建等各类形式，形成在业界的广泛技术影响力\n1. 对各种AI算法有一定的了解，有丰富的算法工程集成，性能优化和落地经验 \n2. 熟悉CUDA编程、CUDNN，TensorRT等工具，有丰富的服务端性能优化经验者优先\n3. ",
-      "hc_score": 71,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 44,
-      "matched_skills": [
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::3709",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "3709",
-      "title": "数据库中间件研发-存储&数据库",
-      "department": "基础后端",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-12-03",
-      "url": "https://job.xiaohongshu.com/social/position/3709",
-      "summary": "1、负责数据库中间件DTS（数据传输服务）& MySQL SDK & MySQL Proxy的功能设计、开发和运维；\n2、支持公司内部数据的异构同步、迁移、订阅、清洗、检索、校验以及修复等需求；\n3、负责DTS高可用架构，流程编排，双向同步等核心能力建设。\n\n\n1、大学本科或以上学历，计算机相关专业，1年以上后端开发经验；\n2、扎实的计算机基础知识，较强的学习能力和逻辑推理能力；\n3、熟练使用Java语言，熟悉 Spring 等主流web开发框架，能编写线程安全的代码；\n4、熟悉 MySQL、MongoDB、Redis、RocketMQ、Kafka、ElasticSearch等常用服务组件，理解不同类型存储系统的底层原理和适用场景；\n5、责任心强，能快速理解业务需求，完成技术设计，撰写规范的开发和设计文档，交付高质量、可维护的代码；\n6、有DTS、MySQL Proxy、MySQL  SDK相关经验者优先。",
-      "hc_score": 71,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 44,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2035,7 +1605,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>472天(疑似存量)",
+        "挂岗>473天(疑似存量)",
         "痛点明确(4个前沿词)",
         "跨城放开沪杭"
       ],
@@ -2044,7 +1614,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2064,7 +1634,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>205天(疑似存量)",
+        "挂岗>206天(疑似存量)",
         "痛点明确(6个前沿词)",
         "跨城放开沪杭"
       ],
@@ -2073,7 +1643,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -2099,38 +1669,9 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::23091",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "23091",
-      "title": "Dots-Data-Centric AI Infra工程师",
-      "department": "基础后端",
-      "city": "北京",
-      "updated_at": "2026-11-24",
-      "url": "https://job.xiaohongshu.com/social/position/23091",
-      "summary": "1. 负责Dots大模型训练全链路中的AI数据引擎和训练数据基建工作。\n2. 负责设计与落地面向大模型训练数据场景下的数据内核基建，包括千亿级数据存储和万卡级数据处理的引擎能力建设。\n3. 负责设计与落地支撑大模型全链路数据工程的数据系统，包括文本、多模态、后训练数据管理和资产建设，面向混合负载和策略的数据清洗与加工，基于标量向量的混合检索分析，高效灵活的千亿级去重能力，自动化全链路的数据自我迭代的Agentic能力。\n4. 负责设计与落地十万级并发下的Agentic环境合成与轨迹数据生产的数据基建与平台。\n5. 负责设计与落地面向文本/多模态/DiT预训练/后训练场景下的高性能Dataloader与训练时数据系统加速和稳定性保障。\n6. 面向模型持续学习与自我进化，建设统一、开放、可规模化的数据基础设施底座，打通数据发现、生产、治理、训练、评估与反馈闭环。\n- Data Infra/AI Infra出身，在基模团队/基模部门的",
-      "hc_score": 47,
-      "hc_level": "low",
-      "hc_signals": [
-        "近30天更新",
-        "JD偏宽泛"
-      ],
-      "match_score": 70,
-      "matched_skills": [
-        "Checkpoint / 分布式训练",
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
     },
     {
       "key": "bytedance::7698583687236520197",
@@ -2156,7 +1697,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -2184,9 +1725,183 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 1,
+      "days_alive": 2,
       "first_seen_at": "2026-12-17",
       "direction": "量化Infra"
+    },
+    {
+      "key": "xiaohongshu::9397",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "9397",
+      "title": "分布式存储底座研发-存储&数据库",
+      "department": "后端开发",
+      "city": "上海/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/9397",
+      "summary": "分布式存储底座RedStore是小红书自研的分布式存储平台，为业务提供高可用、低成本、高性能的EB级分布式存储底座服务，支持小红书内部的大数据计算、对象存储、表格存储、分布式数据库等产品。\n\n【工作职责】\n1、负责RedStore产品的整体架构设计，未来方向演进；\n2、负责核心功能的研发，包括设计、开发、测试和发布；\n3、负责支撑对象存储产品的落地。\n【任职资格】\n1、3年以上系统软件，如操作系统，存储系统，数据库系统，分布式系统等大规模系统软件开发经验；\n2、精通C/C++/golang等一门或多门语言；\n3、有相关存储底座研发经验的优先；\n4、良好的沟通能力和团队合作精神，有一定的组织协调能力和决策能力；\n5、有在充满变化的环境下克服困难达成目的的能力和决心。",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "xiaohongshu::14017",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "14017",
+      "title": "分布式存储研发工程师/专家-存储&数据库部",
+      "department": "基础后端",
+      "city": "上海/杭州/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/14017",
+      "summary": "-负责公司新一代统一分布式存储（对象+文件）的核心架构设计与研发。面向 EB 级海量数据，打造百Tbps 级超高带宽与微秒级极低延迟的高可用存储服务，全面支撑AGI、社交、推荐、搜索、电商、广告等核心业务场景\n-深入剖析大模型训练与推理的 I/O 特征，攻克集群计算中的 I/O带宽和延迟瓶颈与百亿文件等难题，保障采集、清洗、训练、发布等全流程在统一存储上无缝运行，彻底打破“存储墙”，极致提升 GPU 算力利用率。\n-紧跟下一代硬件架构趋势，结合 PCIe 5.0 高带宽特性与QLC、FDP等新型固态存储技术进行底层 I/O 栈重构；探索 CXL 内存/存储池化、DPU/SmartNIC 硬件卸载及 GPUDirect Storage 技术，实现极致的内核旁路（Bypass Kernel）与端到端零拷贝优化，不断突破单机与集群的性能极限。\n-计算机相关专业本科及以上学历，1年以上大规模分布式存储或文件系统研发经验；精通 C/C++",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "xiaohongshu::19886",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "19886",
+      "title": "存储业务研发工程师",
+      "department": "后端开发",
+      "city": "上海/杭州/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/19886",
+      "summary": "对象存储业务研发&存储离线业务研发方向\n\n一、对象存储业务研发\n【业务介绍】\n小红书存储提供高可靠、低成本、高性能的EB级别的云存储服务，支撑大模型训推、社交、推荐、搜索、电商、广告等核心业务场景。\n【工作职责】\n1、负责小红书对象存储统一网关的设计、开发、测试和发布，在EB级别存储规模下，提供百T级别带宽和毫秒级延迟；\n2、负责大模型训推、社交、推荐、搜索、电商、广告等核心业务的接入和支撑；\n3、负责对象存储产品的服务质量，保障吞吐延迟、可用性、可靠性达标，持续降低存储成本；\n【任职资格】\n1、1年以上系统软件，如操作系统，存储系统，数据库系统，分布式系统等大规模系统软件开发经验；\n2、精通C/C++/golang等一门或多门语言；\n3、熟悉S3协议有对象存储网关研发经验的优先；\n4、良好的沟通能力和团队合作精神，有一定的组织协调能力和决策能力；\n5、有在充满变化的环境下克服困难达成目的的能力和决心。\n\n二、存储离线业务研发方",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "xiaohongshu::12239",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "12239",
+      "title": "MySQL数据库内核工程师-存储&数据库",
+      "department": "基础后端",
+      "city": "上海/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/12239",
+      "summary": "【工作职责】\n1、内核开发与优化：负责MySQL数据库内核功能的开发与性能优化，确保数据库系统的高效运行；\n2、技术研究：主动跟踪和研究MySQL数据库技术的最新动态，将前沿技术应用到产品开发中；\n3、问题解决：深入分析和解决数据库运行中遇到的复杂技术问题，提升系统的稳定性和可靠性；\n4、团队协作：与团队成员紧密合作，分享技术经验，共同推动数据库技术的创新和进步。\n【任职要求】\n1、教育背景：本科及以上学历，计算机科学或相关专业；\n2、专业经验：3年以上MySQL数据库开发或内核优化经验，有实际的数据库系统设计和优化案例；\n3、编程技能：精通C/C++编程，熟悉MySQL源码和架构，具备良好的数据库理论基础；\n4、技术洞察力：对数据库性能优化有深刻理解，能够独立进行技术难题的攻关；\n5、沟通能力：具备出色的团队沟通能力和技术领导力，能够主动分享知识和引导团队技术方向；\n6、业界参与：积极参与开源社区，有贡献于MySQL或相关数据",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "通用AI Infra"
+    },
+    {
+      "key": "xiaohongshu::13937",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "13937",
+      "title": "分布式数据库研发工程师/专家-存储&数据库",
+      "department": "后端开发",
+      "city": "上海/杭州/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/13937",
+      "summary": "参与公司的图数据库、表格数据库、强一致性KV等产品的研发工作，支撑社交、推荐、搜索、电商、广告等核心业务场景；\n负责产品的能力建设，针对业务发展需要进行系统演进，提供高可用、高可靠、高性价比的分布式数据库产品；\n学习和吸纳业界优秀的技术和理论成果，积极探索和拓展新的产品能力，持续提升产品的技术和服务水平。\n有C/C++/Java/Go至少一种语言开发经验，熟悉算法、数据结构、操作系统知识；\n1年以上大规模分布式存储或分布式数据库系统研发经验，具备扎实的分布式系统功底；\n对技术有强烈的好奇心和热情，具备良好的分析和解决问题能力；\n熟悉HBase/Cassandra/TiDB/Nebula/OceanBase等数据库中的一个或多个系统者优先；\n有良好的编码能力和工程意识，不设边界，能主动补位。",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "xiaohongshu::13987",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "13987",
+      "title": "NoSQL数据库研发工程师/专家-存储&数据库部",
+      "department": "后端开发",
+      "city": "上海/杭州/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/13987",
+      "summary": "参与公司的NoSQL数据库产品研发工作，支撑社交、推荐、搜索、电商、广告等核心业务场景；\n负责产品的能力建设，针对业务发展需要进行系统演进，提供高可用、高可靠、高性价比的NoSQL数据库产品；\n学习和吸纳业界优秀的技术和理论成果，积极探索和拓展新的产品能力，持续提升产品的技术和服务水平；\n1年以上大规模NoSQL数据库系统或分布式存储系统研发经验，具备扎实的存储研发功底；\n精通C/C++/Golang一门或多门,  熟悉算法、数据结构、操作系统、存储系统知识；\n有KVRocks、PikiwiDB、HBase、Cassandra、TiKV、Redis等开源NoSQL产品经验者优先；\n具备优秀的自驱力和全局观，对技术有强烈的好奇心和热情，具备良好的分析和解决问题能力；",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "JD偏宽泛",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
     },
     {
       "key": "bytedance::7452259647422122247",
@@ -2204,7 +1919,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>722天(疑似存量)",
+        "挂岗>723天(疑似存量)",
         "方向具体(3个前沿词)"
       ],
       "match_score": 80,
@@ -2213,7 +1928,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2233,7 +1948,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>722天(疑似存量)",
+        "挂岗>723天(疑似存量)",
         "方向具体(3个前沿词)"
       ],
       "match_score": 80,
@@ -2242,7 +1957,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2262,7 +1977,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>493天(疑似存量)"
+        "挂岗>494天(疑似存量)"
       ],
       "match_score": 96,
       "matched_skills": [
@@ -2271,7 +1986,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -2291,7 +2006,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>219天(疑似存量)"
+        "挂岗>220天(疑似存量)"
       ],
       "match_score": 96,
       "matched_skills": [
@@ -2300,36 +2015,9 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
-    },
-    {
-      "key": "tencent::2095048211722059776",
-      "company_id": "tencent",
-      "company": "腾讯（混元/微信/云）",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "2095048211722059776",
-      "title": "腾讯云-AI Infra评测高级工程师",
-      "department": "CSIG",
-      "city": "深圳",
-      "updated_at": "2026-12-03",
-      "url": "http://careers.tencent.com/jobdesc.html?postId=2095048211722059776",
-      "summary": "1.负责腾讯云AI Infra平台及大语言模型的测试与评测工作，包括但不限于模型精度、推理性能、长稳压测、平台功能、高可用及环境建设能力等；\r\n2.负责分析产品需求、业务架构与大模型部署及推理配置变化，设计有针对性的评测方法与评测集，建设完善的模型评测体系；\r\n3.负责产品与模型评测的研效建设，包括但不限于大规模评测流水线、容器沙箱隔离、自动化门禁、评估结果有效性检验及测试诊断工具的开发工作；\r\n4.积极探索并引入测试新技术与方法，主导基于 Agent、Skill、MCP 的智能化测试、AI 评测提效与自动化闭环工作流建设，提升测试效率与交付质量。",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近14天更新(2026-12-03)"
-      ],
-      "match_score": 46,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
     },
     {
       "key": "bytedance::7698279172454156549",
@@ -2354,7 +2042,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2374,7 +2062,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>722天(疑似存量)",
+        "挂岗>723天(疑似存量)",
         "方向具体(3个前沿词)"
       ],
       "match_score": 76,
@@ -2383,66 +2071,9 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::21113",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "21113",
-      "title": "大模型MaaS推理资源调度系统工程师/专家",
-      "department": "引擎",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-08-16",
-      "url": "https://job.xiaohongshu.com/social/position/21113",
-      "summary": "我们正在建设面向万亿级 Token/日、万卡级异构 GPU 集群的 MaaS 调度系统，目标打造行业领先的大模型推理调度能力。你将负责核心调度系统建设，支撑多类大模型推理负载，通过在线离线混部、弹性调度和异构算力调度，在保障 SLA 的同时提升算力利用率、降低单位 Token 成本，让超大规模 MaaS 推理服务更稳、更快、更省。\n\n工作职责\n1、万亿级 Token/日吞吐优化：围绕 QPS、RPM/TPM、并发、Token 吞吐、TTFT、TPOT延迟等指标，优化推理服务整体吞吐和资源效率。\n2、在线推理与离线批推混部：在保障在线推理 SLA 的前提下，将批量推理、模型评测、数据生成、异步任务、低优先级推理等离线/准离线负载调度到闲置 GPU 资源中运行，提升集群整体利用率。\n3、弹性调度与成本优化：建设基于流量预测、队列状态、GPU 利用率/SMA、显存、KV Cache、模型热度等指标的弹性伸缩能力，实现容量预热、快速扩缩",
-      "hc_score": 45,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗>123天(疑似存量)",
-        "方向具体(2个前沿词)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::22765",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "22765",
-      "title": "大模型算法工程师（Safety & Ethos Expert 后训练方向）-TnS",
-      "department": "策略算法",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-11-13",
-      "url": "https://job.xiaohongshu.com/social/position/22765",
-      "summary": "1. 负责 Safety&Ethos Expert 基模的研究与建设，围绕大模型及 Agent 的安全、价值观与行为准则，提升模型对风险的识别、理解、判断与稳健响应能力。\n2. 负责模型安全与价值观对齐训练，探索预训练、SFT、偏好优化及强化学习等方法；建设高质量安全与价值观数据，推动安全能力融入模型训练与迭代。\n3. 建设大模型及 Agent 安全评测体系与 Benchmark，覆盖风险识别、指令遵循、拒答与边界处理、价值观判断及复杂任务执行等场景；探索自动化攻防，形成“评测—分析—训练”闭环。\n4. 探索模型安全能力的可解释性分析与风险监控方法，结合模型内部表征、输出行为及 Agent 执行过程，定位安全失效模式并推动治理策略迭代。\n5. 推动安全数据、模型能力与 Agent 环境协同建设，跟踪模型与 Agent 演进带来的新型风险，探索面向未来风险的评估、对齐与应对机制。\n\n\n1. 本科及以上学历，计算机、人工智能、数学等",
-      "hc_score": 45,
-      "hc_level": "low",
-      "hc_signals": [
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "RL Rollout / 训推协同",
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
     },
     {
       "key": "xiaohongshu::11259",
@@ -2468,9 +2099,36 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
+    },
+    {
+      "key": "xiaohongshu::3709",
+      "company_id": "xiaohongshu",
+      "company": "小红书",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "3709",
+      "title": "数据库中间件研发-存储&数据库",
+      "department": "基础后端",
+      "city": "上海/杭州/北京",
+      "updated_at": "2026-12-03",
+      "url": "https://job.xiaohongshu.com/social/position/3709",
+      "summary": "1、负责数据库中间件DTS（数据传输服务）& MySQL SDK & MySQL Proxy的功能设计、开发和运维；\n2、支持公司内部数据的异构同步、迁移、订阅、清洗、检索、校验以及修复等需求；\n3、负责DTS高可用架构，流程编排，双向同步等核心能力建设。\n\n\n1、大学本科或以上学历，计算机相关专业，1年以上后端开发经验；\n2、扎实的计算机基础知识，较强的学习能力和逻辑推理能力；\n3、熟练使用Java语言，熟悉 Spring 等主流web开发框架，能编写线程安全的代码；\n4、熟悉 MySQL、MongoDB、Redis、RocketMQ、Kafka、ElasticSearch等常用服务组件，理解不同类型存储系统的底层原理和适用场景；\n5、责任心强，能快速理解业务需求，完成技术设计，撰写规范的开发和设计文档，交付高质量、可维护的代码；\n6、有DTS、MySQL Proxy、MySQL  SDK相关经验者优先。",
+      "hc_score": 63,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "跨城放开沪杭"
+      ],
+      "match_score": 44,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "推理与KV"
     },
     {
       "key": "minimax::7654150208464668971",
@@ -2488,7 +2146,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>178天(疑似存量)",
+        "挂岗>179天(疑似存量)",
         "方向具体(3个前沿词)",
         "跨城放开沪杭"
       ],
@@ -2497,7 +2155,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2517,7 +2175,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>174天(疑似存量)",
+        "挂岗>175天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 82,
@@ -2526,7 +2184,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2546,7 +2204,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>337天(疑似存量)",
+        "挂岗>338天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 80,
@@ -2555,7 +2213,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2580,7 +2238,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2605,7 +2263,7 @@
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2632,7 +2290,7 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -2659,7 +2317,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2679,7 +2337,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>260天(疑似存量)",
+        "挂岗>261天(疑似存量)",
         "痛点明确(4个前沿词)"
       ],
       "match_score": 60,
@@ -2687,7 +2345,34 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "推理与KV"
+    },
+    {
+      "key": "tencent::2095048211722059776",
+      "company_id": "tencent",
+      "company": "腾讯（混元/微信/云）",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "2095048211722059776",
+      "title": "腾讯云-AI Infra评测高级工程师",
+      "department": "CSIG",
+      "city": "深圳",
+      "updated_at": "2026-12-03",
+      "url": "http://careers.tencent.com/jobdesc.html?postId=2095048211722059776",
+      "summary": "1.负责腾讯云AI Infra平台及大语言模型的测试与评测工作，包括但不限于模型精度、推理性能、长稳压测、平台功能、高可用及环境建设能力等；\r\n2.负责分析产品需求、业务架构与大模型部署及推理配置变化，设计有针对性的评测方法与评测集，建设完善的模型评测体系；\r\n3.负责产品与模型评测的研效建设，包括但不限于大规模评测流水线、容器沙箱隔离、自动化门禁、评估结果有效性检验及测试诊断工具的开发工作；\r\n4.积极探索并引入测试新技术与方法，主导基于 Agent、Skill、MCP 的智能化测试、AI 评测提效与自动化闭环工作流建设，提升测试效率与交付质量。",
+      "hc_score": 55,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新"
+      ],
+      "match_score": 46,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2714,7 +2399,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -2742,7 +2427,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -2770,35 +2455,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::22499",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "22499",
-      "title": "AI Infra SRE 工程师（正式）",
-      "department": "运维开发",
-      "city": "上海/北京",
-      "updated_at": "2026-10-19",
-      "url": "https://job.xiaohongshu.com/social/position/22499",
-      "summary": "负责司内AI平台和AI算力的日常运维、故障处理、资源管理和稳定性保障工作。\n负责AI相关配套资源的运维和管理支持工作，与供应商对接问题，保证资源服务可用性。\n建设算力/存储/网络/CPU 的 SLO 追踪与告警监控，推动利用率提升与低效治理。\n参与SRE运维平台建设，集成多集群的服务监控、资源管理、可观测等能力和定制化需求开发。\n保障 Dots 大模型推理服务高可用，覆盖部署、升级、发布准出、容灾演练全流程。\n本科及以上，计算机相关专业，5 年左右 SRE / 运维 / 基础设施研发经验；\n精通 Linux / Kubernetes/网络等基本知识，熟悉主流云厂商云服务与控制台操作\n熟悉至少一种以上开发语言(Python/Shell/Go)，具备独立开发运维平台或自动化工具的能力；\n熟悉 GPU 基础知识（型号、算力、显存、GPU 网络），有故障发现和排障能力；\n对大模型推理服务的调用全链路有清晰认知和运维经验；\n具备 SLO ",
-      "hc_score": 45,
-      "hc_level": "low",
-      "hc_signals": [
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2818,7 +2475,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1444天(疑似存量)",
+        "挂岗>1445天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 74,
@@ -2827,7 +2484,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2855,7 +2512,7 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -2875,7 +2532,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>632天(疑似存量)",
+        "挂岗>633天(疑似存量)",
         "方向具体(2个前沿词)"
       ],
       "match_score": 66,
@@ -2883,37 +2540,9 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
-    },
-    {
-      "key": "bytedance::7579103047949158709",
-      "company_id": "bytedance",
-      "company": "字节跳动（Seed/火山）",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "7579103047949158709",
-      "title": "大模型训练系统工程师-Data AML",
-      "department": "机器学习",
-      "city": "杭州",
-      "updated_at": "2025-12-02",
-      "url": "https://jobs.bytedance.com/experienced/position/7579103047949158709/detail",
-      "summary": "1、参与火山方舟训练系统研发，支持内外用户以Serverless形式使用方舟平台进行模型后训练(SFT、RL)；\n2、针对火山方舟复杂多租户训练场景设计弹性训练方案，支持在多机房多异构硬件下支持多租户混合训练，优化训练吞吐和稳定性；\n3、设计强化学习系统，提升训练效率，并设计用户友好的强化学习训练接口。\n1、熟练掌握Python，Rust，C++等一门或多门编程语言，编程风格良好，有框架设计和抽象能力；\n2、有训练框架设计或训练系统优化经验，参与过大模型训练工程或复杂分布式系统开发；\n3、乐于追踪和解决问题，喜欢钻研底层原理与性能瓶颈，擅长科学建模；\n4、以下条件为加分项：\n1）有扎实的体系结构优化经验，熟悉异构硬件、高性能网络特性；\n2）有科学优化的能力，能自主分析训练效率，并确定优化方向；\n3）对主流强化学习框架有了解，对于训练框架有技术品味跟洞察力。",
-      "hc_score": 37,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗>380天(疑似存量)",
-        "方向具体(2个前沿词)"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "RL Rollout / 训推协同",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
     },
     {
       "key": "bytedance::7579103608538368309",
@@ -2931,7 +2560,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>380天(疑似存量)",
+        "挂岗>381天(疑似存量)",
         "方向具体(2个前沿词)"
       ],
       "match_score": 66,
@@ -2939,7 +2568,35 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "RL Infra"
+    },
+    {
+      "key": "bytedance::7579103047949158709",
+      "company_id": "bytedance",
+      "company": "字节跳动（Seed/火山）",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "7579103047949158709",
+      "title": "大模型训练系统工程师-Data AML",
+      "department": "机器学习",
+      "city": "杭州",
+      "updated_at": "2025-12-02",
+      "url": "https://jobs.bytedance.com/experienced/position/7579103047949158709/detail",
+      "summary": "1、参与火山方舟训练系统研发，支持内外用户以Serverless形式使用方舟平台进行模型后训练(SFT、RL)；\n2、针对火山方舟复杂多租户训练场景设计弹性训练方案，支持在多机房多异构硬件下支持多租户混合训练，优化训练吞吐和稳定性；\n3、设计强化学习系统，提升训练效率，并设计用户友好的强化学习训练接口。\n1、熟练掌握Python，Rust，C++等一门或多门编程语言，编程风格良好，有框架设计和抽象能力；\n2、有训练框架设计或训练系统优化经验，参与过大模型训练工程或复杂分布式系统开发；\n3、乐于追踪和解决问题，喜欢钻研底层原理与性能瓶颈，擅长科学建模；\n4、以下条件为加分项：\n1）有扎实的体系结构优化经验，熟悉异构硬件、高性能网络特性；\n2）有科学优化的能力，能自主分析训练效率，并确定优化方向；\n3）对主流强化学习框架有了解，对于训练框架有技术品味跟洞察力。",
+      "hc_score": 37,
+      "hc_level": "low",
+      "hc_signals": [
+        "挂岗>381天(疑似存量)",
+        "方向具体(2个前沿词)"
+      ],
+      "match_score": 66,
+      "matched_skills": [
+        "RL Rollout / 训推协同",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -2959,7 +2616,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>280天(疑似存量)",
+        "挂岗>281天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -2969,37 +2626,9 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
-    },
-    {
-      "key": "xiaohongshu::21895",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "21895",
-      "title": "Agent 基础设施工程师 - Agent Infrastructure Engineer",
-      "department": "机器学习平台",
-      "city": "上海/北京",
-      "updated_at": "2026-10-17",
-      "url": "https://job.xiaohongshu.com/social/position/21895",
-      "summary": "岗位说明\n1.负责公司级Agent平台的核心基础设施和 Agent 生产运行底座建设，为不同 Agent 架构提供统一、稳定、高性能、可扩展的运行环境\n2.工作范围不仅局限于传统 Runtime，而是覆盖 Agent Harness Kernel、Execution Runtime、Durable Execution、模型与工具调用、状态管理、Context Runtime、Sandbox、调度、可靠性、性能和成本等核心基础设施\n3.目标是构建一个不绑定特定 Agent Framework 或架构范式的通用 Agent Infrastructure，使 ReAct、Workflow、Deep Research、Multi-Agent、Long-Horizon Task 等不同 Agent 能够低成本接入并稳定运行\n\n核心职责\n1. Agent Runtime / Harness Kernel 建设：参与设计和实现 Agent R",
-      "hc_score": 41,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗61天",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "RL Infra"
     },
     {
       "key": "bytedance::7450383620323674376",
@@ -3017,7 +2646,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>727天(疑似存量)"
+        "挂岗>728天(疑似存量)"
       ],
       "match_score": 80,
       "matched_skills": [
@@ -3025,7 +2654,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3045,7 +2674,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>727天(疑似存量)"
+        "挂岗>728天(疑似存量)"
       ],
       "match_score": 80,
       "matched_skills": [
@@ -3053,7 +2682,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3080,7 +2709,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3107,7 +2736,7 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3127,7 +2756,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>210天(疑似存量)",
+        "挂岗>211天(疑似存量)",
         "方向具体(2个前沿词)"
       ],
       "match_score": 62,
@@ -3135,7 +2764,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3155,7 +2784,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>632天(疑似存量)",
+        "挂岗>633天(疑似存量)",
         "方向具体(2个前沿词)"
       ],
       "match_score": 62,
@@ -3163,7 +2792,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3183,7 +2812,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>388天(疑似存量)",
+        "挂岗>389天(疑似存量)",
         "方向具体(2个前沿词)"
       ],
       "match_score": 62,
@@ -3191,7 +2820,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -3211,7 +2840,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>211天(疑似存量)",
+        "挂岗>212天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 88,
@@ -3220,7 +2849,7 @@
         "推理引擎 / KV Cache",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "RL Infra"
     },
@@ -3240,7 +2869,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>727天(疑似存量)"
+        "挂岗>728天(疑似存量)"
       ],
       "match_score": 76,
       "matched_skills": [
@@ -3248,35 +2877,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::13703",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "13703",
-      "title": "大模型推理研发专家",
-      "department": "引擎",
-      "city": "上海/杭州/北京/深圳",
-      "updated_at": "2026-09-09",
-      "url": "https://job.xiaohongshu.com/social/position/13703",
-      "summary": "我们是小红书中台大模型 Infra 团队，专注打造领先易用的「AI 大模型全链路基础设施」！团队深耕大模型「数-训-压-推-评」技术闭环，在大模型训练加速、模型压缩、推理优化、部署提效等方向积累了深厚的技术优势，基于 RedAccel 训练引擎、RedSlim 压缩工具、RedServing 推理部署引擎、DirectLLM 大模型 API 服务、QuickSilver 大模型生产部署平台等核心产品，持续赋能社区、商业、交易、安全、数平、研效等多个核心业务，实现 AI 技术高效落地！\n\n工作职责：\n推理框架研发： 参与 rLLM 推理框架研发，支撑 LLM、MLLM、DiT 等模型的高性能在线推理。\n分布式推理能力建设： 参与 KV Router、PD 分离 / EPD 分离、KV Cache 管理、Prefix Cache 复用、动态请求调度等核心能力建设。\n推理性能优化： 围绕 TTFT、TPOT、吞吐、并发能力、GPU 利",
-      "hc_score": 31,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗>99天(疑似存量)",
-        "跨城放开沪杭"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3296,7 +2897,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>477天(疑似存量)",
+        "挂岗>478天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 66,
@@ -3304,7 +2905,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3331,7 +2932,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -3351,7 +2952,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>161天(疑似存量)",
+        "挂岗>162天(疑似存量)",
         "方向具体(3个前沿词)"
       ],
       "match_score": 58,
@@ -3359,7 +2960,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -3379,41 +2980,14 @@
       "hc_score": 33,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗70天"
+        "挂岗71天"
       ],
       "match_score": 62,
       "matched_skills": [
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "xiaohongshu::17978",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "17978",
-      "title": "大模型高性能推理研发工程师/专家",
-      "department": "引擎",
-      "city": "北京",
-      "updated_at": "2026-09-22",
-      "url": "https://job.xiaohongshu.com/social/position/17978",
-      "summary": "我们是小红书中台大模型 Infra 团队，专注打造领先易用的「AI 大模型全链路基础设施」！团队深耕大模型「数-训-压-推-评」技术闭环，在大模型训练加速、模型压缩、推理优化、部署提效等方向积累了深厚的技术优势，基于 RedAccel 训练引擎、RedSlim 压缩工具、RedServing 推理部署引擎、DirectLLM 大模型 API 服务、QuickSilver 大模型生产部署平台等核心产品，持续赋能社区、商业、交易、安全、数平、研效等多个核心业务，实现 AI 技术高效落地！\n\n工作职责：\n推理框架研发： 参与 rLLM 推理框架研发，支撑 LLM、MLLM、DiT 等模型的高性能在线推理。\n分布式推理能力建设： 参与 KV Router、PD 分离 / EPD 分离、KV Cache 管理、Prefix Cache 复用、动态请求调度等核心能力建设。\n推理性能优化： 围绕 TTFT、TPOT、吞吐、并发能力、GPU 利",
-      "hc_score": 33,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗86天"
-      ],
-      "match_score": 62,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3433,7 +3007,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>99天(疑似存量)"
+        "挂岗>100天(疑似存量)"
       ],
       "match_score": 74,
       "matched_skills": [
@@ -3441,7 +3015,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -3466,7 +3040,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -3491,7 +3065,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -3511,7 +3085,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>104天(疑似存量)",
+        "挂岗>105天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -3519,7 +3093,7 @@
       "matched_skills": [
         "Checkpoint / 分布式训练"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -3539,7 +3113,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>511天(疑似存量)",
+        "挂岗>512天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 82,
@@ -3548,7 +3122,7 @@
         "Checkpoint / 分布式训练",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -3575,7 +3149,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -3602,7 +3176,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -3629,7 +3203,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3656,7 +3230,7 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -3680,7 +3254,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3704,7 +3278,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3728,7 +3302,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3752,7 +3326,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3776,7 +3350,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3800,7 +3374,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3827,7 +3401,7 @@
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -3852,7 +3426,7 @@
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -3872,7 +3446,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>132天(疑似存量)",
+        "挂岗>133天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -3881,7 +3455,7 @@
         "RL Rollout / 训推协同",
         "Checkpoint / 分布式训练"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -3901,7 +3475,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>156天(疑似存量)",
+        "挂岗>157天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 58,
@@ -3909,7 +3483,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -3929,7 +3503,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>678天(疑似存量)",
+        "挂岗>679天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 58,
@@ -3937,7 +3511,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -3957,7 +3531,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>168天(疑似存量)",
+        "挂岗>169天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 58,
@@ -3965,7 +3539,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -3985,7 +3559,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>203天(疑似存量)",
+        "挂岗>204天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 58,
@@ -3993,7 +3567,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "推理与KV"
     },
@@ -4013,7 +3587,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>2654天(疑似存量)",
+        "挂岗>2655天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4022,7 +3596,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4042,14 +3616,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>273天(疑似存量)"
+        "挂岗>274天(疑似存量)"
       ],
       "match_score": 66,
       "matched_skills": [
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4069,7 +3643,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1077天(疑似存量)",
+        "挂岗>1078天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4078,7 +3652,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -4098,7 +3672,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>364天(疑似存量)",
+        "挂岗>365天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4107,7 +3681,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4127,7 +3701,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1721天(疑似存量)",
+        "挂岗>1722天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4136,7 +3710,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4161,7 +3735,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -4186,7 +3760,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "量化Infra"
     },
@@ -4206,14 +3780,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>251天(疑似存量)"
+        "挂岗>252天(疑似存量)"
       ],
       "match_score": 62,
       "matched_skills": [
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4233,14 +3807,14 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>653天(疑似存量)",
+        "挂岗>654天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 52,
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -4266,7 +3840,7 @@
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -4286,41 +3860,16 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>245天(疑似存量)"
+        "挂岗>246天(疑似存量)"
       ],
       "match_score": 60,
       "matched_skills": [
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
-    },
-    {
-      "key": "jumptrading::7809758",
-      "company_id": "jumptrading",
-      "company": "Jump Trading（外资顶级量化）",
-      "tier": "target",
-      "category": "上海头部量化",
-      "job_id": "7809758",
-      "title": "Senior Software Engineer  | Core Development",
-      "department": "Core Engineering / Quant Infra",
-      "city": "上海",
-      "updated_at": "2026-11-20",
-      "url": "https://www.jumptrading.com/hr/job?gh_jid=7809758",
-      "summary": "Jump Trading（外资顶级量化） 官方 Greenhouse 在招岗位（地点：Singapore, Hong Kong or Shanghai，更新于 2026-11-20）。",
-      "hc_score": 47,
-      "hc_level": "low",
-      "hc_signals": [
-        "近30天更新",
-        "JD偏宽泛"
-      ],
-      "match_score": 30,
-      "matched_skills": [],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "量化Infra"
     },
     {
       "key": "jumptrading::7929540",
@@ -4343,7 +3892,7 @@
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -4367,7 +3916,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -4387,7 +3936,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>100天(疑似存量)",
+        "挂岗>101天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 68,
@@ -4396,7 +3945,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -4416,7 +3965,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1855天(疑似存量)",
+        "挂岗>1856天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4425,7 +3974,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -4445,7 +3994,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>2435天(疑似存量)",
+        "挂岗>2436天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4454,7 +4003,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -4474,7 +4023,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>497天(疑似存量)",
+        "挂岗>498天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4483,7 +4032,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -4503,7 +4052,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>2118天(疑似存量)",
+        "挂岗>2119天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4512,7 +4061,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -4532,7 +4081,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>507天(疑似存量)",
+        "挂岗>508天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4541,7 +4090,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -4561,7 +4110,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>112天(疑似存量)",
+        "挂岗>113天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4570,7 +4119,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -4590,7 +4139,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>283天(疑似存量)",
+        "挂岗>284天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4599,7 +4148,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4619,7 +4168,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>111天(疑似存量)",
+        "挂岗>112天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -4628,7 +4177,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -4652,7 +4201,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4678,7 +4227,7 @@
       "matched_skills": [
         "推理引擎 / KV Cache"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4698,13 +4247,13 @@
       "hc_score": 33,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗62天"
+        "挂岗63天"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -4724,7 +4273,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>392天(疑似存量)",
+        "挂岗>393天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 66,
@@ -4732,7 +4281,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4752,7 +4301,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>419天(疑似存量)",
+        "挂岗>420天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 66,
@@ -4760,7 +4309,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -4780,7 +4329,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>106天(疑似存量)",
+        "挂岗>107天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 66,
@@ -4788,7 +4337,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -4808,7 +4357,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>106天(疑似存量)",
+        "挂岗>107天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 66,
@@ -4816,7 +4365,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -4836,7 +4385,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>178天(疑似存量)",
+        "挂岗>179天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 66,
@@ -4844,7 +4393,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -4864,7 +4413,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>296天(疑似存量)",
+        "挂岗>297天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 66,
@@ -4872,7 +4421,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -4892,14 +4441,14 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>632天(疑似存量)",
+        "挂岗>633天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 46,
       "matched_skills": [
         "Checkpoint / 分布式训练"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -4919,14 +4468,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>400天(疑似存量)"
+        "挂岗>401天(疑似存量)"
       ],
       "match_score": 54,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -4946,14 +4495,14 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>153天(疑似存量)",
+        "挂岗>154天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -4973,14 +4522,14 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>153天(疑似存量)",
+        "挂岗>154天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5000,44 +4549,16 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>932天(疑似存量)",
+        "挂岗>933天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
-    },
-    {
-      "key": "bytedance::7688116440469997877",
-      "company_id": "bytedance",
-      "company": "字节跳动（Seed/火山）",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "7688116440469997877",
-      "title": "Senior Development Engineer, Physical AI Infra",
-      "department": "研发",
-      "city": "圣何塞/Senior/Development/E",
-      "updated_at": "2026-09-21",
-      "url": "https://jobs.bytedance.com/experienced/position/7688116440469997877/detail",
-      "summary": "About the team \nThe Infra-Compute division builds large-scale, highly available cloud and AI infrastructure that powers our public cloud offerings and internal products. Our US team develops technologies across AI training, inference, and agent infrastructure.\nWe are expanding this work into Physical AI: intelligent systems that perceive, reason, and act in the physical world. The team focuses on infrastructure for P",
-      "hc_score": 40,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗87天",
-        "新开HC",
-        "JD偏宽泛"
-      ],
-      "match_score": 32,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime"
-      ],
-      "days_alive": 1,
-      "first_seen_at": "2026-12-17",
-      "direction": "通用AI Infra"
     },
     {
       "key": "bytedance::7366449232540141861",
@@ -5055,7 +4576,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>953天(疑似存量)",
+        "挂岗>954天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 62,
@@ -5063,7 +4584,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5083,7 +4604,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>463天(疑似存量)",
+        "挂岗>464天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 62,
@@ -5091,7 +4612,7 @@
         "RL Rollout / 训推协同",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -5111,7 +4632,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>428天(疑似存量)",
+        "挂岗>429天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 62,
@@ -5119,7 +4640,7 @@
         "RL Rollout / 训推协同",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -5139,7 +4660,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>824天(疑似存量)",
+        "挂岗>825天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -5147,7 +4668,7 @@
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -5167,7 +4688,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>123天(疑似存量)",
+        "挂岗>124天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -5175,7 +4696,7 @@
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -5201,7 +4722,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5227,7 +4748,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5247,7 +4768,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>191天(疑似存量)",
+        "挂岗>192天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5255,7 +4776,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -5275,7 +4796,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>601天(疑似存量)",
+        "挂岗>602天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5283,7 +4804,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -5303,7 +4824,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>601天(疑似存量)",
+        "挂岗>602天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5311,7 +4832,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -5331,7 +4852,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1331天(疑似存量)",
+        "挂岗>1332天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5339,7 +4860,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5359,7 +4880,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1618天(疑似存量)",
+        "挂岗>1619天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5367,7 +4888,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5387,7 +4908,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>2074天(疑似存量)",
+        "挂岗>2075天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5395,7 +4916,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "存储与Checkpoint"
     },
@@ -5415,7 +4936,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1197天(疑似存量)",
+        "挂岗>1198天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 58,
@@ -5423,7 +4944,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -5448,7 +4969,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5473,7 +4994,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5498,7 +5019,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5523,7 +5044,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5548,7 +5069,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5573,7 +5094,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -5593,7 +5114,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>191天(疑似存量)",
+        "挂岗>192天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -5601,9 +5122,37 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
+    },
+    {
+      "key": "bytedance::7552737765198514439",
+      "company_id": "bytedance",
+      "company": "字节跳动（Seed/火山）",
+      "tier": "target",
+      "category": "大厂核心",
+      "job_id": "7552737765198514439",
+      "title": "通信AI/ML Infra工程师-豆包手机助手（北京/深圳）",
+      "department": "客户端",
+      "city": "北京/深圳",
+      "updated_at": "2025-09-22",
+      "url": "https://jobs.bytedance.com/experienced/position/7552737765198514439/detail",
+      "summary": "1、参与网络和无线通信领域ML机器学习模型和GenAI工具链Infra系统建设；\n2、进行Boost/DNN/RL/LLM等模型在端侧部署与运行优化工作，支持高精度推理、低延迟响应与功耗优化等关键能力的实现；\n3、面向通信业务场景（如网络优化、用户行为建模、无线环境感知等），识别AI/ML系统落地过程中的技术瓶颈，并参与持续学习、稀疏标签建模、意图理解等方向的工程实践；\n4、参与AI/ML Infra的训练与推理系统开发，包括模型训练流水线、推理服务、性能监控与自动化工具建设；\n5、开展通信与AI交叉领域前沿技术的调研工作，助力团队整体技术竞争力提升。\n1、本科及以上学历，计算机和通信相关专业；\n2、熟悉至少一种深度学习框架（PyTorch/TensorFlow等），具备基础模型训练与推理经验；有端侧推理、模型压缩或性能优化经验者优先；\n3、对AI/ML Infra、推荐系统、Agentic System、端侧AI或通信智能化方",
+      "hc_score": 15,
+      "hc_level": "low",
+      "hc_signals": [
+        "挂岗>452天(疑似存量)",
+        "JD偏宽泛"
+      ],
+      "match_score": 54,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "RL Infra"
     },
     {
       "key": "bytedance::7226316539632470330",
@@ -5621,7 +5170,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1331天(疑似存量)",
+        "挂岗>1332天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -5629,7 +5178,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5649,7 +5198,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>2711天(疑似存量)",
+        "挂岗>2712天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -5657,7 +5206,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5677,7 +5226,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1189天(疑似存量)",
+        "挂岗>1190天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -5685,7 +5234,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5705,7 +5254,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>2016天(疑似存量)",
+        "挂岗>2017天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -5713,7 +5262,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5733,7 +5282,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>98天(疑似存量)",
+        "挂岗>99天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -5741,7 +5290,7 @@
         "RL Rollout / 训推协同",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -5761,7 +5310,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>610天(疑似存量)",
+        "挂岗>611天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -5769,7 +5318,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5789,7 +5338,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>247天(疑似存量)",
+        "挂岗>248天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -5797,7 +5346,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5817,7 +5366,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>128天(疑似存量)",
+        "挂岗>129天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -5825,7 +5374,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -5845,14 +5394,14 @@
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗69天",
+        "挂岗70天",
         "JD偏宽泛"
       ],
       "match_score": 40,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5872,14 +5421,14 @@
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗69天",
+        "挂岗70天",
         "JD偏宽泛"
       ],
       "match_score": 40,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -5899,14 +5448,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>126天(疑似存量)",
+        "挂岗>127天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 52,
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -5926,14 +5475,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>150天(疑似存量)",
+        "挂岗>151天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 52,
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "具身Infra"
     },
@@ -5953,7 +5502,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1981天(疑似存量)",
+        "挂岗>1982天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 46,
@@ -5961,7 +5510,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -5985,7 +5534,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6009,7 +5558,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6033,7 +5582,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6057,7 +5606,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6081,7 +5630,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6105,7 +5654,7 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6129,35 +5678,35 @@
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
     {
-      "key": "bytedance::7688118133320763653",
+      "key": "bytedance::7688124103903414581",
       "company_id": "bytedance",
       "company": "字节跳动（Seed/火山）",
       "tier": "target",
       "category": "大厂核心",
-      "job_id": "7688118133320763653",
-      "title": "Senior Research Scientist, Physical AI Infra",
+      "job_id": "7688124103903414581",
+      "title": "Senior Development Engineer, Physical AI Infra",
       "department": "研发",
-      "city": "圣何塞/Senior/Research/Scie",
+      "city": "西雅图/Senior/Development/E",
       "updated_at": "2026-09-21",
-      "url": "https://jobs.bytedance.com/experienced/position/7688118133320763653/detail",
+      "url": "https://jobs.bytedance.com/experienced/position/7688124103903414581/detail",
       "summary": "About the team:\nThe Infra-Compute division builds large-scale, highly available cloud and AI infrastructure that powers our public cloud offerings and internal products. Our US team develops technologies across AI training, inference, and agent infrastructure.\nWe are expanding this work into Physical AI: intelligent systems that perceive, reason, and act in the physical world. The team focuses on infrastructure for P",
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗87天",
+        "挂岗88天",
         "JD偏宽泛"
       ],
       "match_score": 32,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
+      "days_alive": 4,
+      "first_seen_at": "2026-12-15",
       "direction": "通用AI Infra"
     },
     {
@@ -6176,14 +5725,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>244天(疑似存量)",
+        "挂岗>245天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 44,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6203,14 +5752,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>129天(疑似存量)",
+        "挂岗>130天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 44,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -6230,14 +5779,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>371天(疑似存量)",
+        "挂岗>372天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6257,14 +5806,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>182天(疑似存量)",
+        "挂岗>183天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6284,12 +5833,12 @@
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗79天",
+        "挂岗80天",
         "JD偏宽泛"
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6309,42 +5858,16 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>244天(疑似存量)",
+        "挂岗>245天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 40,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
-    },
-    {
-      "key": "xiaohongshu::16080",
-      "company_id": "xiaohongshu",
-      "company": "小红书",
-      "tier": "target",
-      "category": "大厂核心",
-      "job_id": "16080",
-      "title": "大模型推理服务(MaaS)研发工程师/专家",
-      "department": "引擎",
-      "city": "上海/杭州/北京",
-      "updated_at": "2026-09-03",
-      "url": "https://job.xiaohongshu.com/social/position/16080",
-      "summary": "我们是小红书中台大模型 Infra 团队，专注打造领先易用的「AI 大模型全链路基础设施」！团队深耕大模型「数-训-压-推-评」技术闭环，在大模型训练加速、模型压缩、推理优化、部署提效等方向积累了深厚的技术优势，基于 RedAccel 训练引擎、RedSlim 压缩工具、RedServing 推理部署引擎、DirectLLM 大模型 API 服务、QuickSilver 大模型生产部署平台等核心产品，持续赋能社区、商业、交易、安全、数平、研效等多个核心业务，实现 AI 技术高效落地！\nDirectLLM是小红书内部面向各业务场景建设的大模型API服务产品，通过标准化API接口提供LLM/MLLM等大模型推理服务，致力于为AI应用开发者提供品类丰富、数量众多的模型选择，并通过API接口为其提供开箱即用、能力卓越、成本经济的模型服务，各领域模型的能力均可通过统一的API和SDK来实现被不同业务系统集成。\n\n核心职责\n1、MaaS 平",
-      "hc_score": 23,
-      "hc_level": "low",
-      "hc_signals": [
-        "挂岗>105天(疑似存量)",
-        "JD偏宽泛",
-        "跨城放开沪杭"
-      ],
-      "match_score": 30,
-      "matched_skills": [],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
     },
     {
       "key": "minimax::7298992466148018470",
@@ -6362,13 +5885,13 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1135天(疑似存量)",
+        "挂岗>1136天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -6388,13 +5911,13 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>129天(疑似存量)",
+        "挂岗>130天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6414,13 +5937,13 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>92天(疑似存量)",
+        "挂岗>93天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6440,14 +5963,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>244天(疑似存量)",
+        "挂岗>245天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 32,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6467,14 +5990,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>199天(疑似存量)",
+        "挂岗>200天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 32,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6494,12 +6017,12 @@
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗69天",
+        "挂岗70天",
         "JD偏宽泛"
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6519,12 +6042,12 @@
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗84天",
+        "挂岗85天",
         "JD偏宽泛"
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "量化Infra"
     },
@@ -6544,12 +6067,12 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>841天(疑似存量)",
+        "挂岗>842天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 26,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -6569,12 +6092,12 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>745天(疑似存量)",
+        "挂岗>746天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6594,12 +6117,12 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>568天(疑似存量)",
+        "挂岗>569天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 18,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -6619,7 +6142,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>94天(疑似存量)",
+        "挂岗>95天(疑似存量)",
         "痛点明确(4个前沿词)",
         "跨城放开沪杭"
       ],
@@ -6630,7 +6153,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -6650,7 +6173,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>609天(疑似存量)",
+        "挂岗>610天(疑似存量)",
         "痛点明确(5个前沿词)",
         "跨城放开沪杭"
       ],
@@ -6661,7 +6184,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -6681,7 +6204,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>973天(疑似存量)",
+        "挂岗>974天(疑似存量)",
         "痛点明确(8个前沿词)",
         "跨城放开沪杭"
       ],
@@ -6692,7 +6215,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -6712,7 +6235,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>406天(疑似存量)",
+        "挂岗>407天(疑似存量)",
         "痛点明确(8个前沿词)",
         "跨城放开沪杭"
       ],
@@ -6723,37 +6246,9 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
-    },
-    {
-      "key": "netease::80299",
-      "company_id": "netease",
-      "company": "网易",
-      "tier": "practice",
-      "category": "二线互联网",
-      "job_id": "80299",
-      "title": "大模型推理优化工程师",
-      "department": "音乐事业部",
-      "city": "杭州",
-      "updated_at": "2026-12-03",
-      "url": "https://hr.163.com/job-detail.html?id=80299",
-      "summary": "1. 大模型推理性能优化：负责云音乐内部及主流开源大模型（如Qwen、DeepSeek等）的高性能部署与推理优化。深入掌握SGLang、vLLM、TensorRT-LLM等主流框架，通过算子优化、显存管理、调度策略调优等手段，持续突破推理系统的吞吐与延迟瓶颈，打造业界SOTA的推理性能。\n2. 搜推广场景推理服务建设：负责搜索、广告、推荐场景下的模型推理服务研发。基于ONNX Runtime、TensorRT等引擎，深度优化GPU/CPU上的模型推理效率，构建高吞吐、低延迟、稳定可靠的在线推理服务，直接赋能核心业务场景。\n\n1. 扎实的编程基础，熟练掌握Python或C/C++，具备优秀的工程实践能力。\n2. 深入理解主流推理引擎（如PyTorch、SGLang、vLLM、TensorRT等）的架构与实现原理，并有实际性能调优经验。\n3. 熟悉分布式推理、模型量化等技术，在算子优化、访存优化、通信优化等任一方向有深入实践者优先。",
-      "hc_score": 77,
-      "hc_level": "high",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "方向具体(2个前沿词)"
-      ],
-      "match_score": 66,
-      "matched_skills": [
-        "推理引擎 / KV Cache",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
     },
     {
       "key": "xpeng::7685328628490815807",
@@ -6771,7 +6266,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>94天(疑似存量)",
+        "挂岗>95天(疑似存量)",
         "方向具体(3个前沿词)",
         "跨城放开沪杭"
       ],
@@ -6782,9 +6277,37 @@
         "Checkpoint / 分布式训练",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
+    },
+    {
+      "key": "netease::80299",
+      "company_id": "netease",
+      "company": "网易",
+      "tier": "practice",
+      "category": "二线互联网",
+      "job_id": "80299",
+      "title": "大模型推理优化工程师",
+      "department": "音乐事业部",
+      "city": "杭州",
+      "updated_at": "2026-12-03",
+      "url": "https://hr.163.com/job-detail.html?id=80299",
+      "summary": "1. 大模型推理性能优化：负责云音乐内部及主流开源大模型（如Qwen、DeepSeek等）的高性能部署与推理优化。深入掌握SGLang、vLLM、TensorRT-LLM等主流框架，通过算子优化、显存管理、调度策略调优等手段，持续突破推理系统的吞吐与延迟瓶颈，打造业界SOTA的推理性能。\n2. 搜推广场景推理服务建设：负责搜索、广告、推荐场景下的模型推理服务研发。基于ONNX Runtime、TensorRT等引擎，深度优化GPU/CPU上的模型推理效率，构建高吞吐、低延迟、稳定可靠的在线推理服务，直接赋能核心业务场景。\n\n1. 扎实的编程基础，熟练掌握Python或C/C++，具备优秀的工程实践能力。\n2. 深入理解主流推理引擎（如PyTorch、SGLang、vLLM、TensorRT等）的架构与实现原理，并有实际性能调优经验。\n3. 熟悉分布式推理、模型量化等技术，在算子优化、访存优化、通信优化等任一方向有深入实践者优先。",
+      "hc_score": 69,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "方向具体(2个前沿词)"
+      ],
+      "match_score": 66,
+      "matched_skills": [
+        "推理引擎 / KV Cache",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "推理与KV"
     },
     {
       "key": "xpeng::7683872998671190299",
@@ -6802,7 +6325,7 @@
       "hc_score": 53,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>98天(疑似存量)",
+        "挂岗>99天(疑似存量)",
         "痛点明确(5个前沿词)",
         "跨城放开沪杭"
       ],
@@ -6812,35 +6335,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "推理与KV"
-    },
-    {
-      "key": "netease::74021",
-      "company_id": "netease",
-      "company": "网易",
-      "tier": "practice",
-      "category": "二线互联网",
-      "job_id": "74021",
-      "title": "AI Infra 研发专家",
-      "department": "技术中心",
-      "city": "广州",
-      "updated_at": "2026-12-03",
-      "url": "https://hr.163.com/job-detail.html?id=74021",
-      "summary": "1.构建企业级云原生机器学习平台，支持模型开发、训练、部署的全生命周期管理\n2.参与核心技术组件研发，包括分布式训练调度、模型版本管理、模型服务化与推理优化\n3.建立 GPU 算力精细化运营体系，通过异构计算调度、弹性伸缩等手段降低大模型训练与推理成本\n4.建立完善的监控告警体系，确保系统高可用性和安全性\n5,与算法团队、业务团队深度协作，理解需求并提供技术解决方案\n1. 有大规模K8s集群管理经验，熟悉容器技术、服务网格和云原生CI/CD工具链。\n2. 熟悉主流机器学习框架（TensorFlow/PyTorch），深入理解分布式训练原理（数据并行、模型并行）。\n3. 有MLOps平台构建经验，熟悉Kubeflow、MLflow、Ray等工具，了解模型优化技术。\n4. 深入理解GPU工作原理和调度机制，熟悉NVIDIA GPU架构，有GPU集群管理和资源调度经验。\n5. 熟练掌握 Python/Go，具备优秀的分布式系统设计能力",
-      "hc_score": 77,
-      "hc_level": "high",
-      "hc_signals": [
-        "近14天更新(2026-12-03)",
-        "方向具体(2个前沿词)"
-      ],
-      "match_score": 48,
-      "matched_skills": [
-        "Checkpoint / 分布式训练",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -6860,7 +6355,7 @@
       "hc_score": 47,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗69天",
+        "挂岗70天",
         "方向具体(2个前沿词)"
       ],
       "match_score": 82,
@@ -6869,7 +6364,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -6885,7 +6380,7 @@
       "city": "上海/北京/深圳/苏州",
       "updated_at": "2026-11-23",
       "url": "https://momenta.jobs.feishu.cn/index/position/7711297329672489266/detail",
-      "summary": "职位描述\n1、负责海量智驾视频数据存储系统的设计、开发与架构演进，持续提升系统性能、容量和可靠性；\n2、建设高并发数据访问能力，通过数据分片、多级缓存、异构存储和数据分级等技术持续优化TCO；\n3、面向大规模高并发多模态AI训练场景，持续打磨存储引擎性能、提升资源使用效率，推动业务降本增效；\n4、熟悉网络与存储协议栈，SPDK、DPDK等高性能存储技术，熟悉AI技术及相关基础设施。\n1、熟练掌握 Go、C/C++、Python、Rust 等至少两门编程语言；\n2、熟悉分布式数据库、缓存或存储系统，理解事务、一致性及 Paxos、Raft 等共识机制；\n3、有大规模分布式存储的开发，优化，运维经验，熟悉智算网络架构；\n4、熟悉 JuiceFS、Alluxio、Redis、HDFS、Ceph、ZooKeeper 等系统，有 30PB 以上存储集群的运维和异常定位经验；\n5、熟悉网络与存储协议栈，SPDK、DPDK 等高性能存储技术；",
+      "summary": "职位描述\n1、负责海量智驾视频数据存储系统的设计、开发与架构演进，持续提升系统性能、容量和可靠性；\n2、面向大规模高并发智驾模型训练场景，实现高吞吐的数据缓存系统，持续打磨存储引擎性能、保障系统稳定运行，推动业务降本增效；\n3、建设高并发数据访问能力，通过数据分片、多级缓存、异构存储和数据分级等技术持续优化TCO；\n4、熟悉网络与存储协议栈，SPDK、DPDK等高性能存储技术，熟悉AI技术及相关基础设施。\n职位要求\n1、本科及以上学历，3年及以上高性能文件存储架构研发经验；\n2、熟练掌握Go、C/C++、Python、Rust等至少两门编程语言，能够熟练使用Coding Agent进行业务研发；\n3、熟悉分布式缓存或其他存储系统，理解一致性及Paxos、Raft等共识机制，有大规模分布式存储的开发，优化，运维经验，熟悉智算网络架构；\n4、熟悉JuiceFS、Alluxio、Redis、HDFS、Ceph、ZooKeeper等系统",
       "hc_score": 63,
       "hc_level": "medium",
       "hc_signals": [
@@ -6897,35 +6392,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
-      "first_seen_at": "2026-12-10",
-      "direction": "存储与Checkpoint"
-    },
-    {
-      "key": "momenta::7712411120372123955",
-      "company_id": "momenta",
-      "company": "Momenta（智驾/世界模型）",
-      "tier": "practice",
-      "category": "车企",
-      "job_id": "7712411120372123955",
-      "title": "高性能存储研发专家",
-      "department": "研发",
-      "city": "上海/北京/深圳/苏州",
-      "updated_at": "2026-11-26",
-      "url": "https://momenta.jobs.feishu.cn/index/position/7712411120372123955/detail",
-      "summary": "1、负责海量智驾视频数据存储系统的设计、开发与架构演进，持续提升系统性能、容量和可靠性；\n2、建设高并发数据访问能力，通过数据分片、多级缓存、异构存储和数据分级等技术持续优化TCO；\n3、面向大规模高并发多模态AI训练场景，持续打磨存储引擎性能、提升资源使用效率，推动业务降本增效；\n4、熟悉网络与存储协议栈，SPDK、DPDK等高性能存储技术，熟悉AI技术及相关基础设施。\n1、本科及以上学历，5年及以上高性能文件存储架构研发经验；\n2、熟练掌握Go、C/C++、Python、Rust等至少两门编程语言，能够熟练使用Coding Agent进行业务研发；\n3、熟悉分布式缓存或其他存储系统，理解一致性及Paxos、Raft等共识机制，有大规模分布式存储的开发，优化，运维经验，熟悉智算网络架构；\n4、熟悉JuiceFS、Alluxio、Redis、HDFS、Ceph、ZooKeeper等系统，有30PiB以上分布式文件存储集群的运维和",
-      "hc_score": 63,
-      "hc_level": "medium",
-      "hc_signals": [
-        "近30天更新",
-        "跨城放开沪杭"
-      ],
-      "match_score": 58,
-      "matched_skills": [
-        "存储 / 检索 / Agent Runtime",
-        "系统底层 / GPU / C++"
-      ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -6953,23 +6420,23 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
     {
-      "key": "momenta::7711570327851206955",
+      "key": "momenta::7712411120372123955",
       "company_id": "momenta",
       "company": "Momenta（智驾/世界模型）",
       "tier": "practice",
       "category": "车企",
-      "job_id": "7711570327851206955",
-      "title": "资深高性能存储研发专家/TL",
-      "department": "互联网 / 电子 / 网游",
+      "job_id": "7712411120372123955",
+      "title": "高性能存储研发专家",
+      "department": "研发",
       "city": "上海/北京/深圳/苏州",
-      "updated_at": "2026-11-24",
-      "url": "https://momenta.jobs.feishu.cn/index/position/7711570327851206955/detail",
-      "summary": "职位描述\n1、负责海量智驾视频数据存储系统的设计、开发与架构演进，持续提升系统性能、容量和可靠性；\n2、建设高并发数据访问能力，通过数据分片、多级缓存、异构存储和数据分级等技术持续优化TCO；\n3、面向大规模高并发多模态AI训练场景，持续打磨存储引擎性能、提升资源使用效率，推动业务降本增效；\n4、熟悉网络与存储协议栈，SPDK、DPDK等高性能存储技术，熟悉AI技术及相关基础设施。\n职位要求\n1、本科及以上学历，3年及以上高性能文件存储架构研发经验；\n2、熟练掌握Go、C/C++、Python、Rust等至少两门编程语言，能够熟练使用Coding Agent进行业务研发；\n3、熟悉分布式缓存或其他存储系统，理解一致性及Paxos、Raft等共识机制，有大规模分布式存储的开发，优化，运维经验，熟悉智算网络架构；\n4、熟悉JuiceFS、Alluxio、Redis、HDFS、Ceph、ZooKeeper等系统，有30PiB以上分布式",
+      "updated_at": "2026-11-26",
+      "url": "https://momenta.jobs.feishu.cn/index/position/7712411120372123955/detail",
+      "summary": "1、负责海量智驾视频数据存储系统的设计、开发与架构演进，持续提升系统性能、容量和可靠性；\n2、建设高并发数据访问能力，通过数据分片、多级缓存、异构存储和数据分级等技术持续优化TCO；\n3、面向大规模高并发多模态AI训练场景，持续打磨存储引擎性能、提升资源使用效率，推动业务降本增效；\n4、熟悉网络与存储协议栈，SPDK、DPDK等高性能存储技术，熟悉AI技术及相关基础设施。\n1、本科及以上学历，5年及以上高性能文件存储架构研发经验；\n2、熟练掌握Go、C/C++、Python、Rust等至少两门编程语言，能够熟练使用Coding Agent进行业务研发；\n3、熟悉分布式缓存或其他存储系统，理解一致性及Paxos、Raft等共识机制，有大规模分布式存储的开发，优化，运维经验，熟悉智算网络架构；\n4、熟悉JuiceFS、Alluxio、Redis、HDFS、Ceph、ZooKeeper等系统，有30PiB以上分布式文件存储集群的运维和",
       "hc_score": 63,
       "hc_level": "medium",
       "hc_signals": [
@@ -6981,7 +6448,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -7009,9 +6476,65 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "momenta::7711570327851206955",
+      "company_id": "momenta",
+      "company": "Momenta（智驾/世界模型）",
+      "tier": "practice",
+      "category": "车企",
+      "job_id": "7711570327851206955",
+      "title": "资深高性能存储研发专家/TL",
+      "department": "互联网 / 电子 / 网游",
+      "city": "上海/北京/深圳/苏州",
+      "updated_at": "2026-11-24",
+      "url": "https://momenta.jobs.feishu.cn/index/position/7711570327851206955/detail",
+      "summary": "职位描述\n1、负责海量智驾视频数据存储系统的设计、开发与架构演进，持续提升系统性能、容量和可靠性；\n2、建设高并发数据访问能力，通过数据分片、多级缓存、异构存储和数据分级等技术持续优化TCO；\n3、面向大规模高并发多模态AI训练场景，持续打磨存储引擎性能、提升资源使用效率，推动业务降本增效；\n4、熟悉网络与存储协议栈，SPDK、DPDK等高性能存储技术，熟悉AI技术及相关基础设施。\n职位要求\n1、本科及以上学历，3年及以上高性能文件存储架构研发经验；\n2、熟练掌握Go、C/C++、Python、Rust等至少两门编程语言，能够熟练使用Coding Agent进行业务研发；\n3、熟悉分布式缓存或其他存储系统，理解一致性及Paxos、Raft等共识机制，有大规模分布式存储的开发，优化，运维经验，熟悉智算网络架构；\n4、熟悉JuiceFS、Alluxio、Redis、HDFS、Ceph、ZooKeeper等系统，有30PiB以上分布式",
+      "hc_score": 63,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "跨城放开沪杭"
+      ],
+      "match_score": 58,
+      "matched_skills": [
+        "存储 / 检索 / Agent Runtime",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "存储与Checkpoint"
+    },
+    {
+      "key": "netease::74021",
+      "company_id": "netease",
+      "company": "网易",
+      "tier": "practice",
+      "category": "二线互联网",
+      "job_id": "74021",
+      "title": "AI Infra 研发专家",
+      "department": "技术中心",
+      "city": "广州",
+      "updated_at": "2026-12-03",
+      "url": "https://hr.163.com/job-detail.html?id=74021",
+      "summary": "1.构建企业级云原生机器学习平台，支持模型开发、训练、部署的全生命周期管理\n2.参与核心技术组件研发，包括分布式训练调度、模型版本管理、模型服务化与推理优化\n3.建立 GPU 算力精细化运营体系，通过异构计算调度、弹性伸缩等手段降低大模型训练与推理成本\n4.建立完善的监控告警体系，确保系统高可用性和安全性\n5,与算法团队、业务团队深度协作，理解需求并提供技术解决方案\n1. 有大规模K8s集群管理经验，熟悉容器技术、服务网格和云原生CI/CD工具链。\n2. 熟悉主流机器学习框架（TensorFlow/PyTorch），深入理解分布式训练原理（数据并行、模型并行）。\n3. 有MLOps平台构建经验，熟悉Kubeflow、MLflow、Ray等工具，了解模型优化技术。\n4. 深入理解GPU工作原理和调度机制，熟悉NVIDIA GPU架构，有GPU集群管理和资源调度经验。\n5. 熟练掌握 Python/Go，具备优秀的分布式系统设计能力",
+      "hc_score": 69,
+      "hc_level": "medium",
+      "hc_signals": [
+        "近30天更新",
+        "方向具体(2个前沿词)"
+      ],
+      "match_score": 48,
+      "matched_skills": [
+        "Checkpoint / 分布式训练",
+        "系统底层 / GPU / C++"
+      ],
+      "days_alive": 9,
+      "first_seen_at": "2026-12-10",
+      "direction": "推理与KV"
     },
     {
       "key": "netease::72340",
@@ -7036,7 +6559,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -7056,7 +6579,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>661天(疑似存量)",
+        "挂岗>662天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -7065,7 +6588,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7085,7 +6608,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>94天(疑似存量)",
+        "挂岗>95天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 82,
@@ -7094,7 +6617,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -7114,7 +6637,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>772天(疑似存量)",
+        "挂岗>773天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -7123,7 +6646,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7143,7 +6666,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>749天(疑似存量)",
+        "挂岗>750天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -7152,7 +6675,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7172,7 +6695,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>150天(疑似存量)",
+        "挂岗>151天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -7181,7 +6704,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -7201,7 +6724,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>289天(疑似存量)",
+        "挂岗>290天(疑似存量)",
         "痛点明确(4个前沿词)"
       ],
       "match_score": 56,
@@ -7209,7 +6732,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7229,7 +6752,7 @@
       "hc_score": 37,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>113天(疑似存量)",
+        "挂岗>114天(疑似存量)",
         "方向具体(2个前沿词)"
       ],
       "match_score": 62,
@@ -7238,7 +6761,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7258,7 +6781,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>317天(疑似存量)",
+        "挂岗>318天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -7266,7 +6789,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7286,7 +6809,7 @@
       "hc_score": 45,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>624天(疑似存量)",
+        "挂岗>625天(疑似存量)",
         "方向具体(2个前沿词)",
         "跨城放开沪杭"
       ],
@@ -7294,7 +6817,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7314,7 +6837,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>939天(疑似存量)",
+        "挂岗>940天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 60,
@@ -7322,7 +6845,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7342,7 +6865,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>973天(疑似存量)",
+        "挂岗>974天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 60,
@@ -7350,7 +6873,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7370,7 +6893,7 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>666天(疑似存量)",
+        "挂岗>667天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 60,
@@ -7378,7 +6901,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7398,7 +6921,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>149天(疑似存量)",
+        "挂岗>150天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -7407,7 +6930,7 @@
         "Checkpoint / 分布式训练",
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "推理与KV"
     },
@@ -7427,14 +6950,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>290天(疑似存量)"
+        "挂岗>291天(疑似存量)"
       ],
       "match_score": 58,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7454,7 +6977,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>289天(疑似存量)",
+        "挂岗>290天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -7463,7 +6986,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7483,14 +7006,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>799天(疑似存量)"
+        "挂岗>800天(疑似存量)"
       ],
       "match_score": 56,
       "matched_skills": [
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7510,14 +7033,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>148天(疑似存量)"
+        "挂岗>149天(疑似存量)"
       ],
       "match_score": 54,
       "matched_skills": [
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7537,14 +7060,14 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>855天(疑似存量)",
+        "挂岗>856天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7564,14 +7087,14 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>742天(疑似存量)",
+        "挂岗>743天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 44,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7591,7 +7114,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>164天(疑似存量)",
+        "挂岗>165天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 62,
@@ -7599,7 +7122,7 @@
         "推理引擎 / KV Cache",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7619,7 +7142,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>283天(疑似存量)",
+        "挂岗>284天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -7627,7 +7150,7 @@
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -7647,7 +7170,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>283天(疑似存量)",
+        "挂岗>284天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -7655,7 +7178,7 @@
       "matched_skills": [
         "RL Rollout / 训推协同"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "RL Infra"
     },
@@ -7675,7 +7198,7 @@
       "hc_score": 25,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗65天",
+        "挂岗66天",
         "JD偏宽泛"
       ],
       "match_score": 46,
@@ -7683,7 +7206,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7703,14 +7226,14 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>276天(疑似存量)"
+        "挂岗>277天(疑似存量)"
       ],
       "match_score": 46,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7730,7 +7253,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>239天(疑似存量)",
+        "挂岗>240天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -7738,7 +7261,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -7758,7 +7281,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>1624天(疑似存量)",
+        "挂岗>1625天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 54,
@@ -7766,7 +7289,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "存储与Checkpoint"
     },
@@ -7786,7 +7309,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>455天(疑似存量)",
+        "挂岗>456天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -7794,7 +7317,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7814,7 +7337,7 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>493天(疑似存量)",
+        "挂岗>494天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
@@ -7822,7 +7345,7 @@
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7842,13 +7365,13 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>799天(疑似存量)"
+        "挂岗>800天(疑似存量)"
       ],
       "match_score": 40,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7868,12 +7391,12 @@
       "hc_score": 31,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>241天(疑似存量)",
+        "挂岗>242天(疑似存量)",
         "跨城放开沪杭"
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7893,7 +7416,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>148天(疑似存量)",
+        "挂岗>149天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 48,
@@ -7901,7 +7424,7 @@
         "Checkpoint / 分布式训练",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7921,7 +7444,7 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>202天(疑似存量)",
+        "挂岗>203天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 46,
@@ -7929,7 +7452,7 @@
         "存储 / 检索 / Agent Runtime",
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -7949,13 +7472,13 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>92天(疑似存量)"
+        "挂岗>93天(疑似存量)"
       ],
       "match_score": 32,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -7975,14 +7498,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>239天(疑似存量)",
+        "挂岗>240天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 40,
       "matched_skills": [
         "系统底层 / GPU / C++"
       ],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -8002,13 +7525,13 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>233天(疑似存量)",
+        "挂岗>234天(疑似存量)",
         "JD偏宽泛",
         "跨城放开沪杭"
       ],
       "match_score": 30,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "推理与KV"
     },
@@ -8028,11 +7551,11 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>253天(疑似存量)"
+        "挂岗>254天(疑似存量)"
       ],
       "match_score": 26,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -8052,11 +7575,11 @@
       "hc_score": 23,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>316天(疑似存量)"
+        "挂岗>317天(疑似存量)"
       ],
       "match_score": 26,
       "matched_skills": [],
-      "days_alive": 8,
+      "days_alive": 9,
       "first_seen_at": "2026-12-10",
       "direction": "通用AI Infra"
     },
@@ -8076,14 +7599,14 @@
       "hc_score": 15,
       "hc_level": "low",
       "hc_signals": [
-        "挂岗>94天(疑似存量)",
+        "挂岗>95天(疑似存量)",
         "JD偏宽泛"
       ],
       "match_score": 32,
       "matched_skills": [
         "存储 / 检索 / Agent Runtime"
       ],
-      "days_alive": 4,
+      "days_alive": 5,
       "first_seen_at": "2026-12-14",
       "direction": "通用AI Infra"
     }
