@@ -1,340 +1,194 @@
 ---
-title: "Muse 与 OpenAI Dots 架构解析"
+title: "Personal Agent 架构解析：Muse 与 OpenAI Dots"
 date: 2026-10-20 12:00:00 +0800
 categories: [LLM Infra, Agent]
 tags: [personal-agent, agent-runtime, cloud-computer, durable-execution, memory, security, kv-cache, agentic-rl]
-description: "对比 Meta Muse 与 OpenAI Dots 的云电脑设计：容器与凭据隔离、后台任务调度、第三方接口防重发，以及长周期任务的 KV Cache 与 RL 训练数据问题。"
+description: "从 Personal Agent 的运行特殊性与主动触发机制出发，对比 Meta Muse、OpenAI Dots 与 Anthropic Managed Agents 的架构取舍：触发监听与执行环境拆分、容器内外密钥与审批分离，以及长休眠和隐私脱敏对 KV Cache 与 RL 训练的影响。"
 redirect_from:
   - /posts/muse-architecture/
+toc: true
 ---
 
 ## 太长不看（TL;DR）
 
-2026 年 9 月，Meta 发布 Muse，OpenAI 推出 Dots（基于 GPT-6 Astra）。这两款产品将 C 端 Agent 从单次会话窗口扩展为具备独立云端环境、可跨天运行的后台系统。
+2026 年 9 月，Meta 发布 Muse，OpenAI 推出基于 GPT-6 Astra 的 Dots [1, 3]。这篇文章按公开资料拆解两套系统的工程取舍：Muse 披露了单用户 VM 内的进程与内核做法 [1, 2]，Dots 只公开了云电脑、本地设备授权和规则审批的产品机制 [3–6]，后半段关于触发调度、故障恢复、KV Cache 与 RL 训练的推演基于公开系统机制，不代表两款产品的闭源源码。
 
-要让这类后台 Agent 稳定运行，系统层面主要解决三个问题：**怎么隔离工具权限、进程挂了怎么防重复执行、等待期间怎么省显存**。核心结论如下：
+1. **Personal Agent 真正难在“没人盯着时自己醒来干活”**。定时巡检、外部消息唤醒和跨天等审批，把触发监听、工作文件和执行进程拆成了三条寿命完全不同的线，无法再绑在一次对话请求里。
+2. **拆成无状态接口还是每人留一台云电脑，是在冷启动成本和环境连贯性之间做取舍**。Anthropic Managed Agents 按需拉起沙箱来压首字延迟；Muse 和 Dots 保留持久云电脑，换来跨任务复用的文件、脚本和登录态，代价是休眠唤醒和空闲资源成本。
+3. **主动触发把收件箱变成了攻击入口，防线只能落到进程和只读限制上**。Muse 把模型放进 `systemd-nspawn` 容器，密钥和审批留在容器外，再用内核钩子盯住读过私密文件的进程；Dots 放开了桌面端连本地电脑的授权，但在后台主动研究时锁死了只读连接器。
+4. **跨天休眠和隐私数据会同时改变缓存和训练做法**。任务一睡几小时且中间会改写用户记忆，KV Cache 很难常驻显存，恢复时前缀也常已失效；线上轨迹做完隐私脱敏后条件上下文变了，不能拿着脱敏前的 `logprob` 直接算策略梯度。
 
-1. **权限控制必须落到操作系统进程上，不能靠 Prompt 约束**。模型在执行任务时会读取不可信网页和外部文件，运行工具的进程不能直接拿到 OAuth 密钥，也不能拥有修改安全规则的权限。Muse 用 `systemd-nspawn` 和 User Namespace 把模型执行环境关在 `runtime cell` 容器里，密钥代填和动作审批都放在容器外的独立服务中，通过内核 `SO_PEERCRED` 校验调用进程身份。
-2. **工作目录长期保留，但执行进程用完即放**。一个任务跑几天，不代表 Worker 进程和 GPU 显存要占几天。工作目录、数据库记录和审批状态落盘保存；沙箱进程、浏览器和推理请求只在真正干活时按需分配。
-3. **进程崩溃恢复最难处理的是"外部接口已执行成功、本地还没来得及落库"的窗口**。本地数据库事务管不到第三方发邮件或扣款接口。如果下游接口既不支持幂等键、也没法按单号查结果，直接重试就会导致重复发信或重复扣款。此时任务必须停在 `UNKNOWN` 状态，等人工确认后再继续。
-4. **长周期任务改变了 KV Cache 管理与 RL 训练数据构造方式**：工具执行与人工审批等待会拉长请求跨度，推理侧需结合等待时长将 KV Cache 分层下沉（如 SGLang HiCache）或按需重算；训练侧则需用 `response_mask` 屏蔽工具返回与系统注入的 Token，并避免在隐私脱敏改写上下文后直接复用原有的采样 `logprob`。
-
-| 对比项 | 会话型助手（临时沙箱） | Muse（Meta，2026.09） | OpenAI Dots（GPT-6 Astra，2026.09） | 关键设计点 |
-|---|---|---|---|---|
-| **运行环境** | 按会话分配临时容器，结束后销毁 | 每用户独立 Linux VM，状态存本地 PostgreSQL 与磁盘 | 每个 dot 配独立云电脑，支持桌面端授权连接用户本地电脑 | 存储磁盘长期保留，执行进程可随时销毁重建 |
-| **权限隔离** | 容器级隔离，通常不保存长期凭据 | 同一 VM 内拆分容器内外：`Hatch` 在 `runtime cell` 内，安全服务在 cell 外 | 云电脑、本地电脑、云浏览器、密码管理器分别独立授权 | 工具执行进程与真实密钥隔离，禁止模型进程直接读密钥 |
-| **操作审批** | 依赖模型对齐或前端简单确认 | Sentinel 独立审批 + `hatch-authd` 替身令牌 + eBPF 数据流追踪 | 插件权限 + Custom Rules + 关键动作 Auto-review + 主动研究强制只读 | 审批记录绑定具体参数与附件哈希，防止审批后文件被改写 |
-| **中断恢复** | 连接断开即终止，需重新发起 | 任务状态与文件系统落盘，支持后台 cron 与多子 Agent 续跑 | 区分 `Scheduled / In progress / Completed`，支持跨端指令与人工接管（Take over） | 用租约 + `generation` 拦截超时旧 Worker；按外部接口是否幂等决定能否重试 |
-| **推理缓存与 RL** | 单轮或短多轮，前缀基本固定 | 跨天等待 + 动态记忆更新，清理 PII 后用于训练 | 长周期任务 + 跨应用 Memory 积累，主动研究笔记默认不用于训练 | 推理侧按等待时长下沉 KV；训练侧对齐采样 Token 与 `response_mask` |
-
-> **资料说明**：文中关于 Muse 和 Dots 的架构组件与功能边界来自官方技术博客和帮助文档 [1–6]；数据库表结构、租约 SQL、`recovery_lab.py` 故障注入实验、KV 容量计算及 RL 样本分析，则是结合 Linux、分布式系统与开源框架（SGLang / vLLM / veRL）做的技术推导与实验，不代表两款闭源产品的内部代码实现。
+| 对比项 | Anthropic Managed Agents | Meta Muse（2026.09） | OpenAI Dots（2026.09） |
+|---|---|---|---|
+| **运行环境** | `session`、`harness`、`sandbox` 拆成独立接口，按需拉起沙箱 | 每用户一台独立 Linux VM，含 Chromium、工作目录与 PostgreSQL | 每个 dot 一台云电脑与云浏览器，桌面端可再授权连用户本地电脑 |
+| **主动触发** | 由调用方自行编排事件与恢复 | VM 内 cron 定时任务、后台任务、多子 Agent | `Scheduled` 定时任务、`Proactive Research` 主动研究、跨端续跑 |
+| **密钥与权限控制** | 按会话沙箱管理 | `Hatch` 在 `runtime cell` 容器内；`hatch-authd`、`privsep`、`Sentinel` 在容器外 | 云电脑、本地电脑、云浏览器、密码管理器分项授权；Custom Rules + Auto-review |
+| **无人值守写限制** | 取决于外部编排策略 | 读过私密文件的进程触发 `Tainted Egress`，外发强制转 `Sentinel` 确认 | 主动研究只准用只读连接器，禁止发消息、改应用数据或控浏览器与电脑 |
+| **训练数据口径** | 视 API 协议 | 清理 PII 后可用于模型训练，用户可退出 | 个人版受模型改进开关控制；主动研究及笔记默认不直接用于训练 |
+| **公开细节** | 披露接口拆分与 TTFT 收益 [7] | 披露 VM 内组件、Linux 命名空间与调用链 [1, 2] | 披露产品能力与权限规则，未披露底层调度与存储布局 [3–6] |
 
 ---
 
-## 1. 从单次会话到后台长任务：多了哪几个问题？
+## 1. Personal Agent 的运行特殊性
 
-典型的 C 端对话助手即使接入了搜索和代码沙箱，生命周期也绑定在单次请求内：请求进入网关 → 组装 Context → 模型调用工具 → 流式输出 → 写回存储。用户关闭页面后，执行环境即可回收。
+普通对话助手就算接了联网搜索和代码沙箱，整条处理过程也绑在一次请求里：用户发消息，服务端拼上下文、调模型和工具、流式吐回页面，连接一关，执行环境就能回收。
 
-当任务变为"每天定时检查项目邮件、生成汇总文档、等待用户确认后发送"时，系统需要解决三个新问题：
+这两年常见的 Coding Agent（在代码仓库里连续跑长任务的编程助手）虽然能工作几十分钟，处境依然相对干净。代码改坏了可以 `git reset`，对不对有单测和编译器兜底，操作基本封闭在代码仓库里，而且绝大多数时候还是人发一条指令、它跑完一轮再停下来等人验收。
 
-1. **连接断开后，任务由谁持有？** 客户端连接不能再作为任务的唯一容器，任务必须作为独立的状态机保存在服务端调度器中。
-2. **等待期间，计算资源如何释放？** 外部 API 调用耗时数秒，人工审批可能耗时数小时。若在等待期间一直占用 Worker 进程和 GPU KV Cache，并发槽位很快会被耗尽。
-3. **跨任务共享什么、隔离什么？** 工作文档和用户长期偏好（Memory）需要跨任务保留；但单次任务的临时授权、凭据和从外部网页下载的脚本，不能默认扩散到后续任务。
+Personal Agent（以 Muse 和 OpenAI Dots 为代表）面对的麻烦完全不同，多出三件前两者都不需要处理的事。
 
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-01-runtime-patterns.mobile.svg"><img loading="lazy" alt="典型会话助手与 Personal Agent 的部署关系" src="/assets/img/posts/personal-agent-runtime/fig-01-runtime-patterns.svg"></picture>
+第一，**任务会在没人盯着的时候自己醒来**。用户安排的可能是“每天早上九点查项目邮件、汇总变更并等我确认后回复”，或者是“盯住日程冲突和外部进展，有变化再提醒我”。客户端早就关了，任务还得按定时器或外部事件继续推进，执行过程不能再跟着一次网络连接同生共死。
 
-目前业界的架构设计可分为三类：Anthropic 在 claude.ai 中使用按会话分配的临时容器，在 Managed Agents 中则将 `session`（外置事件记录）、`harness`（执行循环）和 `sandbox`（沙箱环境）拆分为独立接口——按需创建执行环境后，中位 TTFT 降低约 60%，P95 降低 90% 以上 [7]。Muse 和 Dots 则采用了用户级（或 dot 级）持久云电脑方案。
+第二，**它操作的是不可撤回的外部世界，而且真人也在同时改这个世界**。邮件发出去、日程改掉、网页表单点完提交，都没有 `git revert`。用户自己在手机上回了一封邮件、在日历里挪了会议，外部状态随时在变，后台任务不能假设上次读到的状态现在还算数。
+
+第三，**私密数据和工具环境要跨任务长期留下来，但外部风险不能跟着留下来**。上周生成的报告、自己写好的 CLI 脚本、云浏览器里的登录态，以及几周攒下来的个人偏好与项目记忆，下次醒来还要接着用；但某次任务从陌生网页抓回来的内容或临时脚本，绝不能顺手扩散到后续任务的权限里。
+
+<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-01-runtime-patterns.mobile.svg"><img loading="lazy" alt="单次会话助手与后台主动唤醒 Personal Agent 的路径对比" src="/assets/img/posts/personal-agent-runtime/fig-01-runtime-patterns.svg"></picture>
 
 ---
 
-## 2. Muse 与 OpenAI Dots 的云电脑架构
+## 2. 主动触发机制：唤醒、降噪与真人插话
 
-### 2.1 Muse：单用户 VM 内的容器与权限拆分
+### 2.1 把监听留在外面，执行环境按需醒来
 
-Meta 为每位 Muse 用户分配一台独立的 Linux VM，内置 Chromium 浏览器、编译工具链、文件系统和 PostgreSQL，支持运行 cron 定时任务、派生子 Agent 以及编写自定义 CLI 工具 [1, 2]。模型推理与遥测通过受控代理（Proxy）访问远端 GPU 集群。
+Personal Agent 要保持主动，触发来源通常有三类：固定时间表（如 Muse 的 cron 和 Dots 的 `Scheduled`）、外部应用状态变化（新邮件、Slack 消息、日历临近），以及等待条件解除（用户在审批页点了同意，或者在手机上补了一句指令）。
 
-该架构的核心设计是在**单台用户 VM 内部划分出两个安全域**。
+这里立刻撞上第一笔成本账。如果每位用户都配一台完整 Linux VM，里面常驻 Chromium、PostgreSQL 和 Agent 进程，只为等明天早上九点的闹钟或一天两封新邮件，空闲内存、磁盘和调度开销就会按注册用户总数线性增长，远高于实际并发活跃的任务量。
 
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-02-muse-vm.mobile.svg"><img loading="lazy" alt="Muse VM 的内部组件与安全域" src="/assets/img/posts/personal-agent-runtime/fig-02-muse-vm.svg"></picture>
+所以，**守着触发条件的部分**和**真正跑浏览器与工具的执行环境**必须在寿命上拆开。定时计划、连接器事件订阅、任务当前步骤和待审批记录，放在轻量的调度与状态存储里长期保存；平时不需要开着 Worker 进程，也不用占着 GPU 显存。只有定时器到期、外部事件命中或审批信号回来时，调度器才拉起执行环境，读回磁盘上的文件和任务记录跑完这一步，撞到下一个等待点立刻释放计算进程。
 
-Muse 的执行框架为 `Hatch`。若让 `Hatch` 直接以 VM 的 root 权限运行，一旦模型在读取外部网页或邮件时遭遇提示词注入（Prompt Injection），执行进程就可能篡改防火墙规则或直接读取磁盘上的 OAuth 密钥。为此，Muse 使用 `systemd-nspawn` 将 `Hatch` 和工作空间限制在 **runtime cell** 容器内，而将凭据管理、权限审批和安全检查服务部署在 **cell 外的 VM 宿主侧**：
+这个拆法直接决定了两类云电脑方案的成本压力点。Muse 明确把 cron 调度和 PostgreSQL 放进每用户自己的 VM 里 [1, 2]，用户数据和工作目录天生独立，但所有成本压力都落到 VM 休眠、内存镜像恢复和唤醒耗时上；休眠唤醒做不快，要么空闲机吃内存，要么定时任务一到点就卡冷启动。Dots 同样为每个 dot 提供持续可用的云电脑，但官方没有公开底层是休眠 VM 还是按需容器挂载持久卷，这是估算它单用户成本时最关键的未公开项 [3, 4]。
 
-| 组件 | 部署位置 | 核心职责 |
+### 2.2 事件来了先过滤，再决定要不要调大模型
+
+把监听和执行拆开只是第一步。真正把主动触发接到邮箱和聊天软件上，马上会撞上三个实际问题：事件噪声、重复投递和子任务扇出。
+
+触发事件不能直接等价于调一次大模型。工作邮箱和 Slack 每天进出几百条动态，每来一条就拉起云电脑和模型循环，不仅 token 开销扛不住，模型还会频繁发无意义的提醒，用户很快就会把通知关掉。实际系统必须在调模型之前加一层廉价过滤：先按发件人、频道或规则筛一遍，对短时间内的连续消息做合并与防抖，给同类提醒设冷却窗口，或者像 Dots 的定时检查与主动研究那样，把低优信息攒成周期性批次处理 [3, 4]，命中真实条件再唤醒完整执行循环。
+
+定时器和外部回调天然会重复投递。网络抖动、下游 webhook 重试、调度节点切换，都可能让同一个闹钟或同一条消息送来两次。调度层需要把长期计划和单次执行实例分开记账，用租约限定同一时刻只有一个 Worker 能推进本次执行，并在每次换人接手时递增执行代次（generation）。旧 Worker 即便因为网络卡顿超时后又恢复连接，靠内存里的取消标志拦不住已经在途的请求，必须由数据库按代次做条件更新，直接拒掉旧代次的晚到写回。像 Temporal 这类持久工作流系统，也是靠外置事件历史重放把等待过程和 Worker 进程寿命拆开的 [10]。
+
+多子 Agent 并发时的限流则必须按整棵任务树算。Muse 支持并发派生多个子 Agent，Dots 支持把工作委派给 Codex 或本地电脑 [2, 4]。如果只在单个 Agent 进程里卡并发数，父任务派生 4 个子 Worker、每个再同时开浏览器或发 4 路接口请求，底层瞬间就会打出 16 路并发。token 预算、浏览器实例数和外部 API 频次，都必须绑在根任务上统一扣减。子 Agent 跑完后只向父任务回传文件版本引用和精简摘要，避免把整页原始网页和冗长日志灌回主上下文；同时，由外部网页汇总生成的摘要必须保留不可信来源标记，防止跨 Agent 传了一手后被当成系统指令。
+
+### 2.3 无人值守的风险与中途真人接管
+
+主动触发还会把两个在对话助手里不突出的问题推到台前。
+
+一个是**提示词注入被放大成无人值守执行**。人在聊天窗口盯着时，至少清楚这轮任务是自己发起的；但在主动触发模式下，外部发来的一封陌生邮件、群里的一条消息或刚抓回来的网页文本，本身就能把后台任务叫醒。如果刚被外部事件叫醒的 Agent 默认握着发邮件、改日程或操控浏览器的写权限，收件箱就等于暴露给了外部指令。这就是 OpenAI 在 Dots 里给 `Proactive Research` 划死红线的原因：后台主动研究**只允许使用只读连接器信息**，不能发消息、不能改插件数据、不能操控浏览器和电脑；凡是涉及外部写操作，只能走用户明确下达的任务，再过自定义规则和自动审查 [3, 6]。
+
+另一个是**真人随时会中途插话和接管**。Personal Agent 不同于跑完才交卷的离线批处理，后台跑任务的同时，人也在正常回邮件、改日程。Dots 允许用户从 ChatGPT、Slack、Teams 或手机端持续给同一个 dot 下达新指令、修改方向，并把状态汇总在 `In progress`、`Scheduled`、`Completed` 三个视图里；云浏览器遇到二次验证或敏感页面时，用户可以直接点 `Take over` 接管屏幕，登完再把控制权交回去 [3, 4]。这意味着后台任务不能按一张写死的静态流程图闷头跑到底，每次唤醒或执行外部写操作前，都要把跨端新消息关联回当前任务，并重新核对外部应用有没有已经被用户本人改过。
+
+---
+
+## 3. 两种运行形态：按需拼装与持久云电脑
+
+一旦任务既要跨天睡醒、又要保留工作文件和工具环境，底层的算力组织就分成了两条路线。
+
+第一条路线是**拆碎了按需拼**。Anthropic 在 claude.ai 中使用按会话分配的临时容器，在 Managed Agents 里进一步把 `session`（外置事件记录）、`harness`（执行循环）和 `sandbox`（沙箱环境）拆成独立接口，模型真要执行命令时才拉起沙箱。官方数据显示，改成按需创建环境后，中位首字延迟（TTFT）降低了约 60%，P95 降低了 90% 以上 [7]。这种拆法省资源、冷启动快，代价是每次要延续工作目录、自定义依赖或浏览器登录态时，都要靠外部挂载与状态同步重新接起来。
+
+第二条路线是**直接给一台持久云电脑**，Meta Muse 和 OpenAI Dots 都选了这条路。原因很直接：Personal Agent 反复处理的往往是同一批文档、自己写好的 CLI 脚本、装好的工具链和网页登录态；碰到没有专用 API 的网站和应用，还要靠浏览器和 Shell 顶上去。
+
+**Meta Muse** 给每位用户分一台独立的 Linux VM，内置 Chromium、编译工具链、工作目录和本地 PostgreSQL，客户端通过安全通道连接这台 VM；模型推理和遥测不在 VM 本地跑，统一经受控代理发往远端 GPU 集群 [1, 2]。用户的文件和本地应用状态都收在同一台 VM 内，数据按用户隔开很直观。
+
+<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-02-muse-vm.mobile.svg"><img loading="lazy" alt="Muse VM 容器内外组件划分" src="/assets/img/posts/personal-agent-runtime/fig-02-muse-vm.svg"></picture>
+
+**OpenAI Dots** 给每个 dot 配了一台专属 Cloud Computer 和云浏览器，云端网站的登录状态与用户本机浏览器分开保存。碰到要改本地代码库或调用本机 Skills 时，用户可在桌面端单独授权，让云端 dot 向用户本地电脑派发任务，也能把任务委派给 Codex [3–5]。
+
+<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-03-dots-computer.mobile.svg"><img loading="lazy" alt="Dots 云电脑、连接器与可选本地电脑" src="/assets/img/posts/personal-agent-runtime/fig-03-dots-computer.svg"></picture>
+
+把这两条路线摆在一起看，取舍很明确。Anthropic 优先把无状态调度和首字延迟压低；Muse 的单用户 VM 用较重的封装换来现成的持久目录和租户隔离，规模做大后休眠唤醒速度与单机密度是硬账；Dots 通过桌面端授权连上用户本地电脑，省了把本地环境全搬上云的麻烦，也把权限风险从云端容器一路延伸到了用户自己的操作系统里。
+
+---
+
+## 4. 权限控制：把密钥、审批和模型拆开
+
+### 4.1 Muse：模型关在容器里，密钥和审批留在外面
+
+聊天助手里遇上提示词注入，顶多是模型答非所问；但在能跑 Shell、发邮件、控浏览器的 Personal Agent 里，靠 Prompt 约束模型“不要泄密”根本靠不住。只要工具进程直接拿着 OAuth 密钥，或者有权限改防火墙与审批策略，模型读到一个恶意网页就可能失守。
+
+Muse 公开了目前最细的一套进程级实现 [2]。它的执行框架叫 `Hatch`，如果直接拿 VM 的 root 跑，模型进程就能读磁盘上的凭据、关掉审批服务。Meta 的做法是在单台用户 VM 内部再切一刀：用 `systemd-nspawn` 把 `Hatch`、工作目录和工具脚本放进名为 `runtime cell` 的容器里，连接器执行、凭据保管、动作审批和数据库服务全部留在容器外的 VM 宿主侧，作为独立的 systemd 服务运行。
+
+| 组件 | 所在位置 | 职责 |
 |---|---|---|
-| `Hatch` 与工作空间 | Runtime cell 内 | 运行 Agent Loop、读写工作空间文件、执行脚本与 CLI |
-| `privsep` workers | Cell 外（VM 宿主侧） | 以受限权限执行内置连接器（如邮件、日历接口） |
-| `hatch-authd` | Cell 外 | 保管真实 OAuth 凭据，仅向 cell 内发放替身令牌（Stub Token） |
-| `Sentinel` | Cell 外 | 审批连接器动作与网络出口请求，接收独立界面的用户确认信号 |
-| `hatch-safety` | Cell 外 | 对模型输入与输出执行独立安全检查 |
-| PostgreSQL / Proxy | Cell 外 | 持久化应用状态；提供受约束的远端模型推理与遥测通道 |
+| `Hatch` 与工作空间 | `runtime cell` 容器内 | 跑 Agent Loop、读写工作目录、执行脚本与自定义 CLI |
+| `privsep` workers | 容器外（VM 宿主侧） | 以受限权限调用邮件、日历等内置连接器 |
+| `hatch-authd` | 容器外 | 保管真实 OAuth 密钥，只向容器内发放替身令牌（Stub Token） |
+| `Sentinel` | 容器外 | 审批连接器动作与网络外发请求，接收独立界面的用户确认 |
+| `hatch-safety` | 容器外 | 对模型输入输出做独立安全检查 |
+| PostgreSQL / Proxies | 容器外 | 保存持久应用状态；代理远端模型推理与遥测流量 |
 
-`Hatch` 在 cell 内安装依赖或管理文件时仍需要容器内的 `root` 视图，但不能因此获得 VM 宿主侧的特权。这通过 Linux **User Namespace（用户命名空间）** 的 UID 映射实现 [8, 9]：进程在 cell 内看到的 `uid=0(root)`，通过 `/proc/<pid>/uid_map` 映射到 VM 外层只是一个普通非特权 UID；同时剥离 `CAP_SYS_PTRACE`、`CAP_NET_ADMIN` 等 Capabilities，并禁用 `io_uring` 等高风险系统调用。即使 cell 内进程被诱导执行恶意命令，也无法修改 cell 外的 `Sentinel` 策略或读取 `hatch-authd` 内存。
+容器里装依赖、管文件往往仍需要 `root` 视图，但绝不能因此拿到 VM 宿主侧的特权。Muse 用 Linux User Namespace 把容器里的 `uid=0` 映射到外层的普通非特权 UID [8, 9]，同时剥掉 `CAP_SYS_PTRACE`、`CAP_NET_ADMIN` 等内核能力位，禁掉 `io_uring` 这类高风险系统调用 [2]。就算容器内的工具进程被诱导执行恶意命令，也改不了外层 `Sentinel` 的规则，读不到 `hatch-authd` 的内存。
 
-```bash
-# 查看当前进程的 UID 映射与命名空间标识
-cat /proc/self/uid_map
-cat /proc/self/gid_map
-readlink /proc/self/ns/user
-```
+调用内置连接器时，容器内的 CLI 只负责解析参数和打开调用方有权读取的本地文件，然后通过 Unix Domain Socket 发给外层的 `privsep` worker。外层不信任请求体里自报的身份，直接通过内核的 `SO_PEERCRED` 获取对端真实的 `PID / UID / GID`，通过 `SCM_RIGHTS` 接收已打开的文件描述符 [2, 12]。容器里拿到的永远只是 `hatch-authd` 发出的替身令牌，请求过了 `Sentinel` 审批，才由受控出口代理在流量发往外部前替换成真实密钥。
 
-这里存在三层不同的隔离边界：**租户间 VM 隔离**限制跨用户数据访问；**VM 内 cell 与宿主服务隔离**限制 Agent 篡改自身权限边界；**云服务商能否读取 VM 内存**则取决于硬件级 Confidential VM（机密虚拟机）。Meta 在 2026 年 9 月的架构说明中也将 Confidential VM 列为后续演进方向，与当前的 Secure VM 做了明确区分 [2]。
+浏览器走的是同一套路子：Muse 把 Chrome DevTools Protocol（CDP）放在容器外管理，浏览器子 Agent 只能读无障碍树快照和调受限操作接口，不能在网页里直接执行任意 JavaScript [2]。
 
-### 2.2 OpenAI Dots：云电脑与本地电脑协同
+这里也要分清三件不同层面的事：租户之间的 VM 切分防的是不同用户串数据；单台 VM 内把容器和宿主服务分开，防的是模型越权篡改自己的规则；至于云服务商能不能读到 VM 内存，前面两层都管不到，那要靠硬件级机密虚拟机（Confidential VM），Meta 在架构说明里明确把它列在当前 Secure VM 之后的下一步规划中 [2]。
 
-OpenAI 发布的 Dots（搭载 GPT-6 Astra）为每个 dot 提供独立的持续工作身份和专属 **Cloud Computer（云电脑）**，同时支持用户在桌面端显式授权后，让云端任务连接并操作用户的**本地电脑** [3, 4]。
+### 4.2 网络出口的难题：白名单挡不住外泄，eBPF 也有盲区
 
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-03-dots-computer.mobile.svg"><img loading="lazy" alt="Dots 云电脑、连接器与本地设备" src="/assets/img/posts/personal-agent-runtime/fig-03-dots-computer.svg"></picture>
+单纯靠域名白名单挡不住数据外泄。Anthropic 在 2026 年 5 月的公开复盘里记录过一个案例：白名单内放行的合法域名自己就提供上传接口，容器里的私有文件照样能被发到外部账号里 [14]。域名白名单授予的是整个域名下所有接口的可达性，出事时往往得核对具体的请求方法、目标账号和这批数据的来源。
 
-Dots 在工程设计上有三个重点机制：
+Muse 在出口控制上加了 **Tainted Egress** [2, 15]。做法是用 Linux eBPF 和 LSM 钩子盯住进程是否读过用户私密文件；只要读过，内核就给该进程打上污点标记，并顺着子进程、管道和共享内存继续传递。带标记的进程想往外发请求时，自动放行规则立刻失效，强制转交 `Sentinel` 等用户确认。
 
-1. **云端与本地电脑分开授权**：云电脑负责运行后台任务、云浏览器和插件；需要访问本地代码库或调用本机 Skills 时，dot 可在桌面端授权后向本地电脑派发任务。云电脑、本地电脑、云浏览器、网络访问和密码管理器分别受独立权限控制，云端网站的登录状态与用户本机浏览器隔离 [4, 5]。
-2. **可随时接管（Take over）的任务视图**：用户从 ChatGPT 或 Slack 向同一个 dot 交付的目标，统一汇聚到 `In progress`、`Scheduled`、`Completed` 视图。当云浏览器遇到登录验证或敏感操作时，用户可以实时查看并接管画面，完成后再将控制权交还给 dot。
-3. **主动研究（Proactive Research）强制只读**：dot 在后台执行定时检查或主动研究时，**仅可使用只读连接器信息**，不能发送消息、修改插件数据或操控浏览器与电脑；只有用户明确下达的任务，才能在通过 Custom Rules 与 Auto-review 检查后执行外部写操作 [3, 6]。这一限制避免了后台定时任务在无人值守时误发消息或修改外部数据。
+这套内核污点追踪能防住进程偷读文件再直接发出去的攻击，但有两处绕不开的局限。第一，内核盯的是操作系统层面的进程数据流，盯不住经过模型上下文转一圈的语义转述：模型前一步读到私密内容，下一步换个说法拼进另一个无关工具的参数里，内核很难把两次调用判成同一条污点链。第二，污点一旦沿着共享通道或常驻进程扩散开，后面几乎所有外发请求都弹人工确认，用户很快会审批疲劳，防线就会流于形式。所以内核追踪只能作为一层保险，还得和最小权限、只读工具叠着用。
 
----
+还有一个容易漏掉的时间差。哪怕外层服务通过文件描述符接住了附件，文件描述符锁的是文件对象（inode），锁不住某一刻的字节内容。如果用户在审批界面看过 `report.pdf` 并点了同意，但在真正上传前的瞬间，容器内另一个进程把文件内容改掉了，发出去的就是篡改后的版本（TOCTOU 竞态）。要堵住这个时间差，审批记录必须直接绑定不可变的内容哈希，不能只绑文件路径：发起审批前就把附件固化为只读版本，或者用 Linux `memfd_create` 配合 `F_ADD_SEALS` 锁死写操作 [13]，真正发请求前再核对一次目标账号、参数和内容摘要。
 
-## 3. 后台任务调度与子 Agent 限流
+### 4.3 Dots：分项授权、自动审查与本地电脑风险
 
-### 3.1 用数据库租约管理后台任务
+Dots 没有公布底层进程和容器的切分方式，公开的是应用与规则层的做法 [3–6]。
 
-为了支持跨天等待而不常驻占用计算进程，调度系统需要将 `Task`（长期计划）与 `Run`（单次执行实例）分离，通过数据库租约（Lease）管理执行权 [10]：
-
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-04-task-state.mobile.svg"><img loading="lazy" alt="后台任务调度与恢复时序" src="/assets/img/posts/personal-agent-runtime/fig-04-task-state.svg"></picture>
-
-```python
-from dataclasses import dataclass
-from typing import Literal
-
-@dataclass
-class AgentRun:
-    run_id: str
-    task_id: str                 # 同一长期 Task 可触发多次 Run
-    owner_id: str
-    status: Literal["READY", "RUNNING", "WAITING_INPUT", "COMPLETED", "FAILED"]
-    generation: int              # 每次领取租约递增，用于拦截过期 Worker 写回
-    state_ref: str               # 外置检查点 / 产物清单引用
-    lease_owner: str | None
-    lease_until_ms: int | None
-    next_wakeup_ms: int | None
-```
-
-当任务执行到需要用户审批的步骤时，Worker 将状态更新为 `WAITING_INPUT` 并立即释放自身进程资源；审批事件到达后，调度器将状态转回 `READY` 并重新入队。
-
-在分布式调度中，必须防范**旧 Worker 超时后的晚到写回**：旧 Worker 因网络阻塞导致租约过期，新 Worker 接管任务并将 `generation` 加 1；随后旧 Worker 恢复连接并尝试提交结果。仅在 Worker 进程内存中设置 `cancelled=True` 无法拦截已在途的写入请求，必须在存储层通过 `generation` 条件更新实现 Fencing（栅栏保护）：
-
-```sql
-UPDATE agent_runs
-SET lease_owner = :worker_id,
-    lease_until = now() + interval '60 seconds',
-    generation = generation + 1,
-    status = 'RUNNING'
-WHERE run_id = :run_id
-  AND status IN ('READY', 'RUNNING')
-  AND (lease_until IS NULL OR lease_until < now())
-RETURNING generation, state_ref;
-```
-
-后续所有状态与产物提交均需携带 `WHERE run_id = :run_id AND generation = :my_gen`，代次不匹配时直接拒绝写入。
-
-### 3.2 子 Agent 的并发限流
-
-Muse 支持并发运行多个子 Agent，Dots 支持将任务委派给 Codex 或本地电脑。若仅对单个 Agent 进程限制 `max_concurrent_tools = 4`，当父任务派生 4 个子 Worker、每个子 Worker 各自发起 4 路请求时，底层接口和浏览器实例就会承受 **16 路并发扇出**。
-
-多 Agent 调度的资源控制需要满足两条约束：
-1. **配额沿任务树全局累计**：Token 预算、浏览器并发实例数和外部 API QPS 必须绑定在根 `task_id` 上统一扣减。
-2. **仅回传产物引用与摘要，保留来源可信度标记**：子 Agent 完成检索或脚本执行后，向父 Agent 返回带版本号的 `artifact_ref` 和精简摘要，避免将原始长网页和 Shell 日志拼入主 Context。同时，由外部网页汇总生成的摘要仍需保留不可信来源属性，不能在跨 Agent 传递后自动提升为系统指令权限。
-
----
-
-## 4. 文件与记忆存储
-
-### 4.1 先写文件，再提交数据库记录
-
-当任务生成报告文件写入工作卷，并在 PostgreSQL 中记录完成状态时，文件系统与数据库之间通常没有分布式事务。若先写数据库完成标记、后写磁盘文件，一旦写文件失败，下游任务读取引用时就会遇到文件缺失。
-
-安全的发布顺序是：**先写入不可变文件并计算内容哈希（SHA256），再在数据库单事务内同时写入 `artifacts` 记录与 `task_events` 完成事件**：
-
-```sql
-CREATE TABLE artifacts (
-    artifact_id TEXT NOT NULL,
-    revision BIGINT NOT NULL,
-    content_digest TEXT NOT NULL,      -- 文件内容的 SHA256
-    object_uri TEXT NOT NULL,          -- 如 workspace://reports/october.pdf
-    visibility_epoch BIGINT NOT NULL,  -- 权限/删除可见性代次
-    PRIMARY KEY (artifact_id, revision)
-);
-
-CREATE TABLE derived_views (
-    view_id TEXT PRIMARY KEY,
-    source_manifest TEXT NOT NULL,     -- 依赖的原始事件与文件版本范围
-    producer_version TEXT NOT NULL,    -- 摘要模型或处理逻辑版本
-    input_visibility_epoch BIGINT NOT NULL,
-    output_artifact_ref TEXT NOT NULL
-);
-```
-
-若文件写入成功但数据库事务失败，仅产生可由后台垃圾回收清理的孤立文件，不会破坏读路径的一致性。
-
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-05-state-memory.mobile.svg"><img loading="lazy" alt="持久状态、记忆与模型上下文的关系" src="/assets/img/posts/personal-agent-runtime/fig-05-state-memory.svg"></picture>
-
-### 4.2 删除记忆后如何清理派生缓存
-
-Muse 允许用户查看、编辑和删除工作空间中的 Memory 文件；Dots 也支持管理记忆与断开插件 [2, 4]。当用户删除一封敏感邮件或某条记忆时，该数据可能已经派生出全文索引、向量条目、会话摘要、已组装的 Prompt 以及对应的 KV Cache。仅删除向量索引中的单条记录，旧摘要和缓存仍可能在后续生成中泄露已删除内容。
-
-工程上可以通过递增 **`visibility_epoch`（可见性版本号）** 来屏蔽旧数据：
-- 用户执行删除或撤销权限时，先同步递增权威存储中的 `visibility_epoch`；读取派生摘要或恢复 KV Cache 时校验 `input_visibility_epoch`，使旧代次的派生对象立即在逻辑上不可见；
-- 后台异步清理向量索引、文件副本和远端缓存块；
-- **备份恢复后的权限对账**：使用 PostgreSQL PITR（时间点恢复）从基础备份和 WAL 恢复数据库时 [11]，不能将备份时间点之后发生的权限撤销和删除操作一并回滚。数据库恢复完成后，必须先与独立的权限及删除记录对账，再重新开放读取。
-
-在检索后端选型上，个人 Memory 通常带有严格的 `owner_id` 和时间过滤条件。过滤后候选集仅剩数十至数百条时，关系库索引或 CPU 向量距离计算即可满足延迟要求；只有跨租户共享文档库或亿级规模向量召回，才需要引入 GPU ANN 引擎。
-
----
-
-## 5. 凭据隔离与网络出口控制
-
-### 5.1 用 Unix Domain Socket 隔离 OAuth 密钥
-
-若让 cell 内的工具脚本直接持有 OAuth 密钥，一旦模型遭受提示词注入并执行任意命令，密钥就会直接泄露。
-
-Muse 将连接器拆分为两部分：cell 内的 CLI 仅负责解析参数、打开调用方有权读取的本地文件，然后通过 **Unix Domain Socket** 请求 cell 外的 `privsep` worker [2]。服务端通过内核的 `SO_PEERCRED` 获取对端进程的真实 `PID / UID / GID`，并通过 `SCM_RIGHTS` 接收已打开的文件描述符（FD）[12]：
-
-```python
-import socket, struct
-
-# 服务端直接从内核读取对端进程凭据，不依赖请求体自报的身份字段
-n = struct.calcsize("3i")
-raw = conn.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, n)
-pid, uid, gid = struct.unpack("3i", raw)
-```
-
-真实 OAuth 凭据保存在 cell 外的 `hatch-authd` 中，cell 内代码仅接触受限的替身令牌（Stub Token）；请求经 `Sentinel` 审批通过后，由受控出口代理在流量发出前替换为真实凭据。
+用户给 dot 授权时，云电脑、本地电脑、云浏览器、网络访问和密码管理器分别独立控制；具体操作同时受应用权限、`Custom Rules` 和 `Auto-review` 约束，发邮件前自动审查会检查收件人和正文，且核心安全检查不会被用户自定义规则绕过。遇到网站登录或敏感页面时，画面切给用户接管，密码由宿主侧填充，不暴露给模型上下文；后台主动研究则锁死在只读连接器上。
 
 <picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-06-authorization.mobile.svg"><img loading="lazy" alt="Muse 与 Dots 的操作控制路径" src="/assets/img/posts/personal-agent-runtime/fig-06-authorization.svg"></picture>
 
-### 5.2 审批记录绑定文件哈希（防 TOCTOU）
-
-仅传递文件描述符仍不足以保证附件内容不被篡改。FD 锁定的是已打开的文件对象（inode），若 cell 内另一个进程在用户批准发送 `report.pdf` 之后、实际上传之前修改了该文件内容，最终发送出去的就会是篡改后的版本——即 **TOCTOU（Time-of-Check to Time-of-Use）竞态**。
-
-防御 TOCTOU 竞态要求**审批记录必须绑定不可变的内容摘要，而非文件路径**：
-1. 发起审批前，先将待发送文件固化为不可变产物（或使用 Linux `memfd_create` 配合 `F_ADD_SEALS` 施加写封印 [13]），计算 `content_digest`；
-2. 用户在 `Sentinel` 或 Dots 审批界面确认后，生成的 `Grant` 对象直接绑定目标账户、收件人、动作类型与 `action_digest`：
-
-```python
-@dataclass(frozen=True)
-class Grant:
-    principal_id: str
-    task_id: str
-    action_digest: str        # 规范化后的"目标 + 参数 + 附件版本 SHA256"
-    permission_epoch: int     # 权限撤销或策略变更时递增
-    expires_at: int
-
-def validate_before_dispatch(action, grant, authority, now):
-    if (action.principal_id, action.task_id) != (grant.principal_id, grant.task_id):
-        raise Denied("principal or task mismatch")
-    if action.canonical_digest != grant.action_digest:
-        raise Denied("approved payload changed after review")
-    if grant.permission_epoch != authority.current_epoch or now >= grant.expires_at:
-        raise Denied("grant revoked or expired")
-```
-
-### 5.3 网络出口控制：Tainted Egress 与受控浏览器
-
-单纯依赖域名白名单无法拦截同一域名下的越权写操作。Anthropic 在 2026 年 5 月的公开复盘中记录过一起案例：白名单内的合法域名因同时提供上传 API，曾被用于将容器内文件提交到外部账户 [14]。域名白名单授予的是该域名下所有接口的可达性，出口控制必须进一步检查具体请求方法、目标账户与数据来源：
-
-- **Tainted Egress**：Muse 使用 Linux eBPF 与 LSM（Linux Security Modules）钩子追踪进程是否读过用户私有数据 [2, 15]。一旦进程读取了私有文件，内核钩子就给它打上 `Tainted` 标记（并沿子进程派生、管道和共享内存传递）。带标记的进程向外发请求时，自动放行规则失效，强制转交 `Sentinel` 审批。
-- **CDP 代理隔离浏览器**：Muse 将 Chrome DevTools Protocol（CDP）置于 cell 外管理，浏览器子 Agent 只能读取无障碍树（Accessibility Tree）快照并调用受限操作接口，**不能执行任意页面 JavaScript**。Dots 则在登录和敏感操作时切换为用户接管模式，密码管理器凭据由宿主侧安全填充，不暴露给模型上下文 [2, 4]。
+两家摆在一起，差异不只是信息公开程度不同。Muse 把整条防线压在云端 Linux 内核与受控代理上，模型即使被诱导跑出恶意指令，破坏范围也会先被容器和外层代理卡住；Dots 一旦在桌面端打开本地电脑授权，云端任务就能直接接触用户自己的文件系统、本机浏览器和本机 Skills。个人宿主机上堆满长期登录态、SSH 密钥和私人文件，这时承担的已经完全是另一类风险。
 
 ---
 
-## 6. 调用外部接口时的崩溃恢复
+## 5. 长周期运行绕不开的三个底层问题
 
-### 6.1 远端已提交、本地未落盘的故障窗口
+### 5.1 外部写操作的不可逆窗口
 
-在 LangGraph 的 `interrupt()` 或 Temporal 的 Workflow Replay 机制中，恢复任务时会从检查点重新执行节点代码 [10, 16]。如果节点里调用了发邮件、建日程或扣款等第三方写接口，最容易出问题的窗口是**外部服务已经执行成功，但 Worker 在把 `COMPLETED` 写回本地数据库之前崩溃了**：
+数据库里的状态更新可以包进单个事务，要么全成、要么回滚；但 Personal Agent 调第三方接口发邮件、改日程、填表单，远端服务不在本地事务里。
 
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-07-action-recovery.mobile.svg"><img loading="lazy" alt="远端副作用提交与本地状态的恢复路径" src="/assets/img/posts/personal-agent-runtime/fig-07-action-recovery.svg"></picture>
+整个故障恢复里，真正难处理的窗口只有一个：Worker 先把本地状态落盘记成“已提交”，把请求发了出去，远端也确实执行成功了，但 Worker 在收到响应、把本地标成“已完成”之前进程挂了。新 Worker 接手恢复时，本地数据库里只写着“已提交”，分不清远端到底成没成。
 
-```text
-控制端 Worker                 外部服务（邮件 / 支付 / 日历）
-     |                                    |
-     |-- 1. 落盘 SUBMITTED (action_id=A)  |
-     |-- 2. 发起请求 (key=A) ------------>|
-     |                                    |-- 3. 远端执行并提交生效
-     X  4. 收到响应前进程崩溃               |
-     |                                    |
-  [新 Worker 接管恢复：本地状态为 SUBMITTED，需判断远端是否已执行]
-```
+LangGraph 的 `interrupt()` 恢复时会重跑中断节点，Temporal 重放事件历史后也可能重新调度 Activity [10, 16]。本地数据库的代次校验只能拦住旧 Worker 覆盖本地状态，第三方接口根本不认你的代次号。这时候能不能自动重试，只取决于下游服务给不给对应能力：
 
-此时本地数据库的 `generation` 栅栏只能防止旧 Worker 覆盖本地状态，无法阻止新 Worker 向不感知 `generation` 的第三方服务重复发请求。恢复策略取决于外部服务支持的接口能力：
+1. **支持服务端幂等键**（如 Stripe API [17]）：重试时带上首次落盘就固定下来的动作 ID，远端识别重复键后直接返回首次结果，避免重复生效。
+2. **支持按业务单号可靠反查**：恢复前先查远端记录，确认已生效且参数一致后再在本地补记完成。需要注意，查不到记录也可能是下游延迟可见，不能直接当成原请求失败就立刻重发。
+3. **既无幂等键，也无可靠反查**（普通发信、网页表单提交和大多数浏览器点击都落在这类）：**绝不能自动重发**，必须把任务停在 `UNKNOWN` 状态，等用户或人工对账后再决定是否继续。
 
-1. **支持服务端幂等键（Idempotency Key，如 Stripe API [17]）**：重试时必须复用首次落盘时生成的稳定 `action_id`。服务端识别相同幂等键后直接返回首次执行结果，避免重复生效。
-2. **支持按业务标识可靠查询**：恢复时先调用查询接口对账（Reconcile），确认远端已完成且参数摘要匹配后，直接在本地补记 `COMPLETED`，不再重发请求。
-3. **既无幂等键、也无可靠查询接口（如普通邮件发送或网页表单提交）**：**不能自动重发**。状态机必须停留在 `UNKNOWN` 状态，交由人工确认或外部证据介入。
+只要外部接口既不支持幂等、也没法反查结果，“崩溃后 100% 自动续跑”和“绝不重复发信扣款”就不可兼得。对 Personal Agent 来说，停下来等人工确认永远比替用户重复发邮件或重复下单安全。
 
-### 6.2 `recovery_lab.py`：8 个故障注入场景验证
+### 5.2 删除记忆后的派生残留与跨天 KV Cache
 
-为验证上述恢复逻辑，使用 Python 标准库编写了故障注入实验 `recovery_lab.py`：用两个独立的 SQLite 数据库分别模拟 Agent 控制存储和外部服务，在远端提交前后调用 `os._exit()` 终止子进程，再启动新进程执行恢复：
+Personal Agent 会把跨任务的文件、偏好和项目事实长期留下来。Muse 允许用户直接查看、编辑和删除工作空间中的 Memory 文件；Dots 会从 ChatGPT Memory 获取初始上下文并在日常工作中继续攒 Dot Memory，同时官方文档专门说明，**断开某个插件连接不会自动删掉此前已经形成的记忆** [2, 4]。
 
-```python
-# 恢复阶段对 SUBMITTED 状态动作的处理逻辑
-if state == "SUBMITTED":
-    if service.supports_idempotency:
-        result = service.execute(payload, key=stable_action_id)
-    elif service.supports_reliable_lookup:
-        result = service.lookup(stable_action_id)
-        if not result or not result.matches(payload):
-            return mark_unknown()
-    else:
-        return mark_unknown()
-mark_completed(result)
-```
+用户一旦删除一封敏感邮件或某条记忆，原始数据往往已经衍生出全文索引、向量条目、历史摘要、组装好的 Prompt 以及推理侧的 KV Cache。只删原始记录或只清一条向量，旧摘要和缓存块照样会在下次生成时把已删内容带出来。落盘文件时要先写不可变文件和内容哈希、再单事务提交数据库引用（宁留待回收的孤立文件也不留悬空引用）；权限和可见性则挂一个单调递增的版本号：用户删数据或撤权限时先同步递增版本号，读摘要和复用缓存前先核对版本，让旧派生结果立刻逻辑不可见，后台再异步清物理副本。用 PostgreSQL PITR 做时间点恢复时 [11]，恢复完也要先和独立的删除、撤权日志对账，防止把备份时间点之后删掉的私密数据重新恢复出来。
 
-结合派发前的四项检查（`revoked` 撤销检查、`task_generation` 代次检查、`permission_epoch` 权限代次检查、`approved_digest` 参数摘要检查），8 个场景的验证结果如下：
+顺带一提检索后端的选型：个人记忆查询大多先按用户 ID 和时间过滤，过滤完往往只剩几十到几百条候选，关系库索引加 CPU 距离计算就够快；只有跨用户共享文档库或大并发向量召回，才有必要引入 GPU 近似最近邻引擎。
 
-| 注入场景 | 恢复后本地状态 | 外部实际生效次数 | 结果说明 |
-|---|---|:---:|---|
-| 1. 朴素重试：远端提交后进程 `os._exit()` | `COMPLETED` | **2（重复执行）** | 本地状态看似正常，外部服务实际重复执行了两次 |
-| 2. 服务端幂等：远端提交后崩溃，带固定 `action_id` 重试 | `COMPLETED` | **1** | 服务端命中幂等键去重，直接返回首次执行结果 |
-| 3. 查询对账：远端提交后崩溃，恢复时先查业务单号 | `COMPLETED` | **1** | 查到远端已完成记录，本地补记完成，不重发请求 |
-| 4. 无幂等无查询：远端提交后崩溃 | `UNKNOWN` | **1** | 停止自动重试，避免重复发信或重复扣款 |
-| 5. 无幂等无查询：派发网络请求前崩溃 | `UNKNOWN` | **0** | 同样停在 `UNKNOWN` 等待确认，以牺牲自动完成率换取不重发保证 |
-| 6. 等待期间用户撤销授权（`permission_epoch` 递增） | `DENIED` | **0** | 派发前拦截，旧检查点中的批准记录失效 |
-| 7. 审批通过后附件或收件人被修改（TOCTOU） | `DENIED` | **0** | `canonical_digest != approved_digest`，拒绝派发 |
-| 8. 租约过期后旧 Worker 尝试派发 | `DENIED` | **0** | `task_generation` 落后于当前权威代次，栅栏拦截生效 |
+再看推理显存。一次长上下文任务的 KV Cache 动辄占掉数 GiB GPU 显存，具体量级取决于模型层数、KV Head 数、量化精度和序列长度。Personal Agent 等审批、等定时唤醒动辄几小时，把 KV 一直按在 HBM 里，在线推理并发很快就会掉下来。
 
-对比场景 1 和场景 4、5 可以看出：**如果下游接口既不支持幂等、也没法查询执行结果，系统就不可能同时做到"崩溃后 100% 自动恢复"和"绝不重复执行外部操作"**。遇到无法确认结果的请求时，停在 `UNKNOWN` 等待人工介入是最稳妥的处理方式。
+<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-08-kv-lifecycle.mobile.svg"><img loading="lazy" alt="长任务中任务记录、执行进程与 KV Cache 的不同寿命" src="/assets/img/posts/personal-agent-runtime/fig-08-kv-lifecycle.svg"></picture>
 
----
+工程上通常按等待时长分层处理：几秒内的短工具调用留在本地 HBM 或下沉到 Host 内存；分钟到小时级的等待，通过 [SGLang HiCache](/posts/sglang-hicache/) 这类分层缓存异步写到 L3 存储池再腾出显存，或者直接淘汰。
 
-## 7. 长周期任务下的 KV Cache 与 RL 训练
+但任务醒来后，**并不是只要存了旧 KV 就值得搬回来**。vLLM 这类基于块级哈希链的 Prefix Caching，要求前面连续块的 Token 序列完全一致，并用 `cache_salt` 隔离不同用户的缓存 [18]。Personal Agent 睡了一夜醒来，前面拼进去的动态 Memory、近期日程摘要或工具列表往往已经变了几行，改动位置之后的块全部失效，只能命中开头没动过的那段。再加上模型权重、量化格式、TP 切分、当前权限版本号的校验，以及从远端读回再加载进显存的排队与搬运时间，如果前缀改动大，直接重算 Prefill 往往比跨节点恢复更快。
 
-当 Agent 任务从数秒的单次问答延长为包含工具等待与人工审批的多日流程时，推理缓存与强化学习数据管道也需要相应调整。
+### 5.3 线上轨迹进 RL 训练的三个前提
 
-### 7.1 按等待时长分级管理 KV Cache
+Muse 说明交互对话和工具/子 Agent 轨迹清理 PII 后可用于模型训练，用户可以选择退出；Dots 个人版由模型改进开关控制训练用途，主动后台研究及笔记默认不直接用于训练 [2, 6]。
 
-以 32 层、8 KV Head、Head Dim 128、BF16 精度的模型为例，单 Token 的逻辑 KV Cache 占用为：
+不过，产品界面里给用户看的活动日志，离能进强化学习训练集还差三道坎。结合 [Search-R1 训练笔记](/posts/search-r1-notes/) 和 veRL Agent Loop 的做法 [19]，数据管道至少要过下面三关。
 
-<div class="formula">2 (K + V) × 32 layers × 8 KV heads × 128 dim × 2 bytes = <strong>128 KiB / token</strong></div>
+最直接的一关是用 `response_mask` 盖住非模型采样的 Token。一条完整轨迹里混着模型自己生成的动作、工具吐回来的网页正文、Shell 输出和用户审批信号。算 Policy Loss 时，必须用 `response_mask`（对应 Search-R1 的 `info_mask`）把外部注入的 Token 置 0，让它们只参与后续推理的 Attention，不参与策略梯度更新。
 
-单个 16K 上下文的任务占 **2 GiB** 显存。若大量任务在等待外部响应或用户审批期间持续驻留 GPU HBM，在线推理的并发容量将显著下降。
+更隐蔽的坑在隐私脱敏之后：旧的 `logprob` 不能继续沿用。Personal Agent 的真实轨迹里满是姓名、邮箱、手机号和私密文件片段。脱敏流程把前文条件上下文里的真实信息换成占位符后，新序列与线上采样时记录的旧策略对数概率在概率条件上已经不对应。如果拿脱敏后的文本硬配脱敏前的旧 `logprob` 去算 PPO 重要性采样比率，梯度估计会直接跑偏。工程上要么在受控环境内基于原始 Token 序列处理，要么对脱敏后的新序列重新前向计算参考分布，要么在 τ-bench 这类按最终状态验结果的模拟环境里重新采样 [20]。
 
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-08-kv-lifecycle.mobile.svg"><img loading="lazy" alt="任务生命周期、计算环境和 KV 缓存" src="/assets/img/posts/personal-agent-runtime/fig-08-kv-lifecycle.svg"></picture>
-
-面向持续任务的推理系统需要按等待时长管理 KV 生命周期：
-- **按等待窗口分级存储**：数秒内的短工具调用保留在本地 HBM 或下沉至 Host Pinned Memory（L2）；分钟至小时级的审批等待，通过 [SGLang HiCache](/posts/sglang-hicache/) 异步写入 L3（NVMe 或 Mooncake RDMA 内存池）并释放 GPU 显存；若恢复时发现前缀已因动态 Memory 更新而大幅改变，直接重算 Prefill 往往比跨节点搬运更快。
-- **跨任务复用时的权限与格式检查**：vLLM 等引擎通过块级 Hash 链实现 Prefix Caching，并用 `cache_salt` 隔离不同租户的缓存 [18]。在持久 Agent 场景下，复用缓存除了要求 Token 前缀和模型权重一致，还要检查量化格式/TP 切分是否匹配，以及当前请求的 `visibility_epoch` 是否仍有权读取该前缀包含的数据。
-
-### 7.2 为什么线上活动日志不能直接拿来训 RL？
-
-Muse 和 Dots 均说明在满足用户隐私设置并清理 PII（个人身份信息）后，交互轨迹可用于模型训练 [2, 6]。但在工程实现上，**面向用户展示的活动日志（Activity Log）不能直接作为强化学习的训练样本**。
-
-<picture class="architecture-figure"><source media="(max-width: 680px)" srcset="/assets/img/posts/personal-agent-runtime/fig-09-trajectory.mobile.svg"><img loading="lazy" alt="Agent 执行记录与模型采样轨迹" src="/assets/img/posts/personal-agent-runtime/fig-09-trajectory.svg"></picture>
-
-结合 [Search-R1 训练笔记](/posts/search-r1-notes/) 与 veRL 的 Agent Loop 设计 [19]，持久 Agent 的训练数据管道需要处理三个问题：
-
-1. **用 `response_mask` 屏蔽非模型采样 Token 的梯度**：一条完整轨迹中包含模型采样的动作（`model_sample`）、工具返回结果以及用户审批信号。计算 Policy Loss 时，必须通过 `response_mask`（对应 Search-R1 中的 `info_mask`）将工具返回和系统注入的 Token 置 0——这些外部输入仅作为后续推理的 Attention 上下文，不作为策略动作参与梯度更新。
-2. **隐私脱敏后不能直接复用旧 `logprob`**：轨迹进入训练集前，脱敏流程会将上下文中的真实邮箱、手机号替换为占位符。一旦前文条件上下文 $s$ 发生改变，采样阶段记录的旧策略对数概率 $\log \pi_{\theta_{\text{old}}}(a \mid s)$ 与脱敏后的新序列在概率条件上不再对应。若直接用脱敏后的文本搭配脱敏前的旧 `logprob` 计算 PPO 重要性采样比率，会导致梯度估计失真。工程上要么在受控环境内基于原始 Token 序列完成校验，要么对脱敏后的新序列重新前向计算参考分布，或在可复现的模拟环境（如 $\tau$-bench 类状态基准 [20]）中重新采样。
-3. **多子 Agent 轨迹的偏序关系**：多个子 Worker 并行执行时，按时间戳将所有日志直接拼接成单条线性序列，会引入"Worker B 观察到了 Worker A 中间结果"的伪因果关系。训练样本需通过 `context_manifest` 记录每次模型调用实际可见的输入范围，在每个策略执行主体内部独立组织采样序列。
+并发子 Agent 的日志也不能按时间戳硬拼成单条序列。父任务同时起几个子 Worker 查资料、跑脚本时，直接按时间顺序把所有日志拼成一条线性样本，会凭空造出“Worker B 在做决定前已经看到 Worker A 中间输出”的假因果。样本构造必须记下每次模型调用当时真实可见的输入范围，在每个独立策略主体内部单独组织采样序列。
 
 ---
 
