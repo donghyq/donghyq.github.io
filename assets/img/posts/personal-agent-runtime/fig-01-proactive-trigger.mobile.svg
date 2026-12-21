@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg baseProfile="full" height="845px" version="1.1" viewBox="0 0 420 845" width="420px" xmlns="http://www.w3.org/2000/svg">
+<title>Personal Agent 主动触发与休眠唤醒路径</title>
+<rect fill="#ffffff" height="845" width="420" x="0" y="0" />
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="20" font-weight="700" x="20" y="36">主动触发与休眠唤醒路径</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" x="20" y="59">看门服务留在 VM 外，命中门控再拉起云电脑</text>
+<rect fill="#eff5f8" height="114" rx="12" ry="12" stroke="#a7bac1" stroke-width="1.2" width="384" x="18" y="82" />
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" x="34" y="114">1. 四类触发信号</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="146">定时 Cron · 外部 Webhook · 降级轮询</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="171">以及 Agent 自调度的一次性跟进检查点</text>
+<text fill="#167a77" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="210" y="217">↓</text>
+<rect fill="#e8f4f0" height="114" rx="12" ry="12" stroke="#7197a5" stroke-width="1.2" width="384" x="18" y="226" />
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" x="34" y="258">2. 外部常驻看门层（VM 外）</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="290">增量游标 + 事件去重 + OAuth 令牌续期</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="315">先过规则、防抖合并与冷却窗口</text>
+<text fill="#167a77" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="210" y="361">↓</text>
+<rect fill="#f5f7f8" height="114" rx="12" ry="12" stroke="#a7bac1" stroke-dasharray="5,4" stroke-width="1.2" width="384" x="18" y="370" />
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" x="34" y="402">3. 门控分流：静默退出或唤醒</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="434">无变化 / 低于阈值 → NO_OP（0 模型调用）</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="459">命中条件 → 继续向下唤醒云电脑</text>
+<text fill="#167a77" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="210" y="505">↓</text>
+<rect fill="#e8f4f0" height="114" rx="12" ry="12" stroke="#7197a5" stroke-width="1.2" width="384" x="18" y="514" />
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" x="34" y="546">4. 唤醒执行环境并复核状态</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="578">拉起休眠 VM / 云电脑与工作目录</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="603">先核对外部状态有没有已被真人改过</text>
+<text fill="#167a77" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" text-anchor="middle" x="210" y="649">↓</text>
+<rect fill="#fff6e7" height="114" rx="12" ry="12" stroke="#d4a857" stroke-width="1.2" width="384" x="18" y="658" />
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" x="34" y="690">5. 结束即休眠，按需设下次检查点</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="722">只读巡检发摘要，写操作转审批或接管</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="400" x="34" y="747">需跟进时写回自调度检查点并释放进程</text>
+<text fill="#596c75" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="400" x="20" y="818">把看门与计算拆开，才能在控制空闲成本的同时保持主动唤醒</text>
+</svg>
