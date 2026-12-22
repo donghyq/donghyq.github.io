@@ -4,7 +4,7 @@ title: "前沿大模型架构解析：Linear 与 Sparse Attention"
 date: 2026-10-23 12:00:00 +0800
 categories: [LLM Infra, Architecture]
 tags: [llm, attention, gdn, mla, moe, kv-cache, qwen, glm, deepseek]
-description: "从 128K 长上下文推理瓶颈出发，按第一性原理拆解 Linear Attention（GDN / KDA）与 Sparse Attention（MLA / DSA / QSA / CSA2 / CED），结合 Qwen3.8、GLM-5.3 与 DeepSeek-V4.1 做同标尺显存对比与多类型缓存管理分析。"
+description: "对比 Linear 与 Sparse Attention 两条长上下文路线，拆解 Qwen3.8、GLM-5.3 与 DeepSeek-V4.1 的缓存形态、显存占用与推理引擎适配。"
 math: true
 toc: true
 ---
@@ -97,7 +97,11 @@ y_t&=S_t^{\top}q_t \quad &&\text{（4. 用当前 Query 读取输出）}
 
 ![图 3｜GDN 的 Read → Delta Update → Output 数据流](/assets/img/posts/llm-architecture-2026/fig04-gdn-flow.svg)
 
-GLM-5.3-Flash 采用的 **KDA（Kimi Delta Attention）** 与 GDN 同属门控 Delta 更新家族，核心差异在衰减门的粒度：GDN 的 $\alpha_t$ 是 **Head 级标量**，同一 Head 内整个状态矩阵按同一比例衰减；KDA 把标量门细化为 **通道级对角衰减门 $\operatorname{Diag}(\boldsymbol{\alpha}_t)$**（即 $\widetilde S_{t-1} = \operatorname{Diag}(\boldsymbol{\alpha}_t)\, S_{t-1}$），让不同特征维度可以各自保留长程记忆或快速遗忘局部信息，同时依然兼容分块并行硬件加速。
+GLM-5.3-Flash 采用的 **KDA（Kimi Delta Attention）** 与 GDN 同属门控 Delta 更新家族，核心差异在衰减门的粒度：GDN 的 $\alpha_t$ 是 **Head 级标量**，同一 Head 内整个状态矩阵按同一比例衰减；KDA 把标量门细化为**通道级对角衰减门**，按特征维度分别缩放旧状态：
+
+$$\widetilde S_{t-1} = \operatorname{Diag}(\boldsymbol{\alpha}_t)\, S_{t-1}.$$
+
+这样不同特征维度可以各自保留长程记忆或快速遗忘局部信息，同时依然兼容分块并行硬件加速。
 
 算子实现上，Prefill 与 Decode 走的是两条路：Decode 阶段按单 Token 串行更新 $S_t$；Prefill 阶段如果逐 Token 启动 CUDA Kernel 会被 launch 延迟拖垮，必须使用 **Chunkwise Parallel（分块并行融合算子，如 FLA / FlashQLA）**，在 64 或 128 Token 的块内转为矩阵乘法并行计算，仅在块边界串行传递状态 $S$。
 
@@ -247,9 +251,9 @@ $$C_l=H_{20}W^{KV}_l,\qquad Z_l=H_{20}W^Z_l,\qquad (l>20).$$
 
 ---
 
-## 6. 同标尺横向对比：从 512 短并发到 128K 长上下文
+## 6. 横向对比：从 512 短并发到 128K 长上下文
 
-看完三家模型的具体机制后，把它们放回同一张全景图与同一个定量标尺下对比，各条路线的甜点区一目了然。
+看完三家模型的具体机制后，把它们放回同一张全景图与定量对照表里，各条路线的甜点区一目了然。
 
 ![图 11｜主流模型架构路线与历史状态全景](/assets/img/posts/llm-architecture-2026/fig18-model-landscape.svg)
 
