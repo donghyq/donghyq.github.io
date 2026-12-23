@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "具身智能系统与 Infra：分层控制、VLA 范式到端云协同"
-date: 2026-12-07 18:00:00 +0800
+date: 2026-11-08 19:20:00 +0800
 categories: [Embodied AI, Infra]
 tags: [embodied-ai, vla, rl-infra, sim2real, mujoco, lerobot, edge-inference, cloud-edge]
 description: "梳理具身智能的技术栈与工程架构：多频率控制约束、VLM/VLA/Tool 策略路线与退化原因、L1–L3 分层设计、GPU 仿真与 Sim2Real、具身训练与 VLA-RL Infra、端云协同降本，以及桌面机器人案例拆解。"

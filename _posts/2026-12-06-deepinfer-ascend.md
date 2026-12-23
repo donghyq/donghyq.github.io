@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "DeepSeek DeepInfer 与国产算力适配"
-date: 2026-12-04 10:00:00 +0800
+date: 2026-12-06 15:30:00 +0800
 categories: [LLM Infra, DeepSeek]
 tags: [deepinfer, deepseek, ascend, moe, kv-cache, pd-disaggregation, speculative-decoding]
 description: "照着仓库源码拆一遍 DeepInfer：CED 架构下 YOCO 截断到底省了什么、Mega 系列融的是哪几步、DSpark 如何分配验证预算、ZOS 与 DP 相位投票怎么防止活锁，以及昇腾 950DT 上从 TileLang 到 1GiB 大页 KV 的四个适配点。"

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif"><title>全双工时间槽训练与推理期 KV 滑窗</title><defs><marker id="a-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#64748b"/></marker><marker id="a-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#2563eb"/></marker><marker id="a-t" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f766e"/></marker><marker id="a-r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#dc2626"/></marker><marker id="a-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#d97706"/></marker></defs><rect x="1" y="1" width="1038" height="518" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><text x="26" y="36" font-size="17" font-weight="700" fill="#0f172a">全双工时间槽训练序列与推理期流式 KV 滑窗机制</text>
+<text x="26" y="57" font-size="12" fill="#64748b">上：按固定时间片交错排布音视频与静默/动作监督；下：MiniCPM-o 流式循环与不同模态 KV 保留边界</text>
+<rect x="24" y="74" width="992" height="170" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="40" y="98" font-size="13" font-weight="700" fill="#0f172a">1. 训练期序列构造：从回合制 &lt;user&gt; / &lt;assistant&gt; 切换为时间对齐的交错时间槽（如 80 ms 或 1 s）</text>
+<rect x="40" y="112" width="228" height="116" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<rect x="40" y="112" width="228" height="26" rx="8" fill="#f1f5f9"/>
+<text x="154" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">时间槽 t (0–80 ms)</text>
+<text x="52" y="158" font-size="11" fill="#334155">输入：视觉 V0 + 音频 A0</text>
+<text x="52" y="180" font-size="11.2" font-weight="700" fill="#475569">目标输出：&lt;SILENCE&gt;</text>
+<text x="52" y="206" font-size="10.2" fill="#64748b">画面无变化，学会按兵不动</text>
+<rect x="282" y="112" width="228" height="116" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.3"/>
+<rect x="282" y="112" width="228" height="26" rx="8" fill="#eff6ff"/>
+<text x="396" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">时间槽 t+1 (80–160 ms)</text>
+<text x="294" y="158" font-size="11" fill="#334155">输入：视觉 V1 + 音频 A1</text>
+<text x="294" y="180" font-size="11.2" font-weight="700" fill="#1e40af">目标输出：begin(click x,y)</text>
+<text x="294" y="206" font-size="10.2" fill="#64748b">看到目标按钮，开始流式输出</text>
+<rect x="524" y="112" width="228" height="116" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.3"/>
+<rect x="524" y="112" width="228" height="26" rx="8" fill="#fef2f2"/>
+<text x="638" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">时间槽 t+2 (160–240 ms)</text>
+<text x="536" y="158" font-size="11" fill="#334155">输入：视觉 V2 + 音频「等一下」</text>
+<text x="536" y="180" font-size="11.2" font-weight="700" fill="#b91c1c">目标输出：cancel + 转向</text>
+<text x="536" y="206" font-size="10.2" fill="#64748b">中途打断样本：撤销草稿重规划</text>
+<rect x="766" y="112" width="228" height="116" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<rect x="766" y="112" width="228" height="26" rx="8" fill="#ecfdf5"/>
+<text x="880" y="129" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">时间槽 t+3 (240–320 ms)</text>
+<text x="778" y="158" font-size="11" fill="#334155">输入：视觉 V3 + 回执 R1</text>
+<text x="778" y="180" font-size="11.2" font-weight="700" fill="#065f46">目标输出：ready(new_cmd)</text>
+<text x="778" y="206" font-size="10.2" fill="#64748b">依据最新回执与画面提交新动作</text>
+<line x1="268" y1="170" x2="280" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#a-s)"/>
+<line x1="510" y1="170" x2="522" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#a-s)"/>
+<line x1="752" y1="170" x2="764" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#a-s)"/>
+<rect x="24" y="262" width="484" height="236" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="40" y="286" font-size="13" font-weight="700" fill="#1e40af">2. 单条序列内的全双工循环（MiniCPM-o 源码路径）</text>
+<rect x="40" y="304" width="212" height="54" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.3"/>
+<text x="146.0" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">streaming_prefill()</text>
+<text x="146.0" y="346" text-anchor="middle" font-size="10.5" fill="#475569">成批喂入视觉/音频向量，追加 KV</text>
+<rect x="280" y="304" width="212" height="54" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+<text x="386.0" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">交接 pending_logits</text>
+<text x="386.0" y="346" text-anchor="middle" font-size="10.5" fill="#475569">末位 logits 直接复用，省一次前向</text>
+<rect x="280" y="386" width="212" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.3"/>
+<text x="386.0" y="408" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">streaming_generate()</text>
+<text x="386.0" y="428" text-anchor="middle" font-size="10.5" fill="#475569">采样静默或输出动作 / 语音 token</text>
+<rect x="40" y="386" width="212" height="54" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+<text x="146.0" y="408" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">finalize_unit()</text>
+<text x="146.0" y="428" text-anchor="middle" font-size="10.5" fill="#475569">补结束符、写边界、触发滑窗裁剪</text>
+<line x1="252" y1="331" x2="278" y2="331" stroke="#2563eb" stroke-width="1.6" marker-end="url(#a-b)"/>
+<line x1="386" y1="358" x2="386" y2="384" stroke="#0f766e" stroke-width="1.6" marker-end="url(#a-t)"/>
+<line x1="280" y1="413" x2="254" y2="413" stroke="#d97706" stroke-width="1.6" marker-end="url(#a-a)"/>
+<line x1="146" y1="386" x2="146" y2="360" stroke="#dc2626" stroke-width="1.6" marker-end="url(#a-r)"/>
+<text x="40" y="468" font-size="11" font-weight="600" fill="#b91c1c">同步约束：下一次 prefill 必须等 finalize_unit() 结束，避免按旧长度读新缓存</text>
+<text x="40" y="486" font-size="10.5" fill="#64748b">切回监听时须补全上段结束标记，并同步重置本地语音合成与草稿状态</text>
+<rect x="524" y="262" width="492" height="236" rx="10" fill="#ffffff" stroke="#5eead4" stroke-width="1.4"/>
+<text x="540" y="286" font-size="13" font-weight="700" fill="#0f766e">3. 显存有界化：按模态保留 KV + RoPE 重旋转与分支回滚</text>
+<text x="540" y="312" font-size="11.2" font-weight="600" fill="#334155">KV Cache 逻辑序列（禁止原地改写旧帧，只做尾部追加与区间淘汰）</text>
+<rect x="540" y="324" width="82" height="52" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+<text x="581.0" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">系统提示</text>
+<text x="581.0" y="365" text-anchor="middle" font-size="10" fill="#475569">常驻锚点</text>
+<rect x="626" y="324" width="108" height="52" rx="6" fill="#fef2f2" stroke="#f87171" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="680.0" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">过旧视觉帧</text>
+<text x="680.0" y="365" text-anchor="middle" font-size="10" fill="#475569">超水位淘汰</text>
+<rect x="738" y="324" width="104" height="52" rx="6" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+<text x="790.0" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#134e4a">指令/动作史</text>
+<text x="790.0" y="365" text-anchor="middle" font-size="10" fill="#475569">长窗口保留</text>
+<rect x="846" y="324" width="86" height="52" rx="6" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.3"/>
+<text x="889.0" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">近 8 s 画面</text>
+<text x="889.0" y="365" text-anchor="middle" font-size="10" fill="#475569">RoPE 前移</text>
+<rect x="936" y="324" width="66" height="52" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="969.0" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">草稿分支</text>
+<text x="969.0" y="365" text-anchor="middle" font-size="10" fill="#475569">COW 隔离</text>
+<path d="M 889 378 C 889 400, 680 400, 680 378" fill="none" stroke="#0f766e" stroke-width="1.4" marker-end="url(#a-t)"/>
+<text x="784" y="408" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e">drop_tokens_from_cache()：后缀 K 乘 R(p'−p) 前移相位</text>
+<rect x="540" y="422" width="462" height="62" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="552" y="442" font-size="11" fill="#0f172a">• <tspan font-weight="700">Paged KV 取消</tspan>：回收草稿私有页、恢复主序列长度（末页写时复制防并发污染）</text>
+<text x="552" y="462" font-size="11" fill="#0f172a">• <tspan font-weight="700">混合递归层</tspan>：退页表无法还原 SSM 隐藏状态，须留分叉前快照或短窗重放（ReplaySSM）</text>
+<text x="552" y="479" font-size="10.5" fill="#64748b">• 外部动作结果必须独立记账，KV 回退后先回填已执行事实再继续生成</text></svg>
