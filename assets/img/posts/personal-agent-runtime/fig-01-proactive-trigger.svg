@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <svg baseProfile="full" height="520" version="1.1" viewBox="0 0 920 520" width="920" xmlns="http://www.w3.org/2000/svg">
 <title>Personal Agent 主动触发与休眠唤醒路径</title>
-<desc>外部轻量常驻看门层承接四类触发信号，经增量游标与门控过滤后再按需唤醒休眠 VM 或云电脑</desc>
+<desc>外部轻量常驻监听层承接四类触发信号，经增量游标与门控过滤后再按需唤醒休眠 VM 或云电脑</desc>
 <rect fill="#ffffff" height="520" width="920" x="0" y="0" />
 <text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="700" x="28" y="36">Personal Agent 主动触发与唤醒路径</text>
-<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="400" x="28" y="60">看门服务留在 VM 外常驻；空闲云电脑休眠，命中门控后再按需拉起</text>
+<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="400" x="28" y="60">监听服务留在 VM 外常驻；空闲云电脑休眠，命中门控后再按需拉起</text>
 <rect fill="#eff5f8" height="388" rx="14" ry="14" stroke="#a7bac1" stroke-width="1.3" width="212" x="24" y="82" />
 <text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" x="40" y="109">触发信号来源</text>
 <rect fill="#ffffff" height="68" rx="10" ry="10" stroke="#a7bac1" stroke-width="1.2" width="180" x="40" y="126" />
@@ -22,11 +22,11 @@
 <line fill="none" stroke="#167a77" stroke-width="2" x1="236" x2="270" y1="265" y2="265" />
 <polyline fill="none" points="263,259 270,265 263,271" stroke="#167a77" stroke-width="2" />
 <rect fill="#e8f4f0" height="388" rx="14" ry="14" stroke="#7197a5" stroke-width="1.4" width="318" x="272" y="82" />
-<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" x="288" y="109">共享常驻看门层（VM 外）</text>
+<text fill="#213642" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" x="288" y="109">共享常驻监听层（VM 外）</text>
 <text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" x="288" y="128">多租户轻量托管 · 负责 OAuth 令牌续期</text>
 <rect fill="#ffffff" height="68" rx="10" ry="10" stroke="#a7bac1" stroke-width="1.2" width="286" x="288" y="144" />
 <text fill="#2c4f61" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" x="302" y="171">1. 增量游标与事件去重</text>
-<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" x="302" y="194">按 historyId / 版本号推进，挡掉重发与旧条目</text>
+<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" x="302" y="194">按 historyId / 版本号推进，过滤重发与旧条目</text>
 <line fill="none" stroke="#7197a5" stroke-width="1.8" x1="431" x2="431" y1="212" y2="229" />
 <polyline fill="none" points="426,224 431,229 436,224" stroke="#7197a5" stroke-width="1.8" />
 <rect fill="#ffffff" height="68" rx="10" ry="10" stroke="#a7bac1" stroke-width="1.2" width="286" x="288" y="230" />
@@ -40,7 +40,7 @@
 <line fill="none" stroke="#7197a5" stroke-width="1.8" x1="431" x2="431" y1="384" y2="401" />
 <polyline fill="none" points="426,396 431,401 436,396" stroke="#7197a5" stroke-width="1.8" />
 <rect fill="#f5f7f8" height="52" rx="10" ry="10" stroke="#a7bac1" stroke-dasharray="5,4" stroke-width="1.2" width="286" x="288" y="402" />
-<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" x="302" y="424">无新变化 / 低于阈值 → 安静退出</text>
+<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" x="302" y="424">无新变化 / 低于阈值 → 静默退出</text>
 <text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" x="302" y="443">不唤醒 VM · 0 模型调用 · 不污染主上下文</text>
 <polyline fill="none" points="574,350 606,350 606,204 624,204" stroke="#167a77" stroke-width="2" />
 <polyline fill="none" points="618,198 625,204 618,210" stroke="#167a77" stroke-width="2" />
@@ -59,8 +59,8 @@
 <line fill="none" stroke="#7197a5" stroke-width="1.8" x1="762" x2="762" y1="298" y2="315" />
 <polyline fill="none" points="757,310 762,315 767,310" stroke="#7197a5" stroke-width="1.8" />
 <rect fill="#fff6e7" height="68" rx="10" ry="10" stroke="#d4a857" stroke-width="1.2" width="236" x="644" y="316" />
-<text fill="#2c4f61" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" x="658" y="343">结果分支与埋下钩子</text>
-<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" x="658" y="366">NO_OP 静默 / 推摘要 / 设下次检查点</text>
+<text fill="#2c4f61" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" x="658" y="343">结果处理与后续调度</text>
+<text fill="#5a6f78" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="400" x="658" y="366">NO_OP 静默 / 发摘要 / 设下次检查点</text>
 <line fill="none" stroke="#7197a5" stroke-width="1.8" x1="762" x2="762" y1="384" y2="401" />
 <polyline fill="none" points="757,396 762,401 767,396" stroke="#7197a5" stroke-width="1.8" />
 <rect fill="#eff5f8" height="52" rx="10" ry="10" stroke="#a7bac1" stroke-width="1.2" width="236" x="644" y="402" />
