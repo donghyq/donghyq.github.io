@@ -3,7 +3,7 @@ title: SGLang HiCache 解析
 date: 2026-04-01 10:00:00 +0800
 categories: [LLM Infra, SGLang]
 tags: [kv-cache, inference, sglang, rdma, pd-disaggregation]
-description: 从 Radix Tree 的节点状态机到 GPU/Host/Storage 三层异步搬运引擎，拆解 SGLang 如何用分层缓存将 KV Cache 容量扩展数个数量级，并在 PD 分离架构下演化为跨节点 RDMA 数据总线。
+description: "拆解 SGLang 分层 KV 缓存的 Radix Tree 状态机、三层异步搬运与 PD 分离数据流。"
 ---
 
 ## 目录

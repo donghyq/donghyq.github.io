@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Skydive 解析：全双工模型的训练、推理架构与 SGLive 对照"
+title: "Skydive 解析：全双工推理架构与 SGLive 对照"
 date: 2026-12-22 21:30:00 +0800
 categories: [LLM Infra, Multimodal]
 tags: [skydive, full-duplex, sglang-omni, sglive, multimodal-inference, kv-cache, webrtc, computer-use, robotics, action-chunking]
-description: "拆解 OpenAI Skydive 的客户端协议、全双工训练范式与流式推理架构，结合 SGLang-Omni（SGLive）实测与架构断层、RoboDojo 124 条机器人轨迹与 30 Hz RTC 衔接，分析单步提速 26 倍的工程来源与物理边界。"
+description: "拆解 Skydive 的协议、全双工训练与流式推理，并对照 SGLive 与机器人动作实测。"
 math: true
 toc: true
 ---

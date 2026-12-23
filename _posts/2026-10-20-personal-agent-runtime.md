@@ -3,7 +3,7 @@ title: "Personal Agent 架构解析：Muse 与 OpenAI Dots"
 date: 2026-10-20 12:00:00 +0800
 categories: [LLM Infra, Agent]
 tags: [personal-agent, agent-runtime, cloud-computer, durable-execution, memory, security, kv-cache, agentic-rl]
-description: "对比 Meta Muse 与 OpenAI Dots，拆解 Personal Agent 的主动触发、执行环境隔离，以及跨月运行下的状态与缓存问题。"
+description: "对比 Meta Muse 与 OpenAI Dots，拆解主动触发、环境隔离与长周期状态维护。"
 redirect_from:
   - /posts/muse-architecture/
 toc: true

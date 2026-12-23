@@ -4,7 +4,7 @@ title: "从百年数学难题到被计算的宇宙"
 date: 2026-12-16 02:30:00 +0800
 categories: [AI Thinking, Philosophy]
 tags: [asi, consciousness, test-time-compute, longevity, bci, simulation-hypothesis, essay]
-description: "现有大模型架构能否诞生真正的超级智能？为什么超级智能根本不需要自我意识？破解生命本质、脑机接口与永生能否在有生之年实现？哪些普通人意料之外的剧变正在逼近，而我们的世界本身是否就是一个被计算出来的模型？"
+description: "一场关于超级智能、意识边界、生命延续与计算宇宙的深夜推演。"
 math: true
 toc: true
 ---

@@ -3,6 +3,7 @@ title: "Search-R1：让 LLM 学会边思考边搜索"
 date: 2026-01-25 10:00:00 +0800
 categories: [LLM Infra, RL]
 tags: [search-r1, grpo, ppo, verl, rag, rl-infra, state-masking, fsdp]
+description: "拆解 Search-R1 的多轮检索掩码与强化学习训练流程。"
 ---
 
 ## 一、项目概述
