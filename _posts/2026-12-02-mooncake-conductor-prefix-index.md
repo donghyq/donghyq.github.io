@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Mooncake Conductor 前缀索引拆解：从一次 query 看 KV 感知路由"
-date: 2026-09-22 20:15:00 +0800
+date: 2026-12-02 20:15:00 +0800
 categories: [LLM Infra, Mooncake]
 tags: [mooncake, conductor, kv-cache, prefix-cache, pd-disaggregation, routing]
 description: "照着 mooncake-conductor 的 C++ 源码拆一遍全局前缀索引：四层 tier 怎么表达归属、hash 链为什么必须逐位复现引擎、单候选的嵌套游标和多候选的 4-bit 掩码为什么是两套实现，以及分块探测与惰性 hash 链在长 context 下省掉了什么。"

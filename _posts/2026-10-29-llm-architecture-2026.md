@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "前沿大模型架构解析：Linear 与 Sparse Attention"
-date: 2026-11-09 20:45:00 +0800
+date: 2026-10-29 20:45:00 +0800
 categories: [LLM Infra, Architecture]
 tags: [llm, attention, gdn, mla, moe, kv-cache, qwen, glm, deepseek]
 description: "对比 Linear 与 Sparse Attention 两条长上下文路线，拆解 Qwen3.8、GLM-5.3 与 DeepSeek-V4.1 的缓存形态、显存占用与推理引擎适配。"

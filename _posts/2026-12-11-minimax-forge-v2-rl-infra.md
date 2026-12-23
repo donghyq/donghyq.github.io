@@ -1,6 +1,6 @@
 ---
 title: "MiniMax Forge V2.0 架构解析：万卡 Agent RL 基础设施"
-date: 2026-12-13 22:10:00 +0800
+date: 2026-12-11 22:10:00 +0800
 categories: [LLM Infra, RL]
 tags: [rl-infra, agentic-rl, minimax, forge, verl, sglang, mooncake, fp4]
 description: "拆解 MiniMax M4 背后的万卡 Agent RL 基础设施 Forge V2.0：预测式 P/D 调度、Semi-Async 与 Fast MegaEngine 长尾优化、训推逐位对齐、Rollout 驱动的 MoE 均衡与 Tree-MSA、HBM holder 容错及 FP4/优化器数值细节。"

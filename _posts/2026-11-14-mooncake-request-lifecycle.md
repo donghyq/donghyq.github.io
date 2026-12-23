@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Mooncake 全链路拆解：一次 PD 分离请求从 Proxy 到 Decode 走过了什么"
-date: 2026-06-26 21:40:00 +0800
+date: 2026-11-14 21:40:00 +0800
 categories: [LLM Infra, Mooncake]
 tags: [mooncake, pd-disaggregation, kv-cache, transfer-engine, rdma, mooncake-store, conductor, vllm]
 description: "照着 Mooncake 仓库源码把一次 PD 分离推理请求从头到尾走一遍：Proxy 怎么编排 P/D、vLLM connector 的 scheduler/worker 两半各干什么、ZMQ 旁路为什么必须存在、Transfer Engine 怎么把一次 batch 切成 slice 并选 transport、Store 的 Put 与淘汰和 HA 各自管什么、KV 事件怎么回流到 Conductor，以及这条链路上目前还没接上的那一环。"
