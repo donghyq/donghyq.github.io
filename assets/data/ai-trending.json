@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-27T14:55:51.955029+00:00Z",
+  "generated_at": "2026-12-28T18:16:25.856046+00:00Z",
   "lookback_days": 30,
-  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Rust, TypeScript, Python）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
+  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：TypeScript, Python, Rust）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「其他热门」。",
   "categories": [
     {
       "id": "agent-tools",
@@ -9,56 +9,56 @@
       "desc": "把工程、产品、设计能力封装成可复用的 Skill / 工具模块",
       "repos": [
         {
-          "name": "anomalyco/opencode",
-          "url": "https://github.com/anomalyco/opencode",
-          "description": "The open source coding agent.",
-          "summary_zh": "用 Rust 打造的开源编码 Agent，以高性能与内存安全解决 AI 编程助手的效率与可靠性问题",
-          "stars": 236790,
-          "forks": 32795,
-          "language": "Rust",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 2323
-        },
-        {
           "name": "nextlevelbuilder/ui-ux-pro-max-skill",
           "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
           "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-          "summary_zh": "为 AI 编码助手注入设计智能，跨平台生成专业 UI/UX 的 Python 技能库",
-          "stars": 173629,
-          "forks": 18013,
+          "summary_zh": "为 AI 编码助手注入设计智能，跨多平台生成专业级 UI/UX 方案",
+          "stars": 174599,
+          "forks": 18089,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 7219
+          "stars_period": 7935
         },
         {
           "name": "earendil-works/pi",
           "url": "https://github.com/earendil-works/pi",
           "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
-          "summary_zh": "一站式 AI Agent 工具包，统一 LLM API、Agent 循环、TUI 与编码 Agent CLI，让开发者快速搭建自己的编码助手",
-          "stars": 129946,
-          "forks": 16923,
+          "summary_zh": "一站式 AI Agent 工具包，统一 LLM API、Agent 循环与终端界面，让编码 Agent 开发开箱即用",
+          "stars": 130198,
+          "forks": 16959,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2179
+          "stars_period": 2225
+        },
+        {
+          "name": "Panniantong/Agent-Reach",
+          "url": "https://github.com/Panniantong/Agent-Reach",
+          "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+          "summary_zh": "让 AI Agent 免费读取搜索 Twitter、Reddit、YouTube 等全网内容，一个 CLI 零 API 费用",
+          "stars": 128340,
+          "forks": 11587,
+          "language": "Python",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 5365
         },
         {
           "name": "hacksider/Deep-Live-Cam",
           "url": "https://github.com/hacksider/Deep-Live-Cam",
           "description": "real time face swap and one-click video deepfake with only a single image",
-          "summary_zh": "仅需一张图片即可实时换脸并一键生成视频深度伪造的Python开源工具",
-          "stars": 102584,
-          "forks": 14900,
+          "summary_zh": "仅凭一张照片即可实时换脸并一键生成视频深度伪造的 Python 开源工具",
+          "stars": 102879,
+          "forks": 14935,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2782
+          "stars_period": 2940
         }
       ]
     },
@@ -71,58 +71,58 @@
           "name": "pixijs/pixijs",
           "url": "https://github.com/pixijs/pixijs",
           "description": "The HTML5 Creation Engine: Create beautiful games, apps and interactive digital content with the fastest WebGPU/WebGL engine.",
-          "summary_zh": "基于 WebGPU/WebGL 的超快 HTML5 渲染引擎，助你打造精美游戏与交互式数字内容",
-          "stars": 49360,
-          "forks": 5287,
+          "summary_zh": "基于 WebGPU/WebGL 的超高速 2D 渲染引擎，让游戏、应用与交互内容轻松实现流畅视觉体验",
+          "stars": 49385,
+          "forks": 5289,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 174
+          "stars_period": 170
         },
         {
           "name": "honojs/hono",
           "url": "https://github.com/honojs/hono",
           "description": "Web framework built on Web Standards",
-          "summary_zh": "基于 Web 标准构建的轻量 TypeScript Web 框架，可跨运行时部署到边缘与 Serverless 环境",
-          "stars": 33683,
-          "forks": 1670,
+          "summary_zh": "基于 Web 标准构建的 TypeScript 轻量 Web 框架，跨运行时通用且性能出色",
+          "stars": 33707,
+          "forks": 1673,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 212
+          "stars_period": 214
         },
         {
           "name": "jitsi/jitsi-meet",
           "url": "https://github.com/jitsi/jitsi-meet",
           "description": "Jitsi Meet - Secure, Simple and Scalable Video Conferences that you use as a standalone app or embed in your web application.",
-          "summary_zh": "安全、简单且可扩展的开源视频会议方案，既可独立部署也能嵌入网页应用",
-          "stars": 30514,
-          "forks": 8249,
+          "summary_zh": "安全、简单且可扩展的开源视频会议方案，既能独立部署也能嵌入网页应用",
+          "stars": 30521,
+          "forks": 8252,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 70
+          "stars_period": 74
         },
         {
-          "name": "arkanapatrick/AI-Waifu-Generator",
-          "url": "https://github.com/arkanapatrick/AI-Waifu-Generator",
-          "description": "AI waifu generator: create an anime girlfriend (or husbando) who chats, remembers you and sends pictures. Not a streaming site or API, no code needed.",
-          "summary_zh": "用 Python 打造的 AI 动漫伴侣生成器，能聊天、记忆并发送图片，无需代码即可免费上手",
-          "stars": 949,
-          "forks": 1,
+          "name": "KrisWuli006/k-graph-saas",
+          "url": "https://github.com/KrisWuli006/k-graph-saas",
+          "description": "GraphRAG 企业知识库与知识图谱｜从 PDF、Word 和网页抽取实体与关系，支持 RAG 问答、知识图谱可视化、跨文档溯源和 Docker 私有化部署。Self-hosted, multi-tenant knowledge graph SaaS. Combine Neo4j and Milv",
+          "summary_zh": "从 PDF、Word 和网页抽取实体关系构建企业知识图谱，结合 Neo4j 与 Milvus 实现混合检索与跨文档溯源问答",
+          "stars": 1928,
+          "forks": 74,
           "language": "Python",
           "topics": [
-            "adult-api",
-            "ai-animation-generator",
-            "ai-companion",
-            "ai-image-generator-free",
-            "anime-api",
-            "anime-downloader"
+            "document-qa",
+            "entity-extraction",
+            "graph-visualization",
+            "graphrag",
+            "hybrid-search",
+            "knowledge-base"
           ],
-          "created_at": "2026-12-17T18:14:39Z",
+          "created_at": "2026-12-10T00:58:14Z",
           "source": "search",
           "stars_period": 0
         }
@@ -134,38 +134,25 @@
       "desc": "压缩、转换、整理输入，降低 Token 成本，加速推理",
       "repos": [
         {
-          "name": "deepspeedai/DeepSpeed",
-          "url": "https://github.com/deepspeedai/DeepSpeed",
-          "description": "DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective.",
-          "summary_zh": "微软开源的深度学习优化库，让分布式训练与推理更简单高效，大幅降低大模型训练门槛",
-          "stars": 43517,
-          "forks": 5167,
-          "language": "Python",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 72
-        },
-        {
           "name": "deepseek-ai/3FS",
           "url": "https://github.com/deepseek-ai/3FS",
           "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
-          "summary_zh": "专为 AI 训练与推理打造的高性能分布式文件系统，用 C++ 实现，直击大规模 AI 工作负载的存储瓶颈",
-          "stars": 12934,
-          "forks": 1356,
+          "summary_zh": "专为 AI 训练与推理打造的高性能分布式文件系统，C++ 实现，解决大规模 AI 负载下的存储瓶颈",
+          "stars": 13039,
+          "forks": 1367,
           "language": "C++",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2021
+          "stars_period": 2004
         },
         {
           "name": "51bodila/all-uncensored-ai",
           "url": "https://github.com/51bodila/all-uncensored-ai",
           "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, ",
-          "summary_zh": "一条命令自动检测设备并挑选最优模型，在 Ollama 中完成安装与调优，让电脑或手机免费离线运行无审查本地 AI",
-          "stars": 8842,
-          "forks": 990,
+          "summary_zh": "一条命令自动检测设备并挑选最优无审查模型，在 Ollama 中完成安装调优，实现免费离线私密的本地 AI",
+          "stars": 9238,
+          "forks": 1022,
           "language": "Python",
           "topics": [
             "abliterated",
@@ -184,8 +171,8 @@
           "url": "https://github.com/Covex-Code/covex-neuron",
           "description": "Performance-engineered production LLM inference engine and NKI kernel stack for AWS Trainium, built on vLLM.",
           "summary_zh": "基于 vLLM 为 AWS Trainium 打造的高性能 LLM 推理引擎与 NKI 内核栈，专攻 MoE 模型加速",
-          "stars": 3432,
-          "forks": 1756,
+          "stars": 3431,
+          "forks": 1746,
           "language": "Python",
           "topics": [
             "aws-trainium",
@@ -198,6 +185,26 @@
           "created_at": "2026-12-05T14:06:06Z",
           "source": "search",
           "stars_period": 0
+        },
+        {
+          "name": "sfumato-ai/seppia",
+          "url": "https://github.com/sfumato-ai/seppia",
+          "description": "Bare-metal C++20/CUDA LLM inference for Qwen4-35B-A3B, Qwen3.6-35B-A3B, NemoChonk-Nano-95B-A7B, Muse-Glimmer-1.5-30B & Inkling-2-Mini — 718 tok/s live",
+          "summary_zh": "裸金属 C++20/CUDA 大模型推理引擎，支持多款 MoE 模型，实时对话达 718 tok/s，代码场景 906 tok/s",
+          "stars": 1266,
+          "forks": 155,
+          "language": "C++",
+          "topics": [
+            "blackwell",
+            "cplusplus",
+            "cuda",
+            "gguf",
+            "inference",
+            "inkling"
+          ],
+          "created_at": "2026-12-02T09:00:23Z",
+          "source": "search",
+          "stars_period": 0
         }
       ]
     },
@@ -207,11 +214,31 @@
       "desc": "预训练、微调、对齐、评估等模型构建环节",
       "repos": [
         {
+          "name": "douglasiyer32/unsloth",
+          "url": "https://github.com/douglasiyer32/unsloth",
+          "description": "Unsloth is a fine-tuning library that trains and runs large language models with about half the memory of standard setups.",
+          "summary_zh": "用约一半内存微调并运行大语言模型，支持 DeepSeek、Llama 与 GRPO 等训练场景",
+          "stars": 464,
+          "forks": 0,
+          "language": "Rust",
+          "topics": [
+            "deepseek",
+            "grpo",
+            "image-generation",
+            "llama",
+            "mlx",
+            "qlora"
+          ],
+          "created_at": "2026-12-22T22:16:41Z",
+          "source": "search",
+          "stars_period": 0
+        },
+        {
           "name": "chaochavez6098/llama-factory",
           "url": "https://github.com/chaochavez6098/llama-factory",
           "description": "For ML engineers fine-tuning and aligning large language models, Llama Factory is the open-source toolkit that runs multi-GPU SFT, DPO, and RLHF train",
-          "summary_zh": "用一份配置即可驱动多卡完成大模型 SFT、DPO 与 RLHF 训练的开源微调工具包",
-          "stars": 440,
+          "summary_zh": "用一份配置即可驱动多卡完成 SFT、DPO 与 RLHF 训练的大模型微调对齐开源工具包",
+          "stars": 460,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -227,31 +254,11 @@
           "stars_period": 0
         },
         {
-          "name": "chukwudir63/huggingface-trl",
-          "url": "https://github.com/chukwudir63/huggingface-trl",
-          "description": "Trains and fine-tunes transformer models with reinforcement learning, reward modeling and supervised methods in Huggingface Trl.",
-          "summary_zh": "用 Rust 重写 HuggingFace TRL，支持强化学习、奖励建模与监督微调训练 Transformer 模型",
-          "stars": 436,
-          "forks": 0,
-          "language": "Rust",
-          "topics": [
-            "alternative-to-huggingface-trl",
-            "dpo",
-            "gpt-2",
-            "huggingface",
-            "huggingface-trl",
-            "huggingface-trl-advanced-tutorial"
-          ],
-          "created_at": "2026-12-22T22:59:19Z",
-          "source": "search",
-          "stars_period": 0
-        },
-        {
           "name": "dkara55/torchtune",
           "url": "https://github.com/dkara55/torchtune",
           "description": "Torchtune is a PyTorch-native library that lets you write and run fine-tuning recipes for large language models.",
-          "summary_zh": "PyTorch 原生大模型微调库，用 Rust 编写，支持 GPT 指令微调与知识蒸馏，让微调配方编写运行更高效",
-          "stars": 434,
+          "summary_zh": "PyTorch 原生大模型微调库，用 Rust 编写，支持指令微调与知识蒸馏，让微调配方编写和运行更简单",
+          "stars": 459,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -267,22 +274,22 @@
           "stars_period": 0
         },
         {
-          "name": "douglasiyer32/unsloth",
-          "url": "https://github.com/douglasiyer32/unsloth",
-          "description": "Unsloth is a fine-tuning library that trains and runs large language models with about half the memory of standard setups.",
-          "summary_zh": "用约一半内存微调并运行大语言模型的开源库，支持 DeepSeek、Llama 等模型",
-          "stars": 433,
+          "name": "chukwudir63/huggingface-trl",
+          "url": "https://github.com/chukwudir63/huggingface-trl",
+          "description": "Trains and fine-tunes transformer models with reinforcement learning, reward modeling and supervised methods in Huggingface Trl.",
+          "summary_zh": "用 Rust 重写 HuggingFace TRL，支持强化学习、奖励建模与监督微调训练 Transformer 模型",
+          "stars": 458,
           "forks": 0,
           "language": "Rust",
           "topics": [
-            "deepseek",
-            "grpo",
-            "image-generation",
-            "llama",
-            "mlx",
-            "qlora"
+            "alternative-to-huggingface-trl",
+            "dpo",
+            "gpt-2",
+            "huggingface",
+            "huggingface-trl",
+            "huggingface-trl-advanced-tutorial"
           ],
-          "created_at": "2026-12-22T22:16:41Z",
+          "created_at": "2026-12-22T22:59:19Z",
           "source": "search",
           "stars_period": 0
         }
@@ -297,53 +304,53 @@
           "name": "rust-lang/rust",
           "url": "https://github.com/rust-lang/rust",
           "description": "Empowering everyone to build reliable and efficient software.",
-          "summary_zh": "Rust 语言官方核心仓库，以所有权与借用检查在编译期消除内存安全隐患，兼顾 C 级性能与并发可靠性",
-          "stars": 122259,
-          "forks": 16253,
+          "summary_zh": "Rust 官方编程语言与编译器，以内存安全和零成本抽象让每个人都能构建可靠高效的软件",
+          "stars": 122376,
+          "forks": 16267,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 675
+          "stars_period": 708
         },
         {
           "name": "ant-design/ant-design",
           "url": "https://github.com/ant-design/ant-design",
           "description": "An enterprise-class UI design language and React UI library",
           "summary_zh": "企业级 React UI 组件库，以统一设计语言和丰富组件解决中后台界面开发效率与一致性难题",
-          "stars": 100798,
-          "forks": 54641,
+          "stars": 100821,
+          "forks": 54649,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 140
+          "stars_period": 156
         },
         {
           "name": "Ray-lea/Argus",
           "url": "https://github.com/Ray-lea/Argus",
           "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-          "summary_zh": "用 Rust 和 GPUI Kit 打造的现代 Windows 任务管理器，以原生高性能替代系统自带工具",
-          "stars": 39542,
-          "forks": 1286,
+          "summary_zh": "用 Rust 和 GPUI Kit 打造的现代 Windows 任务管理器，以原生高性能界面替代系统自带工具",
+          "stars": 41531,
+          "forks": 1343,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 11333
+          "stars_period": 11111
         },
         {
           "name": "solidjs/solid",
           "url": "https://github.com/solidjs/solid",
           "description": "A declarative, efficient, and flexible JavaScript library for building user interfaces.",
-          "summary_zh": "声明式高效灵活的 JavaScript UI 库，以细粒度响应式更新实现接近原生性能的轻量渲染",
-          "stars": 37300,
-          "forks": 1273,
+          "summary_zh": "声明式高效灵活的 JavaScript UI 库，以细粒度响应式更新替代虚拟 DOM，兼顾性能与开发体验",
+          "stars": 37302,
+          "forks": 1282,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 171
+          "stars_period": 175
         }
       ]
     },
@@ -356,53 +363,53 @@
           "name": "stablyai/orca",
           "url": "https://github.com/stablyai/orca",
           "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
-          "summary_zh": "用自有订阅批量运行 Claude Code、Codex 等机器人集群，支持桌面、移动端与远程运行时",
-          "stars": 216490,
-          "forks": 14131,
+          "summary_zh": "用自有订阅批量运行 Claude Code、Codex 等 AI 机器人集群，支持桌面、移动端与远程运行时",
+          "stars": 219653,
+          "forks": 14325,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 19236
-        },
-        {
-          "name": "debpalash/VoiceStudio",
-          "url": "https://github.com/debpalash/VoiceStudio",
-          "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook ",
-          "summary_zh": "完全本地的 ElevenLabs 开源替代，支持 646 种语言的语音克隆、配音、转录与有声书制作",
-          "stars": 136392,
-          "forks": 15306,
-          "language": "Python",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 5950
+          "stars_period": 18778
         },
         {
           "name": "immich-app/immich",
           "url": "https://github.com/immich-app/immich",
           "description": "High performance self-hosted photo and video management solution.",
-          "summary_zh": "高性能自托管照片与视频管理方案，支持人脸识别、智能搜索与多端同步，可替代云端相册服务",
-          "stars": 124410,
-          "forks": 8115,
+          "summary_zh": "高性能自托管照片与视频管理方案，可替代云端相册，支持人脸识别、地图检索与多端同步",
+          "stars": 124622,
+          "forks": 8130,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2331
+          "stars_period": 1863
         },
         {
           "name": "ruvnet/RuView",
           "url": "https://github.com/ruvnet/RuView",
           "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel ",
           "summary_zh": "用普通 WiFi 信号实现实时空间感知、生命体征监测与存在检测，全程无需任何视频画面",
-          "stars": 110550,
-          "forks": 14229,
+          "stars": 110693,
+          "forks": 14249,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2857
+          "stars_period": 2856
+        },
+        {
+          "name": "pytorch/pytorch",
+          "url": "https://github.com/pytorch/pytorch",
+          "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+          "summary_zh": "Python 深度学习框架，以张量计算和动态神经网络为核心，提供强大的 GPU 加速能力",
+          "stars": 106522,
+          "forks": 30398,
+          "language": "Python",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 354
         }
       ]
     }
@@ -417,7 +424,7 @@
           "url": "http://arxiv.org/abs/2612.41437v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41437v1",
           "abstract": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks withi",
-          "summary_zh": "提出跨异构模拟器的强化学习扩展框架，解决物理模型单一与模拟器差异问题，实现机器人操作智能体跨模拟器泛化训练",
+          "summary_zh": "提出跨异构模拟器扩展强化学习的机器人操作智能体训练框架，突破单一物理模型限制，实现多模拟器统一训练",
           "authors": [
             "Zhexuan Xu",
             "Yuchen Yan",
@@ -434,7 +441,7 @@
           "url": "http://arxiv.org/abs/2612.41432v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41432v1",
           "abstract": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a bloc",
-          "summary_zh": "提出让大模型将算法单步写入Transformer权重并由循环结构按需重复执行的方法，实现长程算法推理",
+          "summary_zh": "提出让大模型将算法单步写入权重并由循环Transformer重复执行的方法，实现长算法推理的权重空间编程",
           "authors": [
             "Abdelrahman Elsayed",
             "Ahmed Heakl",
@@ -452,7 +459,7 @@
           "url": "http://arxiv.org/abs/2612.41428v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41428v1",
           "abstract": "Large language models are highly sensitive to prompt design, motivating reflective optimization methods that automate prompt refinement. Recent approaches such as GEPA use natural-language reflection ",
-          "summary_zh": "提出帕累托感知的多目标反思文本进化搜索方法，在提示优化中兼顾多目标权衡并提升优化效果",
+          "summary_zh": "提出帕累托感知的多目标反思文本进化搜索方法，将提示优化扩展至多目标权衡场景并提升优化效果",
           "authors": [
             "Shabnam Hassani",
             "Amin Nikanjam",
@@ -475,7 +482,7 @@
           "url": "http://arxiv.org/abs/2612.41423v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41423v1",
           "abstract": "Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy. These community-curated signals about aty",
-          "summary_zh": "提出面向医学异常病例的预测与洞察生成基准，系统评估AI识别非典型病例及生成临床洞见的能力",
+          "summary_zh": "构建面向异常病例的医学理解基准，评估AI预测与洞察生成能力，揭示模型在罕见病例识别上的局限",
           "authors": [
             "Mika Littor",
             "Aakanksha Naik",
@@ -493,7 +500,7 @@
           "url": "http://arxiv.org/abs/2612.41344v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41344v1",
           "abstract": "Informal caregivers of persons with Alzheimer's disease and related dementias often need timely, practical, and emotionally supportive guidance, yet existing large language model (LLM) evaluations for",
-          "summary_zh": "提出以照护者为中心的多维评估指标并开展试点评测，弥补现有大模型医疗评估偏重临床正确性的不足",
+          "summary_zh": "提出以照护者为中心的评估指标并开展试点评估，弥补现有大模型医疗评测偏重临床正确性的不足，为失智症非正式照护者支持提供实用且具情感关怀的指导",
           "authors": [
             "Tyler Morris",
             "Carter Whitworth",
@@ -517,7 +524,7 @@
           "url": "http://arxiv.org/abs/2612.41450v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41450v1",
           "abstract": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use conte",
-          "summary_zh": "提出RSIBench基准评估AI智能体递归自改进自身运行框架的能力，揭示框架演化是实现近期自我提升的可行路径",
+          "summary_zh": "提出RSIBench基准评估AI智能体递归自我改进能力，聚焦智能体框架演化这一实现路径",
           "authors": [
             "Yuxuan Zhang",
             "Haoxiang Cao",
@@ -533,7 +540,7 @@
           "url": "http://arxiv.org/abs/2612.41435v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41435v1",
           "abstract": "Hard research problems are solved over the long term. A question is posed, partial results accumulate over years, and the line of research ends only when the question is closed. Agents built on large ",
-          "summary_zh": "提出面向长期研究的多智能体系统Ramulus，支持从初始构想到问题闭环的持续研究，突破单智能体仅覆盖短程环节的局限",
+          "summary_zh": "提出面向长期科研的多智能体系统Ramulus，贯通从初始构想到问题闭环的持续研究流程，突破单智能体仅覆盖短程环节的局限",
           "authors": [
             "Guanlin Mo",
             "Kangke Cheng",
@@ -549,7 +556,7 @@
           "url": "http://arxiv.org/abs/2612.41406v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41406v1",
           "abstract": "Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone. For agents with memory, known guarantees ",
-          "summary_zh": "提出末位记忆机制，为编码智能体存储历史记录并保证每次运行净损失有界，避免不适用记录导致任务失败",
+          "summary_zh": "提出末位记忆机制，为编码智能体存储历史记录并保证有界净损失，使每次运行均获确定性保障而非仅期望或高概率成立",
           "authors": [
             "Mehmet Iscan"
           ],
@@ -570,7 +577,7 @@
           "url": "http://arxiv.org/abs/2612.41455v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41455v1",
           "abstract": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to con",
-          "summary_zh": "提出免训练的场景编辑方法WorldShop，支持对自回归世界模型已生成内容进行交互式修改，无需额外训练即可实现场景编辑",
+          "summary_zh": "提出免训练场景编辑方法WorldShop，支持对自回归世界模型已生成内容进行交互式修改，无需重新训练即可实现场景编辑",
           "authors": [
             "Kiymet Akdemir",
             "Yusuf Dalva",
@@ -587,7 +594,7 @@
           "url": "http://arxiv.org/abs/2612.41454v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41454v1",
           "abstract": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled",
-          "summary_zh": "在同等规模预训练骨干下受控对比VLA与WAM，排除骨干与数据干扰，发现WAM在多数任务上优于VLA",
+          "summary_zh": "通过控制预训练骨干、动作专家与训练数据变量，在同等规模骨干下对比WAM与VLA，发现WAM在多数任务上优于VLA",
           "authors": [
             "Ying Wu",
             "Boxuan Dong",
@@ -605,7 +612,7 @@
           "url": "http://arxiv.org/abs/2612.41447v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41447v1",
           "abstract": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a ",
-          "summary_zh": "提出以语言为中心的因果世界模型框架，将语言深度融入场景演化建模而非浅层提示，从两个维度定义语言中心性",
+          "summary_zh": "提出以语言为中心的双维度因果世界模型框架，将语言从浅层提示升级为贯穿场景演进的因果建模核心",
           "authors": [
             "Shengqu Cai",
             "Jiuhai Chen",
@@ -628,7 +635,7 @@
           "url": "http://arxiv.org/abs/2612.41429v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41429v1",
           "abstract": "Recent decision models, or System One models, are LLMs trained to judge, which return each option's probability directly. Systems act when a probability crosses a threshold, so a cue that moves it cha",
-          "summary_zh": "提出针对LLM决策裁判模型的偏见审计框架，揭示位置、多数、权威等线索可跨阈值改变决策结果",
+          "summary_zh": "提出针对LLM即裁判决策模型的偏见审计框架，揭示位置、多数、权威等线索可跨阈值改变系统行动结果",
           "authors": [
             "Wanqiong Deng",
             "Zixiang Xu",
@@ -644,7 +651,7 @@
           "url": "http://arxiv.org/abs/2612.41420v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41420v1",
           "abstract": "We study the optimal anytime convergence rate of the last iterate of stochastic gradient descent for nonsmooth strongly convex functions with predetermined step sizes. We prove that the optimal dimens",
-          "summary_zh": "证明了非光滑强凸函数下随机梯度下降末次迭代的最优无维 anytime 收敛率为 log t / t，统一覆盖确定性与随机次梯度",
+          "summary_zh": "证明非光滑强凸函数下随机梯度下降末次迭代的最优无维任意时刻收敛率为对数t除以t，统一涵盖确定性与随机次梯度情形",
           "authors": [
             "Filippo de Feo"
           ],
@@ -660,7 +667,7 @@
           "url": "http://arxiv.org/abs/2612.41408v1",
           "pdf_url": "https://arxiv.org/pdf/2612.41408v1",
           "abstract": "We show that, up to isomorphism, the automorphism tower $\\mathrm{Aut}^n(G)$ of a finite group $G$ cannot be periodic unless it is constant. This answers a question of Simon Thomas in the negative. In ",
-          "summary_zh": "证明有限群的自同构塔若周期则必恒定，否定Simon Thomas的猜想，揭示迭代自同构群不存在非平凡周期结构",
+          "summary_zh": "证明有限群的自同构塔若周期则必恒定，否定Simon Thomas的猜想，揭示迭代自同构群无平凡周期结构",
           "authors": [
             "Hazel Mak"
           ],
