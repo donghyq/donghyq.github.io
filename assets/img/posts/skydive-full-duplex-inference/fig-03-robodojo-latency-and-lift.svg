@@ -273,7 +273,7 @@
 <line x1="82" y1="288.7" x2="602" y2="288.7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
 <line x1="82" y1="366" x2="602" y2="366" stroke="#94a3b8" stroke-width="1.2"/>
 <text x="342" y="388" text-anchor="middle" font-size="11" fill="#475569">124 次配对动作（按源帧到首个控制步总耗时 A 从短到长排列；P50 = 1,272 ms，P95 = 1,783 ms）</text>
-<text x="40" y="406" font-size="10.5" fill="#64748b">残差 A − D 涵盖采样队列、面板交付、回执与控制步对齐开销，把 D 减半时 500 ms 内按时生效仍为 0 / 124</text>
+<text x="40" y="406" font-size="10.5" fill="#64748b">残差 A − D 涵盖采样队列、媒体交付、回执与控制步对齐开销，把 D 减半时 500 ms 内按时生效仍为 0 / 124</text>
 <rect x="640" y="74" width="376" height="342" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="656" y="98" font-size="13" font-weight="700" fill="#0f172a">B. 六个布局的物体最终位移（mm）</text>
 <text x="656" y="117" font-size="11" fill="#64748b">验收线 100 mm；4 局未达标时模型已输出 done</text>

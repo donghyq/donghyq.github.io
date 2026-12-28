@@ -345,7 +345,7 @@ def get_mooncake_side_channel_port(vllm_config: VllmConfig) -> int:
     )
 ```
 
-`VLLM_MOONCAKE_SIDE_CHANNEL_PORT` 默认 6557。有效端口 = `6557 + dp_rank * tp_size + tp_rank`，D 的 rank r 连 P 的 rank r——**每个 TP rank 一条独立通道**，避免跨 rank 的地址错配。
+`VLLM_MOONCAKE_SIDE_CHANNEL_PORT` 默认 6557。有效端口 = `6557 + dp_rank * tp_size + tp_rank`，D 的 rank r 连 P 的 rank r，**每个 TP rank 一条独立通道**，避免跨 rank 的地址错配。
 
 握手消息只有两种：
 
@@ -379,7 +379,7 @@ P 侧的接收与派发：
                     self.sender_worker_queue.task_done()
 ```
 
-`VLLM_MOONCAKE_SENDER_WORKERS` 默认 10 个 sender 协程，从队列取任务并发处理。同一 path（同 P 实例同 rank）上的多个请求会被**合并成一次 ZMQ 交换**，`request_ids` / `block_ids` 都是列表——一次 RDMA batch 传多个请求。
+`VLLM_MOONCAKE_SENDER_WORKERS` 默认 10 个 sender 协程，从队列取任务并发处理。同一 path（同 P 实例同 rank）上的多个请求会被**合并成一次 ZMQ 交换**，`request_ids` / `block_ids` 都是列表，一次 RDMA batch 传多个请求。
 
 <a id="ch8"></a>
 ## 8. `MooncakeAgentMetadata`：Decode 交出的全部信息
@@ -595,7 +595,7 @@ Python 侧的 `batch_transfer_sync_write` 就是「分配 batch → 填一堆 WR
     }
 ```
 
-`BatchDesc` 持有 `task_list`、`finished_task_count`、`has_failure`、eventfd 完成通知的 `event_enabled / terminal_notify / pending` latch，以及 `active_completion_callbacks` 引用计数——最后这个是为了防 `freeBatchID` 与完成回调之间的 UAF。`TransferTask` 持有 `slice_count / success_slice_count / failed_slice_count / transferred_bytes` 与 `slice_list`。
+`BatchDesc` 持有 `task_list`、`finished_task_count`、`has_failure`、eventfd 完成通知的 `event_enabled / terminal_notify / pending` latch，以及 `active_completion_callbacks` 引用计数（用来防 `freeBatchID` 与完成回调之间的 UAF）。`TransferTask` 持有 `slice_count / success_slice_count / failed_slice_count / transferred_bytes` 与 `slice_list`。
 
 提交路径：
 
@@ -1027,7 +1027,7 @@ enum class SkipReason : uint8_t {
 <a id="ch17"></a>
 ## 17. HA：Redis profile、WAIT/WAITAOF、OpLog 快照
 
-`RedisDurabilityProfile` 不是「持久化 vs 不持久化存储后端」，而是**写确认强度**：
+`RedisDurabilityProfile` 区分的是**写确认强度**，而不是「持久化 vs 不持久化存储后端」：
 
 ```11:23:mooncake-store/src/config/redis_connection_config.h
 enum class RedisDurabilityProfile { kMemory, kPersistent };
@@ -1085,7 +1085,7 @@ struct RedisConnectionConfig {
     return result;
 ```
 
-注意 `*ack == policy.replicas_required` 是**严格相等**：WAIT 返回超额副本数是合法回复，但与策略不匹配，会被判失败。`kOutcomeUnknown` 状态**不可自动重放**（`ha_kv_backend.h:107-113`）——这正是分布式写入最难处理的那类情况，代码选择保守拒绝而不是猜。
+注意 `*ack == policy.replicas_required` 是**严格相等**：WAIT 返回超额副本数是合法回复，但与策略不匹配，会被判失败。`kOutcomeUnknown` 状态**不可自动重放**（`ha_kv_backend.h:107-113`）：这正是分布式写入最难处理的那类情况，代码选择保守拒绝而不是猜。
 
 策略在构造时固定，连接时不得被弱化：
 
@@ -1205,7 +1205,7 @@ bool ReplayEnabled(const ZMQClientConfig& config) {
 }
 ```
 
-Replay 请求是 DEALER 手动补空分隔符的 2 帧，响应 3 或 4 帧（`zmq_client.cpp:666-721`）——新 vLLM 会在空帧后多带一个 topic，包括 end marker 里的空 topic。
+Replay 请求是 DEALER 手动补空分隔符的 2 帧，响应 3 或 4 帧（`zmq_client.cpp:666-721`），新 vLLM 会在空帧后多带一个 topic，包括 end marker 里的空 topic。
 
 <a id="ch19"></a>
 ## 19. Conductor 的索引与查询入口

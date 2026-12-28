@@ -16,20 +16,20 @@ Skydive（OpenAI 于 2026 年 12 月发布）最反直觉的地方在于：**它
 ## 太长不看（TL;DR）
 
 - **客户端已经按实时音视频会议重写**：从社区对 macOS 客户端的协议分析看，Skydive 走 WebRTC 持久连接（H.264 视频 + 48 kHz Opus 音频 + 预协商有序 DataChannel），把命令拆成 `begin / delta / ready / cancelled` 状态机，并在本地拒收过期点击，叠加 Terra 系统卡披露的两级同步安全复核 [3–5]。
-- **只改推理引擎跑不出全双工，训练范式先变了**：序列从整轮对话切成了按时间槽交错排布，模型要先学会在绝大多数无变化的时间片里输出静默标记；中途打断撤回、音画回执错位和流式 KV 滑窗淘汰都必须放进训练期，再配合单模型内动态切换思考深度（协议层直接暴露 `reasoning_effort: none` 到 `xhigh`）[5, 7–9]。
+- **只改推理引擎跑不出全双工，训练方式先变了**：序列从整轮对话切成了按时间槽交错排布，模型要先学会在绝大多数无变化的时间片里输出静默标记；中途打断撤回、音画回执错位和流式 KV 滑窗淘汰都必须放进训练期，再配合单模型内动态切换思考深度（协议层直接暴露 `reasoning_effort: none` 到 `xhigh`）[5, 7–9]。
 - **云端推理真正难在持续写 KV 和按截止时间调度**：因果注意力不允许原地改写旧帧 KV，只能尾部追加再按模态做滑窗裁剪与 RoPE 重旋转；5 fps 持续吃视频带来百 MiB/s 写入和数十 GiB/s 解码读流量，过载时必须在入口直接覆盖旧视频帧，并按动作剩余有效期限制其他会话的 Prefill 块大小 [7, 10–12]。
-- **对照 SGLang-Omni（SGLive）能看清开源追平卡在哪**：SGLang-Omni 已经把原生全双工语音对话跑通了 `/v1/realtime`，但落到操控电脑的 SGLive 仍不得不退回 `Qwen3-ASR → Qwen3.8 路由 → 独立 VLM` 级联（说完到首动作 p50 为 `1.33 s`），核心卡在原生会话吐不出动作与结果注入、缺按模态 KV 淘汰、跨服务没有共享会话与抢占 [13, 14]。
-- **放进物理机器人控制链路后，纯压模型延迟很快撞墙**：复算 RoboDojo 124 次动作，决策中位数 `688 ms`，但源画面到首个控制步高达 `1,272 ms`，中间多出 `556 ms` 链路开销；6 局里有 4 局在差几毫米（剪刀停在 `99.831 mm`）时提前报 `done`，高频反馈替代不了物理状态测量 [15]。
+- **对照 SGLang-Omni（SGLive）能看清开源追平卡在哪**：SGLang-Omni 已经把原生全双工语音对话跑通了 `/v1/realtime`，但落到操控电脑的 SGLive 仍不得不退回 `Qwen3-ASR → Qwen3.8 路由 → 独立 VLM` 级联（说完到首动作 p50 为 `1.33 s`），核心卡在原生会话吐不出动作与结果注入、缺按模态 KV 淘汰、跨服务没有共享会话与抢占 [14, 15]。
+- **放进物理机器人控制链路后，纯压模型延迟很快撞墙**：复算 RoboDojo 124 次动作，决策中位数 `688 ms`，但源画面到首个控制步高达 `1,272 ms`，中间多出 `556 ms` 链路开销；6 局里有 4 局在差几毫米（剪刀停在 `99.831 mm`）时提前报 `done`，高频反馈替代不了物理状态测量 [16]。
 
 ---
 
 ## 1. Skydive 把客户端改成了实时音视频软件
 
-与传统基于静态截图轮询的 Computer Use 相比，Skydive 彻底跳出了“调 HTTP 接口传图”的交互结构：
+与传统基于静态截图轮询的 Computer Use 相比，Skydive 跳出了“调 HTTP 接口传图”的交互结构：
 
 | 维度 | 传统 Computer Use（截图轮询） | OpenAI Skydive |
 |---|---|---|
-| **交互方式** | 半双工回合制：每步等上一轮彻底结束再截新图 | **全双工连续流**：动作执行期间继续收画面和语音 |
+| **交互方式** | 半双工回合制：每步等上一轮完全结束再截新图 | **全双工连续流**：动作执行期间继续收画面和语音 |
 | **视觉输入** | 离散静态截图，看不见动画和加载过程 | **H.264 连续视频流**，能持续观察页面变化 |
 | **语音输入** | 先经 ASR 转文字，用户说完才触发下一轮 | **48 kHz Opus 原始音频流直通模型**，中途随时可插话 |
 | **输出通道** | 单轮返回完整键鼠命令 | 流式下发键鼠指令 + 屏幕透明画布标注（圈选、文字批注） |
@@ -43,7 +43,7 @@ Skydive（OpenAI 于 2026 年 12 月发布）最反直觉的地方在于：**它
 
 - **WebRTC 持久三流，消灭截屏往返**：客户端与服务端建立一条 WebRTC 长连接，桌面画面走 H.264 视频轨，语音走双向 Opus 音频轨，结构化命令与回执走一条预协商的有序 DataChannel。动作还在本地执行时，新画面和新语音已经在连续流向云端。
 - **单调时钟遥测 + 客户端拒收过期点击**：每一帧都带着采集时间戳送往云端，服务端回传逐帧耗时，把采集、推理和执行对齐在同一套本地单调时钟里。一旦界面状态已经切换或用户动手接管了键鼠，客户端可以直接退回（`nack`）云端晚到的旧命令批次，避免点到已经消失或刚弹出来的按钮上。
-- **把动作拆成可撤销的流水线**：一条命令不是等全部参数吐完才下发，而是分成 `begin`、`delta`、`ready`、`cancelled` 四个状态。画屏幕标注、追加文本这类无副作用预览收到片段就能提前渲染；点击确认、回车提交这类不可逆操作必须等到 `ready` 才交给执行器，之前收到 `cancelled` 直接丢弃。需要注意，DataChannel 有序只保证该通道内消息不乱序，命令先到达本机并不证明某一特定视频帧已经被模型消费。
+- **把动作拆成可撤销的流水线**：命令不必等全部参数吐完再发，会分成 `begin`、`delta`、`ready`、`cancelled` 四个状态分段推进。画屏幕标注、追加文本这类无副作用预览收到片段就能提前渲染；点击确认、回车提交这类不可逆操作必须等到 `ready` 才交给执行器，之前收到 `cancelled` 直接丢弃。需要注意，DataChannel 有序只保证该通道内消息不乱序，命令先到达本机并不证明某一特定视频帧已经被模型消费。
 - **两级实时安全拦截**：操作快 20 倍，提示词注入和误删文件的破坏速度同样快 20 倍。Terra 系统卡 §10.4.2 披露，动作下发前经过两级防护：第一层轻量快速探针做全量低延迟初筛，命中风险才同步升级给第二层推理审核器在落地前拦截 [3]。客户端协议也支持由本地保管任务与历史分页，在重连时按页回传服务端续接上下文 [4, 5]。
 
 ---
@@ -97,11 +97,11 @@ decision = sample_with_session_constraints(logits)
 
 ## 3. 对照 SGLang-Omni（SGLive）：开源方案现在卡在哪
 
-把开源侧进展最快的 **SGLang-Omni** 和它上面的语音电脑操控方案 **SGLive**（`examples/sglive`）拉进同一张坐标系，能非常直观地看清原生全双工到底省掉了什么、开源栈现在还差哪些运行时原语 [13, 14]。
+把开源侧进展最快的 **SGLang-Omni** 和它上面的语音电脑操控方案 **SGLive**（`examples/sglive`）拉进同一张坐标系，能非常直观地看清原生全双工到底省掉了什么、开源栈现在还差哪些运行时原语 [14, 15]。
 
-SGLang-Omni 是一个多阶段多模态推理运行时，用 Stage–Process–GPU（SPG）拓扑把预处理、编码器、自回归引擎、Talker 和 Vocoder 拆到不同进程与 GPU 上，通过共享内存、NCCL、NIXL 和 Mooncake 传张量。它的 `/v1/realtime` 已经支持 MiniCPM-o 4.5、PersonaPlex、Haru、AmphionLive 等原生全双工语音模型，也做进了 CUDA Graph、FP16 Speech、`SILENCE_HYPOTHESIS` 投机解码和滑窗裁剪 [13]。
+SGLang-Omni 是一个多阶段多模态推理运行时，用 Stage–Process–GPU（SPG）拓扑把预处理、编码器、自回归引擎、Talker 和 Vocoder 拆到不同进程与 GPU 上，通过共享内存、NCCL、NIXL 和 Mooncake 传张量。它的 `/v1/realtime` 已经支持 MiniCPM-o 4.5、PersonaPlex、Haru、AmphionLive 等原生全双工语音模型，也做进了 CUDA Graph、FP16 Speech、`SILENCE_HYPOTHESIS` 投机解码和滑窗裁剪 [14]。
 
-但落到操控浏览器和真实桌面的 **SGLive** 时，它的执行链路并没有走单模型原生全双工，而是**多阶段级联**：`Qwen3-ASR-1.7B` 负责听，`Qwen3.8-27B` 负责意图路由与快路径，独立的 `VISION_MODEL`（如 Claude 或任意 VLM）负责看截图吐动作，MiniCPM-o 4.5 只作为可选全双工前台挂在旁边 [14]：
+但落到操控浏览器和真实桌面的 **SGLive** 时，它的执行链路依然采用**多阶段级联**，没有走单模型原生全双工：`Qwen3-ASR-1.7B` 负责听，`Qwen3.8-27B` 负责意图路由与快路径，独立的 `VISION_MODEL`（如 Claude 或任意 VLM）负责看截图吐动作，MiniCPM-o 4.5 只作为可选全双工前台挂在旁边 [15]：
 
 | 对比维度 | OpenAI Skydive | SGLang-Omni + SGLive |
 |---|---|---|
@@ -111,14 +111,14 @@ SGLang-Omni 是一个多阶段多模态推理运行时，用 Stage–Process–G
 | **视觉与 KV 策略** | 流式增量 Prefill + 按模态长短窗口协同 | MiniCPM-o 仅 8192 上下文（1 fps 约 110 秒撑爆），整 unit 滑窗会丢掉任务目标；执行器退回**无状态每步传新图 + 2000 字符压缩文本史** |
 | **安全与拦截位置** | 服务端两级复核（快探针 + 二层推理）+ 事务提交边界 | 运行时暂无 pre-execution hook，发送/删除/支付确认与语音停止词全部落在本地网关 |
 
-SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞上的真实断层 [14]：
+SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞上的真实断层 [15]：
 
 - **原生全双工会话和“执行动作”是割裂的**：SGLang-Omni 里的 MiniCPM-o 会话能实时听和说，但吐不出工具调用或任务移交事件，也不支持中途把执行器结果（例如“已经点完”或“等待用户确认”）以及更新后的指令注入运行中的会话。结果全双工前台不知道后台干了什么，只能脱离实际屏幕状态继续播报；而且原生会话不输出用户转写文本，同一段音频不得不额外再过一遍 Qwen3-ASR。
 - **跨服务缺少共享会话、统一时钟和优先级传递**：ASR、路由、视觉执行器和全双工前台是几套彼此独立的服务。用户开口喊停时，推理引擎并不知道另一台视觉模型上正在跑的请求属于同一个会话，所有取消、计时和状态机只能堆在本地 Python 网关里。
 - **引擎层缺少“按模态淘汰 KV”的原语**：SGLang-Omni 为 MiniCPM-o 提供了 `basic_window`（满 8000 token 砍到 6000），但它是按 1 秒 unit 整块丢最老的历史，显存保住了，两分钟前用户交代的任务目标也一并被裁掉了。视觉执行器每步一张完整截图动辄上千 token，引擎没法只淘汰旧画面帧而保留文本指令和动作历史，只能退回无状态每步重传。
 - **网关侧的投机技巧本质上是用额外请求量换延迟**：SGLive 做了很扎实的工程补偿，比如 `LISTEN_AHEAD=1` 在用户还没说完时就按部分转写起草第一步动作，确实能把首动作提前，但模型调用量涨到约 1.6 倍，还得严防草稿提前触发提交或删除；`EXECUTOR_PREFILL=1` 趁点击落定提前预填充下一帧，但在 SGLang `/v1/loads` 显示机器繁忙时必须自动关闭，否则反而拖慢全机并发。
 
-但这不代表级联路线没有价值。在开源社区还没有训出“带时间槽与打断监督、且视觉定位精度打平顶尖闭源 VLM”的单体全双工操作模型之前（SGLive 的 14 局 Slay the Spire 2 评测中，Claude 达到 `14/14`，自托管 Qwen3.8-27B 为 `4/14` [14]），SGLive 这种**本地快路由 + 最强 VLM 执行器 + 网关投机预填充**反而是当下最容易落地、准确率最高的开源架构。
+但这不代表级联路线没有价值。在开源社区还没有训出“带时间槽与打断监督、且视觉定位精度打平顶尖闭源 VLM”的单体全双工操作模型之前（SGLive 的 14 局 Slay the Spire 2 评测中，Claude 达到 `14/14`，自托管 Qwen3.8-27B 为 `4/14` [15]），SGLive 这种**本地快路由 + 最强 VLM 执行器 + 网关投机预填充**反而是当下最容易落地、准确率最高的开源架构。
 
 ---
 
@@ -128,7 +128,7 @@ SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞�
 
 ### 4.1 决策 688 ms 如何拖成 1,272 ms
 
-复算 RoboParty 开源仓库 `skydive-RUA`（commit `1c0b1e3`）公开的 RoboDojo 仿真记录 [15]，能把视频演示里的流畅感拆成精确的时间段。该环境在 Isaac Sim 中运行 ARX X5 双臂，仿真控制步频 25 Hz（每 40 ms 一步），图像每 4 步刷新一次（约 6.25 Hz，间隔约 160 ms），本地执行器负责逆运动学求解与插值。
+复算 RoboParty 开源仓库 `skydive-RUA`（commit `1c0b1e3`）公开的 RoboDojo 仿真记录 [16]，能把视频演示里的流畅感拆成精确的时间段。该环境在 Isaac Sim 中运行 ARX X5 双臂，仿真控制步频 25 Hz（每 40 ms 一步），图像每 4 步刷新一次（约 6.25 Hz，间隔约 160 ms），本地执行器负责逆运动学求解与插值。
 
 在直接调用 Skydive JSON 接口的 6 局测试（6 个桌面物体抓取布局，每局 1 次，低推理强度）中，共发出 136 次决策请求，返回 133 条有效响应，其中 124 条匹配到实际应用动作的首个控制步。对照源码可以看到：`service/main.go` 媒体进程通过 `latest.Load()` 推流，`rua/policy.py` 则在发起请求时绑定已送交媒体轨的参考帧；模型通过 `computer.text` 输出类似 `{"action":"move_z","mm":-10}` 的 JSON，由适配器转成底层动作。
 
@@ -144,7 +144,7 @@ SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞�
 
 这组实测暴露出几处容易在演示视频里被忽略的工程瓶颈：
 
-- **超过半秒藏在模型之外**：`117 / 124` 次动作生效时，关联源画面已经老过 1 秒，六个布局的 $$A$$ 中位数全部超过 `1,150 ms`。在保持每条记录残差 $$R$$ 不变、只把决策耗时 $$D$$ 砍半的反事实计算里（$$A$$ 中位数从 `1,271.59 ms` 降到 `914.30 ms`），`1,000 ms` 期限内的按时生效数从 `7 / 124` 跃升到 `97 / 124`，但在 `500 ms` 期限下依然是 **`0 / 124`**；哪怕云端延迟归零，光靠 `556 ms` 本地链路残差也仍有 94 次赶不上。
+- **超过半秒藏在模型之外**：`117 / 124` 次动作生效时，关联源画面已经老过 1 秒，六个布局的 $$A$$ 中位数全部超过 `1,150 ms`。在保持每条记录残差 $$R$$ 不变、只把决策耗时 $$D$$ 砍半的反事实计算里（$$A$$ 中位数从 `1,271.59 ms` 降到 `914.30 ms`），`1,000 ms` 期限内的按时生效数从 `7 / 124` 跃升到 `97 / 124`，但在 `500 ms` 期限下依然是 **`0 / 124`**；哪怕云端延迟归零，光靠本地链路残差（中位数 `556 ms`）也仍有 94 次赶不上 `500 ms` 期限。
 
 | 从源画面起算的响应期限 | 原始按时生效（/124） | $$D$$ 减半后按时生效（/124） | 极限情况 $$D \to 0$$（/124） |
 |---|---:|---:|---:|
@@ -153,7 +153,7 @@ SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞�
 | **1,000 ms** | 7 | 97 | 123 |
 | **1,500 ms** | 112 | 121 | 124 |
 
-- **提前预测采纳率高，但真正提前送达的极少**：`rua/policy.py` 会在上一动作执行期间把预期终点发给模型预演下一步，待上步结束后由 `feedback()` 核对终点一致、状态完成且未被撤回才采纳 [15]。记录里 77 次提前请求有 71 次（92.2%）最终执行，但只有 **3 次（3.9%）** 真正赶在上一条动作回执之前到达，其余大多只是遮住了一小段排队等待。动作切得越碎，可供掩盖的运动时长越短。
+- **提前预测采纳率高，但真正提前送达的极少**：`rua/policy.py` 会在上一动作执行期间把预期终点发给模型预演下一步，待上步结束后由 `feedback()` 核对终点一致、状态完成且未被撤回才采纳 [16]。记录里 77 次提前请求有 71 次（92.2%）最终执行，但只有 **3 次（3.9%）** 真正赶在上一条动作回执之前到达，其余大多只是遮住了一小段排队等待。动作切得越碎，可供掩盖的运动时长越短。
 - **高频视觉反馈补不了物理测量盲区**：6 局测试验收线为抬升 100 mm，只有闹钟（`101.788 mm`）和赛车（`101.043 mm`）达标；其余 4 局（剪刀 `99.831 mm`、铲子 `97.118 mm`、海螺 `87.912 mm`、玩具车 `87.808 mm`）在未达标时模型就已经主动输出 `done`，剪刀距门槛只差 **0.169 mm**。单凭 RGB 画面本身分不清最后 1 mm 的高度差，继续把推理帧率拉高也产生不了新信息。
 
 ### 4.2 拉到 30 Hz 之后：动作分块断供与 RTC 衔接
@@ -173,13 +173,13 @@ SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞�
 
 ![30 Hz 动作分块在 420 ms 往返下的断供与 RTC 前缀衔接](/assets/img/posts/skydive-full-duplex-inference/fig-04-action-chunking-rtc.svg)
 
-即便没有断供，前后两块独立采样的轨迹在多峰场景下也会产生方向冲突（旧块往左绕杯子，新块重采样选了右侧），直接截断拼接会引起剧烈跳变。Physical Intelligence 的 **Real-Time Chunking（RTC）** 在生成新块时，把推理期间确定会执行的旧动作前缀作为重叠条件约束（LeRobot 中对应区分推理期引导与训练期硬前缀条件 [12]），让新轨迹延续已经走出的方向 [12]。一旦中途改口，本地则立即作废旧前缀约束并先由底层控制器安全制动，再重新规划。
+即便没有断供，前后两块独立采样的轨迹在多峰场景下也会产生方向冲突（旧块往左绕杯子，新块重采样选了右侧），直接截断拼接会引起剧烈跳变。Physical Intelligence 的 **Real-Time Chunking（RTC）** 在生成新块时，把推理期间确定会执行的旧动作前缀作为重叠条件约束（LeRobot 中对应区分推理期引导与训练期硬前缀条件），让新轨迹延续已经走出的方向 [13]。一旦中途改口，本地则立即作废旧前缀约束并先由底层控制器安全制动，再重新规划。
 
 ---
 
 ## 5. 对未来的影响与绕不开的成本
 
-- **桌面操作（CUA）与机器人控制（RUA）在云端推理层合流**：当一个通用多模态模型能按 200 ms 级节拍持续吞进视频与语音、流式输出结构化动作或子目标，电脑操控和机器人高层控制就开始共享同一套云端推理抽象。社区里已经出现 OpenRUA（把传感器和动作接口放进代码工作区）[16]、StreamRUA（逐行吐动作并在提交前用新帧重定位）[17] 与 FlashRUA（主模型选动作、独立快观察器决定何时停止）[18]，都在往“全双工云端大脑管语义与纠偏 + 本地控制器管逆解与高频保护”的分工收敛。
+- **桌面操作（CUA）与机器人控制（RUA）在云端推理层合流**：当一个通用多模态模型能按 200 ms 级节拍持续吞进视频与语音、流式输出结构化动作或子目标，电脑操控和机器人高层控制就开始共享同一套云端推理抽象。社区里已经出现 OpenRUA（把传感器和动作接口放进代码工作区）[17]、StreamRUA（逐行吐动作并在提交前用新帧重定位）[18] 与 FlashRUA（主模型选动作、独立快观察器决定何时停止）[19]，都在往“全双工云端大脑管语义与纠偏 + 本地控制器管逆解与高频保护”的分工收敛。
 - **LLM Infra 的下一个重心是实时有状态 Serving**：过去三年 vLLM、SGLang、Mooncake、DeepInfer 围绕无状态或短回合文本批处理，把 PagedAttention、Prefix Cache、Chunked Prefill 和 PD 分离做得很成熟。全双工把推理服务变成了一个长连接、持续写、强时效的状态机。像 SGLang-Omni 已经搭出了多阶段编排、张量接力和原生语音实时会话的骨架，下一步真正拉开差距的，是把**会话内动作输出与结果注入、按模态 KV 淘汰、可回滚的分页与混合状态、跨阶段会话级抢占，以及执行前安全钩子**直接做进运行时。
 - **商业化与落地前绕不开的现实约束**：持续视频流对应百 MiB/s 的 KV 写入与数十 GiB/s 解码读流量，靠用户全天候挂机烧云端显存很难做低客单价，必须结合端侧轻量变化检测和事件唤醒门控，只在画面或语音发生有效变化时进入高密度推理；物理场景里单目 RGB 解决不了毫米级位移和接触力感知，仍需要深度/力觉传感与局部验证器补齐；而受限于网络 RTT 抖动和 GPU 非抢占边界，50–1000 Hz 的硬实时平衡、碰撞退让和急停依然只能留在端侧控制器里。
 
@@ -198,10 +198,11 @@ SGLive 仓库里的 `GAPS.md` 直接记录了它在搭 Skydive 式体验时撞�
 9. StreamingVLM, [arXiv:2510.09608](https://arxiv.org/abs/2510.09608), 2025.
 10. Woosuk Kwon et al., [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180), SOSP 2023.
 11. ReplaySSM, [arXiv:2610.13778](https://arxiv.org/abs/2610.13778), 2026.
-12. Amey Agrawal et al., [Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://arxiv.org/abs/2403.02310), OSDI 2024；Physical Intelligence, [Real-Time Chunking (RTC)](https://www.pi.website/download/real_time_chunking.pdf)；Hugging Face, [LeRobot RTC Docs](https://huggingface.co/docs/lerobot/rtc).
-13. SGLang-Omni Team, [sglang-omni Repository & Full-Duplex Guide](https://github.com/sgl-project/sglang-omni/blob/main/docs/developer_reference/full_duplex_guide.md), GitHub.
-14. SGLang-Omni Team, [SGLive Cookbook](https://github.com/sgl-project/sglang-omni/blob/main/docs/cookbook/sglive.md) · [`examples/sglive` README](https://github.com/sgl-project/sglang-omni/blob/main/examples/sglive/README.md) · [`GAPS.md`](https://github.com/sgl-project/sglang-omni/blob/main/examples/sglive/docs/GAPS.md), GitHub.
-15. RoboParty, [skydive-RUA & RoboDojo Dataset (`1c0b1e3`)](https://github.com/Roboparty/skydive-RUA/tree/1c0b1e301d32d5036af4dcb36669101a2d746564/docs/robodojo)（分位数基于 `timings.csv` 与 `episodes.csv` 中 Direct JSON 模式 6 局 124 条配对记录线性插值复算）。
-16. OpenRUA, [arXiv:2610.02459](https://arxiv.org/abs/2610.02459), 2026.
-17. synsis, [StreamRUA](https://github.com/synsis/StreamRUA), GitHub.
-18. FlashRUA, [arXiv:2612.13580](https://arxiv.org/abs/2612.13580), 2026.
+12. Amey Agrawal et al., [Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://arxiv.org/abs/2403.02310), OSDI 2024.
+13. Physical Intelligence, [Real-Time Chunking (RTC)](https://www.pi.website/download/real_time_chunking.pdf)；Hugging Face, [LeRobot RTC Docs](https://huggingface.co/docs/lerobot/rtc).
+14. SGLang-Omni Team, [sglang-omni Repository & Full-Duplex Guide](https://github.com/sgl-project/sglang-omni/blob/main/docs/developer_reference/full_duplex_guide.md), GitHub.
+15. SGLang-Omni Team, [SGLive Cookbook](https://github.com/sgl-project/sglang-omni/blob/main/docs/cookbook/sglive.md) · [`examples/sglive` README](https://github.com/sgl-project/sglang-omni/blob/main/examples/sglive/README.md) · [`GAPS.md`](https://github.com/sgl-project/sglang-omni/blob/main/examples/sglive/docs/GAPS.md), GitHub.
+16. RoboParty, [skydive-RUA & RoboDojo Dataset (`1c0b1e3`)](https://github.com/Roboparty/skydive-RUA/tree/1c0b1e301d32d5036af4dcb36669101a2d746564/docs/robodojo)（分位数基于 `timings.csv` 与 `episodes.csv` 中 Direct JSON 模式 6 局 124 条配对记录线性插值复算）。
+17. OpenRUA, [arXiv:2610.02459](https://arxiv.org/abs/2610.02459), 2026.
+18. synsis, [StreamRUA](https://github.com/synsis/StreamRUA), GitHub.
+19. FlashRUA, [arXiv:2612.13580](https://arxiv.org/abs/2612.13580), 2026.

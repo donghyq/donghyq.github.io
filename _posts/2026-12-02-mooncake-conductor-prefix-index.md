@@ -329,7 +329,7 @@ if (first == nullptr || !state.blocks.contains(first->projected)) {
 }
 ```
 
-首块不在索引里，任何 tier 都不可能延伸。**注意它仍然把注册过的 rank 填零返回**，而不是返回空 map——调用方能区分「没注册」和「注册了但零命中」。
+首块不在索引里，任何 tier 都不可能延伸。**注意它仍然把注册过的 rank 填零返回**，而不是返回空 map，好让调用方区分「没注册」和「注册了但零命中」。
 
 ### 7.2 候选结构与掩码语义
 
@@ -378,7 +378,7 @@ for (size_t offset = 0; offset < active_candidates.size();) {
 }
 ```
 
-`active &= presence` 是关键：**某层一旦出现空洞，该层永不复位**。一个 block 在 disk 上有但在 share 上没有，share 那一层就永久停住，后面即使又有 share 也不能续上——因为前缀必须连续。
+`active &= presence` 是关键：**某层一旦出现空洞，该层永不复位**。一个 block 在 disk 上有但在 share 上没有，share 那一层就永久停住，后面即使又有 share 也不能续上，因为前缀必须连续。
 
 `active == 0` 的候选用 swap-and-pop 移出活跃集，O(1)。
 
@@ -402,7 +402,7 @@ const bool use_hash_index = !single_instance &&
                             first_engine_owners > kDirectCandidateThreshold;
 ```
 
-三个条件同时满足才建 `unordered_map<instance_id, unordered_map<rank, idx>>` 投影索引，否则直接线性扫。阈值是 4——小场景下建 map 的开销超过收益。
+三个条件同时满足才建 `unordered_map<instance_id, unordered_map<rank, idx>>` 投影索引，否则直接线性扫。阈值是 4，小场景下建 map 的开销超过收益。
 
 ### 7.5 一个容易读错的提前退出
 
@@ -582,7 +582,7 @@ return &computed_[index];
 
 ### 10.3 `candidate_count > 1` 的含义
 
-不是「实例数 > 1」，而是「所有实例的 dp_rank 总数 > 1」。一个实例配 4 个 dp rank 也会走多候选路径。
+判断条件是「所有实例的 dp_rank 总数 > 1」，而不只是「实例数 > 1」。一个实例配 4 个 dp rank 也会走多候选路径。
 
 ### 10.4 `longest_match_tokens` 就是 `disk`
 
@@ -627,7 +627,7 @@ void EvictIfOverCapacity(ContextState& state) {
 }
 ```
 
-一次砍到 90% 而不是砍到刚好不超，避免每次写都触发淘汰的抖动。日志用 `LOG_EVERY_N` 限流，并明确写了「capacity eviction can reduce reported cache coverage」——**容量淘汰会降低上报的命中率**，这个副作用是显式承认的。
+一次砍到 90% 而不是砍到刚好不超，避免每次写都触发淘汰的抖动。日志用 `LOG_EVERY_N` 限流，并明确写了「capacity eviction can reduce reported cache coverage」，即**容量淘汰会降低上报的命中率**，这个副作用是显式承认的。
 
 ### 11.2 两级锁与锁序
 
@@ -645,7 +645,7 @@ void EvictIfOverCapacity(ContextState& state) {
 
 `write_order` 只在 `StoreEngine` / `StoreShared` 里 `TouchOrder`。查询全程不碰，所以路由这种「读多写少」的场景可以高并发跑读锁。这是 `ContextState` 注释里那句「Query does not update this order」的全部意义。
 
-代价是淘汰策略不是真 LRU，而是**写入序 FIFO**——一个 block 被查询命中一万次也不会提升它的存活优先级。
+代价是淘汰策略采用**写入序 FIFO**（不是真 LRU），一个 block 被查询命中一万次也不会提升它的存活优先级。
 
 ---
 
