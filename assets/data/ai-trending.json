@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T15:51:18.138863+00:00Z",
+  "generated_at": "2027-01-01T16:11:16.783204+00:00Z",
   "lookback_days": 30,
-  "digest": "过去 30 天，共追踪到 24 个热门 AI 开源项目（主力语言：Rust, Python, TypeScript）和 14 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
+  "digest": "过去 30 天，共追踪到 23 个热门 AI 开源项目（主力语言：Rust, Python, TypeScript）和 12 篇最新 ArXiv 论文。GitHub 最热方向是「Agent 技能与工具」。",
   "categories": [
     {
       "id": "agent-tools",
@@ -12,53 +12,53 @@
           "name": "nextlevelbuilder/ui-ux-pro-max-skill",
           "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
           "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-          "summary_zh": "为 AI 编码助手注入设计智能，让跨平台 UI/UX 输出达到专业水准",
-          "stars": 177183,
-          "forks": 18295,
+          "summary_zh": "为 AI 编码助手注入设计智能，跨平台生成专业级 UI/UX 方案",
+          "stars": 177771,
+          "forks": 18351,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 8594
+          "stars_period": 8164
+        },
+        {
+          "name": "pbakaus/impeccable",
+          "url": "https://github.com/pbakaus/impeccable",
+          "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+          "summary_zh": "为 AI 编码 Agent 提供设计词汇表，用 polish、bolder、critique、audit 等指令引导打磨与审查，在交付前拦截 AI 生成的劣质设计",
+          "stars": 134981,
+          "forks": 8277,
+          "language": "Rust",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 4241
         },
         {
           "name": "Panniantong/Agent-Reach",
           "url": "https://github.com/Panniantong/Agent-Reach",
           "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
-          "summary_zh": "让 AI Agent 免费读取搜索 Twitter、Reddit、YouTube、GitHub、B站、小红书等全网内容，一个 CLI 零 API 费用",
-          "stars": 131667,
-          "forks": 11809,
+          "summary_zh": "让 AI Agent 零 API 费用读取和搜索 Twitter、Reddit、YouTube、GitHub、B站、小红书等全网内容的一站式 CLI 工具",
+          "stars": 132062,
+          "forks": 11860,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 8092
-        },
-        {
-          "name": "earendil-works/pi",
-          "url": "https://github.com/earendil-works/pi",
-          "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
-          "summary_zh": "统一 LLM API 与 Agent 循环的 TypeScript 工具包，自带 TUI 和编码 Agent CLI，一站式搭建 AI 编码助手",
-          "stars": 130865,
-          "forks": 17072,
-          "language": "TypeScript",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 1979
+          "stars_period": 8475
         },
         {
           "name": "hacksider/Deep-Live-Cam",
           "url": "https://github.com/hacksider/Deep-Live-Cam",
           "description": "real time face swap and one-click video deepfake with only a single image",
-          "summary_zh": "仅凭一张照片即可实时换脸并一键生成视频深度伪造，Python 开源实现，星标超十万",
-          "stars": 103670,
-          "forks": 14999,
+          "summary_zh": "仅凭一张照片即可实时换脸并一键生成视频深度伪造，Python 开源实现",
+          "stars": 103689,
+          "forks": 15003,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2399
+          "stars_period": 2134
         }
       ]
     },
@@ -68,31 +68,37 @@
       "desc": "主动抓取社区、社媒、网页、GitHub 等外部信号",
       "repos": [
         {
-          "name": "Andrea-ellis1991/llamaindex",
-          "url": "https://github.com/Andrea-ellis1991/llamaindex",
-          "description": "Llamaindex; data framework for LLM applications; document indexing, retrieval pipelines and query engines, agent workflows. Developers building RAG sy",
-          "summary_zh": "用 Rust 实现的 LlamaIndex，为 LLM 应用提供文档索引、检索管道与查询引擎，助力开发者高效构建 RAG 系统",
-          "stars": 587,
-          "forks": 0,
+          "name": "servo/servo",
+          "url": "https://github.com/servo/servo",
+          "description": "Servo aims to empower developers with a lightweight, high-performance alternative for embedding web technologies in applications.",
+          "summary_zh": "用 Rust 打造的高性能轻量级浏览器引擎，让开发者能轻松将 Web 技术嵌入各类应用",
+          "stars": 39340,
+          "forks": 4033,
           "language": "Rust",
-          "topics": [
-            "chatbot",
-            "course",
-            "gpt-3",
-            "langchain",
-            "llamaindex",
-            "llamaindex-comparison"
-          ],
-          "created_at": "2026-12-22T23:39:44Z",
-          "source": "search",
-          "stars_period": 0
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 192
+        },
+        {
+          "name": "cloudflare/kitesurf",
+          "url": "https://github.com/cloudflare/kitesurf",
+          "description": "Kitesurf is an experimental browser engine that runs on Cloudflare Workers.",
+          "summary_zh": "在 Cloudflare Workers 上运行的实验性浏览器引擎，让边缘函数直接具备网页渲染能力",
+          "stars": 3408,
+          "forks": 215,
+          "language": "TypeScript",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 432
         },
         {
           "name": "Hemantdong9179/weaviate",
           "url": "https://github.com/Hemantdong9179/weaviate",
           "description": "Weaviate is an open-source vector database for semantic and hybrid search. Supports vector embeddings, hybrid BM25 search and self-hosted deployment o",
-          "summary_zh": "开源向量数据库，支持向量嵌入与 BM25 混合检索，可自托管部署于 Windows，助力语义搜索与 RAG 应用",
-          "stars": 584,
+          "summary_zh": "开源向量数据库，支持语义与混合 BM25 检索，可自托管于 Windows，助力 RAG 与图像搜索",
+          "stars": 656,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -108,31 +114,11 @@
           "stars_period": 0
         },
         {
-          "name": "nodeloud87/marqo",
-          "url": "https://github.com/nodeloud87/marqo",
-          "description": "Marqo; open-source tensor search engine for vector and multimodal retrieval; hybrid keyword and embedding search, image-text indexing and cloud or loc",
-          "summary_zh": "开源张量搜索引擎，支持向量与多模态检索，融合关键词与嵌入混合搜索，可本地或云端部署",
-          "stars": 582,
-          "forks": 0,
-          "language": "Rust",
-          "topics": [
-            "automl",
-            "chatbot",
-            "embeddings",
-            "fashion-classifier",
-            "gpt-3",
-            "image-search"
-          ],
-          "created_at": "2026-12-22T22:16:39Z",
-          "source": "search",
-          "stars_period": 0
-        },
-        {
           "name": "Gunesmonica86/milvus",
           "url": "https://github.com/Gunesmonica86/milvus",
           "description": "For ML engineers building vector search, Milvus is the open-source database that stores and indexes embeddings for similarity queries.",
-          "summary_zh": "面向机器学习工程师的开源向量数据库，用 Rust 实现，存储并索引嵌入向量以支持相似度查询",
-          "stars": 581,
+          "summary_zh": "面向机器学习工程师的开源向量数据库，用 Rust 实现，存储并索引嵌入向量以支持相似度检索",
+          "stars": 652,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -158,35 +144,35 @@
           "name": "cheaper-inference/OmniRoute",
           "url": "https://github.com/cheaper-inference/OmniRoute",
           "description": "~11.8B free tokens a month. 541 providers, 78 with free access. 311 free models. One OpenAI-compatible endpoint. Smart routing, quota-aware fallback, ",
-          "summary_zh": "聚合541家模型供应商与311个免费模型，通过智能路由、配额感知回退和Token压缩，用单一OpenAI兼容端点实现月省约118亿免费Token",
-          "stars": 98312,
-          "forks": 15793,
+          "summary_zh": "聚合541家模型供应商与311个免费模型，用单一OpenAI兼容端点实现智能路由、配额感知回退、缓存与Token压缩，每月可省约118亿免费Token",
+          "stars": 98681,
+          "forks": 15854,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 2275
+          "stars_period": 2401
         },
         {
           "name": "OpenBMB/VoxCPM",
           "url": "https://github.com/OpenBMB/VoxCPM",
           "description": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning",
-          "summary_zh": "无分词器多语言语音合成工具，支持创意音色设计与高保真声音克隆",
-          "stars": 47103,
-          "forks": 5313,
+          "summary_zh": "无分词器多语言语音生成框架，支持创意音色设计与逼真声音克隆，摆脱传统分词依赖",
+          "stars": 47207,
+          "forks": 5331,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 1958
+          "stars_period": 2554
         },
         {
           "name": "51bodila/all-uncensored-ai",
           "url": "https://github.com/51bodila/all-uncensored-ai",
           "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, ",
-          "summary_zh": "一条命令自动检测设备并挑选最优模型，在 Ollama 上完成安装调优，让电脑或手机本地运行无审查离线 AI",
-          "stars": 9956,
-          "forks": 1101,
+          "summary_zh": "一条命令自动检测设备并挑选最优模型，在 Ollama 上完成安装调优，让电脑或手机拥有免费离线私密的本地无审查 AI",
+          "stars": 10096,
+          "forks": 1113,
           "language": "Python",
           "topics": [
             "abliterated",
@@ -228,24 +214,11 @@
       "desc": "预训练、微调、对齐、评估等模型构建环节",
       "repos": [
         {
-          "name": "future-agi/future-agi",
-          "url": "https://github.com/future-agi/future-agi",
-          "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Ga",
-          "summary_zh": "一站式 LLM 与 AI Agent 评估观测平台，集成追踪、评测、模拟、数据集、网关与护栏，支持自托管",
-          "stars": 8446,
-          "forks": 844,
-          "language": "Python",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 4500
-        },
-        {
           "name": "douglasiyer32/unsloth",
           "url": "https://github.com/douglasiyer32/unsloth",
           "description": "Unsloth is a fine-tuning library that trains and runs large language models with about half the memory of standard setups.",
-          "summary_zh": "用约一半内存微调并运行大语言模型，支持 DeepSeek、Llama 等，Rust 实现",
-          "stars": 580,
+          "summary_zh": "用约一半内存微调并运行大语言模型，支持 DeepSeek、GRPO 与图像生成",
+          "stars": 651,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -264,8 +237,8 @@
           "name": "chukwudir63/huggingface-trl",
           "url": "https://github.com/chukwudir63/huggingface-trl",
           "description": "Trains and fine-tunes transformer models with reinforcement learning, reward modeling and supervised methods in Huggingface Trl.",
-          "summary_zh": "用 Rust 重写 HuggingFace TRL，支持强化学习、奖励建模和 DPO 微调 Transformer 模型，性能更优的替代方案",
-          "stars": 579,
+          "summary_zh": "用 Rust 重写的 HuggingFace TRL 替代方案，支持强化学习、奖励建模与监督微调训练 Transformer 模型",
+          "stars": 646,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -284,8 +257,8 @@
           "name": "dkara55/torchtune",
           "url": "https://github.com/dkara55/torchtune",
           "description": "Torchtune is a PyTorch-native library that lets you write and run fine-tuning recipes for large language models.",
-          "summary_zh": "PyTorch 原生大模型微调库，用 Rust 编写，支持指令微调与知识蒸馏，让微调配方编写运行更高效",
-          "stars": 576,
+          "summary_zh": "PyTorch 原生大模型微调库，用 Rust 编写，支持指令微调与知识蒸馏，开箱即用",
+          "stars": 644,
           "forks": 0,
           "language": "Rust",
           "topics": [
@@ -311,53 +284,53 @@
           "name": "heygen-com/hyperframes",
           "url": "https://github.com/heygen-com/hyperframes",
           "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4.",
-          "summary_zh": "HeyGen 开源的 AI 视频编辑器，用 HTML 写视频并渲染成 MP4，支持 Claude Code 与 Codex 直接剪辑和重制素材",
-          "stars": 117495,
-          "forks": 11475,
+          "summary_zh": "HeyGen 开源的 AI 视频编辑器，用 HTML 写视频并渲染成 MP4，可借 Claude Code 等 Agent 剪辑和重制任意素材",
+          "stars": 118025,
+          "forks": 11579,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 4309
+          "stars_period": 4361
         },
         {
           "name": "Ray-lea/Argus",
           "url": "https://github.com/Ray-lea/Argus",
           "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
-          "summary_zh": "用 Rust 和 GPUI Kit 打造的现代 Windows 任务管理器，以原生高性能界面替代系统自带工具",
-          "stars": 46292,
-          "forks": 1467,
+          "summary_zh": "用 Rust 和 GPUI Kit 打造的现代 Windows 任务管理器，以原生高性能替代系统自带工具",
+          "stars": 47275,
+          "forks": 1507,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 11076
+          "stars_period": 10673
         },
         {
           "name": "qarmin/czkawka",
           "url": "https://github.com/qarmin/czkawka",
           "description": "Multi functional app to find duplicates, empty folders, similar images etc.",
           "summary_zh": "用 Rust 打造的多功能磁盘清理工具，快速找出重复文件、空文件夹和相似图片，帮你释放存储空间",
-          "stars": 36930,
-          "forks": 1348,
+          "stars": 36983,
+          "forks": 1351,
           "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 391
+          "stars_period": 419
         },
         {
-          "name": "thesysdev/openui",
-          "url": "https://github.com/thesysdev/openui",
-          "description": "The Open Standard for Generative UI",
-          "summary_zh": "面向生成式 UI 的开放标准，让 AI 输出可交互界面而非纯文本，TypeScript 实现且已获近 3 万星",
-          "stars": 29046,
-          "forks": 1874,
-          "language": "TypeScript",
+          "name": "eythaann/Seelen-UI",
+          "url": "https://github.com/eythaann/Seelen-UI",
+          "description": "The Fully Customizable Desktop Environment for Windows 10/11.",
+          "summary_zh": "用 Rust 打造的 Windows 10/11 全可定制桌面环境，让系统界面彻底按你的喜好重塑",
+          "stars": 19420,
+          "forks": 752,
+          "language": "Rust",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 3899
+          "stars_period": 259
         }
       ]
     },
@@ -371,52 +344,52 @@
           "url": "https://github.com/stablyai/orca",
           "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
           "summary_zh": "用自有订阅批量运行 Claude Code、Codex 等多款 AI 机器人，支持桌面、移动端与远程运行时",
-          "stars": 227884,
-          "forks": 14901,
+          "stars": 229445,
+          "forks": 15026,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 18603
+          "stars_period": 18267
         },
         {
           "name": "pingdotgg/t3code",
           "url": "https://github.com/pingdotgg/t3code",
           "description": "The best way to control Claude Code, Codex and more from any computer or phone",
-          "summary_zh": "用任意电脑或手机远程操控 Claude Code、Codex 等 AI 编码代理，随时随地掌控开发流程",
-          "stars": 119174,
-          "forks": 19382,
+          "summary_zh": "用任意电脑或手机远程操控 Claude Code、Codex 等 AI 编码代理，跨设备统一管理开发会话",
+          "stars": 120134,
+          "forks": 19486,
           "language": "TypeScript",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 8903
+          "stars_period": 8905
         },
         {
-          "name": "nautechsystems/nautilus_trader",
-          "url": "https://github.com/nautechsystems/nautilus_trader",
-          "description": "Production-grade Rust-native trading engine with deterministic event-driven architecture",
-          "summary_zh": "基于 Rust 的生产级交易引擎，以确定性事件驱动架构解决高频交易系统的可靠性与性能问题",
-          "stars": 33022,
-          "forks": 4613,
-          "language": "Rust",
-          "topics": [],
-          "created_at": "",
-          "source": "trending",
-          "stars_period": 366
-        },
-        {
-          "name": "Thysrael/Horizon",
-          "url": "https://github.com/Thysrael/Horizon",
-          "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
-          "summary_zh": "用 AI 构建专属新闻雷达，过滤噪音只留高价值信号，让信息获取更精准高效",
-          "stars": 24870,
-          "forks": 3195,
+          "name": "openai/whisper",
+          "url": "https://github.com/openai/whisper",
+          "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+          "summary_zh": "OpenAI 开源的大规模弱监督语音识别模型，支持多语言转写与翻译，鲁棒性强且开箱即用",
+          "stars": 117227,
+          "forks": 14281,
           "language": "Python",
           "topics": [],
           "created_at": "",
           "source": "trending",
-          "stars_period": 8288
+          "stars_period": 1734
+        },
+        {
+          "name": "google/langextract",
+          "url": "https://github.com/google/langextract",
+          "description": "A Python library for extracting structured information from unstructured text using LLMs with precise source grounding and interactive visualization.",
+          "summary_zh": "用 LLM 从非结构化文本中提取结构化信息，带精确原文溯源和交互式可视化",
+          "stars": 40176,
+          "forks": 2862,
+          "language": "Python",
+          "topics": [],
+          "created_at": "",
+          "source": "trending",
+          "stars_period": 418
         }
       ]
     }
@@ -427,56 +400,55 @@
       "name": "🧠 LLM 推理与优化",
       "papers": [
         {
-          "title": "Optimizing Differentially Private Inference for Heterogeneous Data Partitions",
-          "url": "http://arxiv.org/abs/2612.49124v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49124v1",
-          "abstract": "We study hypothesis testing and mean estimation from $N$ observations partitioned across $m$ centers that cannot pool records. Center $i$ privatizes a statistic of its $n_i$ observations under $\\varep",
-          "summary_zh": "针对异构数据分区提出差分隐私推理优化方法，通过各中心自适应隐私预算分配与统计量聚合，实现高斯均值检验与估计的隐私效用最优权衡",
+          "title": "High-dimensional Bayesian Inversion with Black-box Simulators",
+          "url": "http://arxiv.org/abs/2612.51164v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51164v1",
+          "abstract": "Efficient black-box simulation models are fundamental in hydrology and subsurface characterization due to their accuracy in mimicking complex subsurface processes. However, they do not provide practic",
+          "summary_zh": "提出面向黑盒模拟器的高维贝叶斯反演方法，无需导数即可高效推断高维参数，显著提升地下水与地下表征反演效率",
           "authors": [
-            "M. Amin Rahimian",
-            "Marios Papachristou",
-            "Yuxin Liu"
+            "Dhruv V. Patel",
+            "Jonghyun Lee",
+            "Matthew W. Farthing"
           ],
           "categories": [
-            "math.ST",
-            "cs.AI",
-            "cs.SI"
-          ],
-          "published": "2026-12-30T18:52:35Z"
-        },
-        {
-          "title": "Learning When to Forget at Long Contexts",
-          "url": "http://arxiv.org/abs/2612.49109v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49109v1",
-          "abstract": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where ro",
-          "summary_zh": "提出基于衰减位置编码的自适应遗忘机制，使长上下文模型兼顾近邻偏好与远距离信息保留，提升长度外推能力",
-          "authors": [
-            "Jatin Prakash",
-            "Aviv Bick",
-            "Luke McDermott"
-          ],
-          "categories": [
+            "stat.ML",
+            "cs.CE",
             "cs.LG"
           ],
-          "published": "2026-12-30T18:49:49Z"
+          "published": "2026-12-31T18:53:58Z"
         },
         {
-          "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-          "url": "http://arxiv.org/abs/2612.49083v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49083v1",
-          "abstract": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL",
-          "summary_zh": "提出元评分标准方法，在部署时自动发现任务评分标准，无需任务专用评估器即可实现高效任务适配",
+          "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+          "url": "http://arxiv.org/abs/2612.51130v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51130v1",
+          "abstract": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one subs",
+          "summary_zh": "提出可替换瞬态记忆与慢速参数化记忆协同的混合架构，兼顾长上下文推理与持续学习",
           "authors": [
-            "Anikait Singh",
-            "Chelsea Finn",
-            "Aviral Kumar"
+            "Oliver Zahn"
           ],
           "categories": [
             "cs.LG",
-            "cs.AI",
-            "cs.CL"
+            "cs.AI"
           ],
-          "published": "2026-12-30T18:41:28Z"
+          "published": "2026-12-31T18:45:25Z"
+        },
+        {
+          "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+          "url": "http://arxiv.org/abs/2612.51117v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51117v1",
+          "abstract": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same",
+          "summary_zh": "揭示多模态大模型图推理中仅依赖最终状态即可答对的充分性偏差，指出准确率掩盖了更新顺序导致的概率差异",
+          "authors": [
+            "Zixiang Xu",
+            "Yuyang Peng",
+            "Chenxiao Yu"
+          ],
+          "categories": [
+            "cs.CL",
+            "cs.AI",
+            "cs.LG"
+          ],
+          "published": "2026-12-31T18:41:19Z"
         }
       ]
     },
@@ -485,53 +457,50 @@
       "name": "🔍 RAG 与检索增强",
       "papers": [
         {
-          "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
-          "url": "http://arxiv.org/abs/2612.49156v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49156v1",
-          "abstract": "Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretra",
-          "summary_zh": "提出上下文校准方法，使通用运动解码器无需微调即可跨个体、任务和物种泛化",
+          "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+          "url": "http://arxiv.org/abs/2612.51103v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51103v1",
+          "abstract": "A deployed language model stays fixed, whereas the libraries and facts it was trained on continue to change. We ask what continued training from a store of versioned facts must contain for a model to ",
+          "summary_zh": "提出基于版本化事实库的持续学习框架，揭示遗忘易而更新难，实现知识保留与事实变更的准确应用",
           "authors": [
-            "Mu Nan",
-            "Changmin Chen",
-            "Chenghan Xie"
-          ],
-          "categories": [
-            "q-bio.NC",
-            "cs.LG"
-          ],
-          "published": "2026-12-30T18:59:37Z"
-        },
-        {
-          "title": "Steering and certified editing with nearest prototypes",
-          "url": "http://arxiv.org/abs/2612.49148v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49148v1",
-          "abstract": "Editing a fact in a language model, or steering its hidden states, can disturb answers that should stay the same. We limit this with a few stored points in the model's representation space, called pro",
-          "summary_zh": "提出基于最近原型表示空间的模型编辑与引导方法，通过存储少量原型点约束事实修改，避免干扰应保持不变的回答",
-          "authors": [
-            "Akshay Balsubramani"
+            "Oliver Zahn"
           ],
           "categories": [
             "cs.LG",
-            "cs.CL"
+            "cs.AI"
           ],
-          "published": "2026-12-30T18:58:07Z"
+          "published": "2026-12-31T18:36:50Z"
         },
         {
-          "title": "An Optimal Memory Lower Bound for Learning Parity with Noise",
-          "url": "http://arxiv.org/abs/2612.49123v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49123v1",
-          "abstract": "In the parity learning problem, an unknown vector $x\\in\\mathbb{F}_2^n$ is to be recovered from a stream of random linear equations in $x$. In a seminal paper, Raz (FOCS 2016) proved that every learner",
-          "summary_zh": "证明带噪奇偶学习所需内存的紧致下界，将原有 Ω(n²) 提升至最优量级并给出匹配算法",
+          "title": "Same Procedure, Different Rules: Continuous Error-Driven Adaptation Across Contexts",
+          "url": "http://arxiv.org/abs/2612.51092v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51092v1",
+          "abstract": "Agents deployed across organizations face a structured stability-plasticity problem. They must reuse common procedures while keeping policy exceptions local, since a repair that works in one organizat",
+          "summary_zh": "提出作用域错误修复图SERG，将跨组织共享流程与局部策略例外解耦，实现持续错误驱动适配并避免修复跨域迁移违规",
           "authors": [
-            "Alexander A. Sherstov",
-            "Andrey A. Storozhenko"
+            "Haozheng Du",
+            "Emily Lu",
+            "Hangfeng He"
           ],
           "categories": [
-            "cs.CC",
-            "cs.CR",
-            "cs.LG"
+            "cs.AI"
           ],
-          "published": "2026-12-30T18:52:30Z"
+          "published": "2026-12-31T18:31:18Z"
+        },
+        {
+          "title": "Retrieve, Expand, Decide: A Modular Design Framework for Long-Term Memory Access",
+          "url": "http://arxiv.org/abs/2612.51072v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51072v1",
+          "abstract": "Long-term memory systems have moved well beyond single-step retrieval, yet the retriever remains virtually the only reusable component, leaving strong mechanisms across systems unable to work together",
+          "summary_zh": "提出RED模块化长期记忆访问框架，按输入与输出目的划分检索、扩展、决策三阶段，使跨系统强机制可复用协作",
+          "authors": [
+            "Achira Lin",
+            "Chao Zhang"
+          ],
+          "categories": [
+            "cs.AI"
+          ],
+          "published": "2026-12-31T18:23:02Z"
         }
       ]
     },
@@ -540,103 +509,55 @@
       "name": "🤖 Agent 与规划",
       "papers": [
         {
-          "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
-          "url": "http://arxiv.org/abs/2612.49102v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49102v1",
-          "abstract": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and w",
-          "summary_zh": "系统分析多智能体LLM隐状态中共享与私有成分的结构差异，揭示共享上下文对内部表征的重塑机制并检验私有特征是否真正捕获智能体特异性信息",
+          "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+          "url": "http://arxiv.org/abs/2612.51184v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51184v1",
+          "abstract": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whet",
+          "summary_zh": "提出最小化智能体间上下文影响实验框架，揭示极少量交互信息即可显著改变大模型后续行为",
           "authors": [
-            "Weibo Li",
-            "Xiyang Hu"
+            "Samarth Raina",
+            "Vidhi Bhutani",
+            "Raj Milind Taware"
           ],
           "categories": [
             "cs.AI",
-            "cs.CL",
-            "cs.MA"
-          ],
-          "published": "2026-12-30T18:47:00Z"
-        }
-      ]
-    },
-    {
-      "id": "multimodal",
-      "name": "🖼️ 多模态",
-      "papers": [
-        {
-          "title": "Weight-Space 3D Object Localization on Real-World NeRFs",
-          "url": "http://arxiv.org/abs/2612.49149v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49149v1",
-          "abstract": "We extend weight-space learning to 3D object localization in real-world scenes. We focus on a triplane-based NeRF (Tri-MipRF) because it trains quickly, reconstructs scenes with high quality, and stor",
-          "summary_zh": "将权重空间学习扩展至真实场景NeRF的三维物体定位，利用Tri-MipRF三平面特征保留空间局部性，实现快速高质量定位",
-          "authors": [
-            "Azeez Abdikarim",
-            "Simon Matern",
-            "Olaf Hellwich"
-          ],
-          "categories": [
-            "cs.CV",
-            "cs.LG"
-          ],
-          "published": "2026-12-30T18:58:13Z"
-        },
-        {
-          "title": "Evaluating Compression Techniques for 3D Gaussian Splatting-based Immersive Scene Streaming over 5G/B5G Networks",
-          "url": "http://arxiv.org/abs/2612.49141v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49141v1",
-          "abstract": "Immersive 3D scene streaming over fifth-generation and beyond (5G/B5G) networks is expected to support demanding applications such as extended reality, holographic communication,and interactive volume",
-          "summary_zh": "评估3D高斯泼溅场景压缩技术在5G/B5G网络流式传输中的表现，为沉浸式三维场景高效传输提供压缩方案对比与性能分析",
-          "authors": [
-            "Jhojan Asdrubal Orozco Mompotes",
-            "Andres Felipe Muñoz Prado",
-            "Daniela Andrea Diaz Medina"
-          ],
-          "categories": [
-            "cs.AI",
-            "cs.CV",
-            "cs.NI"
-          ],
-          "published": "2026-12-30T18:57:00Z"
-        },
-        {
-          "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
-          "url": "http://arxiv.org/abs/2612.49125v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49125v1",
-          "abstract": "Changing a few pixels can be enough to flip an image classifier's prediction. Proving that no such perturbation exists is a combinatorial problem: even for five pixels, an MNIST image has over $10^{12",
-          "summary_zh": "提出基于GPU的分支定界少像素鲁棒性验证方法FocusBranch，高效排除超10^12种像素扰动组合",
-          "authors": [
-            "Renwei Deng",
-            "Yang He",
-            "Linyi Li"
-          ],
-          "categories": [
-            "cs.LG",
-            "cs.LO",
-            "cs.SE"
-          ],
-          "published": "2026-12-30T18:52:48Z"
-        }
-      ]
-    },
-    {
-      "id": "alignment-safety",
-      "name": "🛡️ 对齐与安全",
-      "papers": [
-        {
-          "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
-          "url": "http://arxiv.org/abs/2612.49111v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49111v1",
-          "abstract": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts ",
-          "summary_zh": "揭示循环语言模型权重共享下的不均匀遗忘现象，发现减少或增加循环次数可恢复已遗忘事实，为循环架构的机器遗忘提供新视角",
-          "authors": [
-            "Tongyao Zhu",
-            "Wai Hong Teh",
-            "Timothy Baldwin"
-          ],
-          "categories": [
-            "cs.LG",
             "cs.CL"
           ],
-          "published": "2026-12-30T18:50:05Z"
+          "published": "2026-12-31T18:57:20Z"
+        },
+        {
+          "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+          "url": "http://arxiv.org/abs/2612.51122v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51122v1",
+          "abstract": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end ",
+          "summary_zh": "提出无标签预训练的动作条件JEPA世界模型，仅需少量动作标签即可端到端学习紧凑编码器与潜在动力学模型",
+          "authors": [
+            "Ciem Cornelissen",
+            "Sam Leroux",
+            "Pieter Simoens"
+          ],
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.LG"
+          ],
+          "published": "2026-12-31T18:42:34Z"
+        },
+        {
+          "title": "When Does Scheduling Help? Rules, Fixed Periods and a Learning Agent for Delta-CRDT Synchronization on Battery-Constrained Replicas",
+          "url": "http://arxiv.org/abs/2612.51079v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51079v1",
+          "abstract": "Phones and other battery-powered devices that share data without a dependable network must decide when to send as well as what. Delta-state CRDTs reduce what replicas exchange but leave the timing ope",
+          "summary_zh": "比较即时同步、固定周期等四种调度规则并引入学习型智能体，揭示电池受限副本上 Delta-CRDT 同步的调度收益边界",
+          "authors": [
+            "Y. Santhosh Ashish",
+            "Ireddi Rakshitha",
+            "Yashwanth Devavarapu"
+          ],
+          "categories": [
+            "cs.CL"
+          ],
+          "published": "2026-12-31T18:25:58Z"
         }
       ]
     },
@@ -645,55 +566,54 @@
       "name": "📝 其他前沿",
       "papers": [
         {
-          "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-          "url": "http://arxiv.org/abs/2612.49157v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49157v1",
-          "abstract": "Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory d",
-          "summary_zh": "提出面向人形机器人全身智能的AnthroVLA框架，通过协调全身运动消除动作块间停顿与轨迹偏离，实现类人流畅的移动操作",
+          "title": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+          "url": "http://arxiv.org/abs/2612.51148v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51148v1",
+          "abstract": "Amongst quantum manybody methods exact diagonalization enjoys the unique advantage of producing the exact eigenstates of many-body Hamiltonians when not limited by the exponential growth of the many-b",
+          "summary_zh": "提出用神经网络监督外推量子多体本征态的方法，突破精确对角化的希尔伯特空间指数限制，实现本征态的高精度外推预测",
           "authors": [
-            "Xuchuan Chen",
-            "Zekun Qi",
-            "Yintianrun Zhang"
+            "Shouvik Sur",
+            "Sayan Mitra",
+            "Chandan Setty"
           ],
           "categories": [
-            "cs.RO",
-            "cs.AI",
-            "cs.CV"
+            "cond-mat.str-el",
+            "cs.LG",
+            "physics.comp-ph"
           ],
-          "published": "2026-12-30T18:59:49Z"
+          "published": "2026-12-31T18:50:58Z"
         },
         {
-          "title": "Threat Protection Configuration for AI-Assisted Programming",
-          "url": "http://arxiv.org/abs/2612.49152v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49152v1",
-          "abstract": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. ",
-          "summary_zh": "提出面向AI辅助编程的威胁防护配置方法，通过约束提示与代码审查机制防止程序员因过度依赖AI而跳过理解与判断环节",
+          "title": "Modeling Longitudinal Patient States with an EHR World Model",
+          "url": "http://arxiv.org/abs/2612.51114v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.51114v1",
+          "abstract": "Medical world models offer a framework for representing evolving patient states and anticipating future clinical outcomes. Longitudinal electronic health records (EHRs) provide a rich foundation for t",
+          "summary_zh": "提出基于电子健康记录世界模型的纵向患者状态建模方法，统一处理长程不规则事件序列与异构测量数据以预测未来临床结局",
           "authors": [
-            "Chao Zhang",
-            "Abe Davis"
+            "Zikun Wan",
+            "Pengcheng Qiu",
+            "Jiaen You"
           ],
           "categories": [
-            "cs.HC",
-            "cs.AI",
-            "cs.SE"
+            "cs.LG",
+            "cs.AI"
           ],
-          "published": "2026-12-30T18:58:26Z"
+          "published": "2026-12-31T18:39:54Z"
         },
         {
-          "title": "Loocas: a skillful small looped neural network for global weather forecasting",
-          "url": "http://arxiv.org/abs/2612.49145v1",
-          "pdf_url": "https://arxiv.org/pdf/2612.49145v1",
-          "abstract": "A numerical weather model forecasts the atmosphere by applying the same equations again and again. Learned transformer weather models have mostly taken another path to skill: they stack more layers, e",
-          "summary_zh": "提出循环复用同一权重的小型神经网络Loocas，以极少参数实现全球天气预报，突破传统堆叠层数的参数膨胀路径",
+          "title": "Allowable Heating Ratio: A Measurable Criterion for the Reentry Corridor of Reusable Spacecraft",
+          "url": "http://arxiv.org/abs/2612.50978v1",
+          "pdf_url": "https://arxiv.org/pdf/2612.50978v1",
+          "abstract": "A spacecraft returning from orbit must stay within a reentry corridor, and limits on heating and load set its lower boundary. The corridor is usually drawn for new tiles. A tile that has flown has spe",
+          "summary_zh": "提出可测的允许加热比准则，将热载荷与已飞行防热瓦寿命衰减纳入再入走廊下边界，为可重复使用航天器安全再入提供量化判据",
           "authors": [
-            "Zhanxiang Hua",
-            "Chengqian Ma"
+            "Hao Sun",
+            "Honghao Yue"
           ],
           "categories": [
-            "physics.ao-ph",
-            "cs.LG"
+            "cs.CL"
           ],
-          "published": "2026-12-30T18:57:17Z"
+          "published": "2026-12-31T17:41:18Z"
         }
       ]
     }
